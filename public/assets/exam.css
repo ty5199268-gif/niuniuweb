@@ -51,8 +51,20 @@
 .exam-auth-gate p { margin:8px auto 24px; color:var(--muted); font-size:14px; }
 .exam-primary { background:var(--action); color:white; border:0; border-radius:12px; min-height:44px; padding:10px 24px; font-size:15px; font-weight:600; }
 .exam-primary:enabled:hover { background:#9e3c06; }
-.exam-footer { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; color:var(--muted); font-size:13px; padding:20px 0 max(24px, env(safe-area-inset-bottom)); }
-.exam-footer a { color:var(--action); }
+/* A quiet end-credit strip, using the same forest palette as the exam stage. */
+body.exam-page { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+.exam-page > .exam-shell { flex:1 0 auto; }
+.exam-page > .exam-topbar, .exam-page > .exam-footer { flex-shrink:0; }
+.exam-footer { width:100%; margin:0; color:var(--stage-text,#f5f1e6); background:var(--stage,#202f2e); border-top:1px solid #41564d; font-size:14px; padding:30px var(--gutter) calc(24px + env(safe-area-inset-bottom,0px)); text-align:center; }
+.exam-footer-content { max-width:680px; margin-inline:auto; display:grid; justify-items:center; gap:7px; }
+.exam-footer-content p { margin:0; line-height:1.65; text-wrap:balance; }
+.exam-footer-credit { color:#f5f1e6; }
+.exam-footer-credit strong { color:#f4d59f; font-weight:650; }
+.exam-footer-note { color:var(--stage-muted,#c9d6ce); font-size:12px; }
+.exam-footer-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0 12px; margin-top:7px; color:#a6b8ad; }
+.exam-footer-links a { display:inline-flex; align-items:center; min-height:44px; padding-inline:4px; color:var(--stage-text,#f5f1e6); text-decoration:none; }
+.exam-footer-links a:hover { color:#f4d59f; }
+.exam-page .exam-footer-links a:focus-visible { outline-color:#f4d59f; outline-offset:2px; border-radius:3px; }
 .exam-toast {
   position:fixed; bottom:max(24px, env(safe-area-inset-bottom)); left:50%; z-index:30;
   width:max-content; max-width:calc(100% - 32px); padding:12px 20px;
@@ -67,7 +79,8 @@
   .exam-topbar nav a { min-height:40px; }
   .exam-page .nnm-name { max-width:24vw; }
   .exam-hero { margin-bottom:20px; }
-  .exam-footer { font-size:12px; }
+  .exam-footer { font-size:13px; padding-top:24px; }
+  .exam-footer-note { font-size:12px; }
 }
 @media(max-width:420px) {
   .exam-page .nnm-captcha-row { flex-wrap:wrap; }
