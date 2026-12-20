@@ -1,113 +1,123 @@
 {
   "title": "牛牛传媒经典切片 · 蛋牛双核梗文化考试",
-  "version": "4.0",
-  "total_questions": 109,
+  "version": "4.2",
+  "total_questions": 206,
   "source_file": "牛牛传媒经典切片集1.0试用版.xlsx",
-  "selection_note": "依据表中必看指数筛选：5星优先，4星补充；每道题保留来源行及BV链接，按事实而非八卦或主观评价出题。播放量未在原表提供，原片未逐帧核验。",
+  "selection_note": "依据提供的经典切片集（必看指数五星优先），并补充公开切片索引和可核实的职业/粉丝文化资料；以《牛牛传媒考题(9).docx》为出题风格参照，统一四选一。每题保留切片链接及来源核验状态，去掉标题记忆式、重复事实、低价值赛事细节和容易引起争议的题。未能逐帧播放原片；不对未经明确证实的星座、粉丝牌大小写、历史发色、合影等问题猜答案。",
   "sections": [
     {
       "person": "DANK1NG",
-      "count": 48,
+      "count": 104,
       "questions": [
         {
           "id": "v4-D-001",
-          "question": "“苏弟军训DANK1NG”被视作老教练带老队友的节目，背景是二人哪支CS战队的往事？",
+          "question": "苏弟常用老教练的口吻军训蛋总，两人曾一起效力于哪支CS战队？",
           "options": {
-            "A": "5yclone",
-            "B": "TYLOO",
+            "A": "TYLOO",
+            "B": "Rare Atom",
             "C": "Lynn Vision",
-            "D": "Rare Atom"
+            "D": "5yclone"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "TYLOO",
           "topic": "兄弟联动",
           "source_url": "https://www.bilibili.com/video/BV12W421w7v4/",
           "source_title": "苏弟军训DANK1NG",
           "source_rating": 5,
           "source_row": 12,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-001"
         },
         {
           "id": "v4-D-002",
-          "question": "被蛋总当成“恋综”围观的早期苏弟联动，对方是哪位选手？",
+          "question": "早期蛋总开播看苏哥的“瓦区恋综”，和苏哥双排的那位是谁？",
           "options": {
-            "A": "祖祖",
-            "B": "YamZzi",
-            "C": "荔枝",
+            "A": "荔枝",
+            "B": "祖祖",
+            "C": "YamZzi",
             "D": "Kita"
           },
-          "answer": "B",
+          "answer": "C",
           "answer_text": "YamZzi",
           "topic": "兄弟联动",
           "source_url": "https://www.bilibili.com/video/BV1kM4m1S7m9/",
           "source_title": "DANK1NG看苏弟和YamZzi的恋综",
           "source_rating": 5,
           "source_row": 13,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-002"
         },
         {
           "id": "v4-D-003",
           "question": "“45度斩猩台”篮球游戏单挑中，DANK1NG使用的球星是哪位？",
           "options": {
-            "A": "欧文",
-            "B": "杜兰特",
-            "C": "库里",
-            "D": "莱昂纳德"
+            "A": "莱昂纳德",
+            "B": "库里",
+            "C": "杜兰特",
+            "D": "欧文"
           },
-          "answer": "B",
+          "answer": "C",
           "answer_text": "杜兰特",
           "topic": "游戏整活",
           "source_url": "https://www.bilibili.com/video/BV1XE421c77H/",
           "source_title": "g",
           "source_rating": 5,
           "source_row": 15,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-003"
         },
         {
           "id": "v4-D-004",
-          "question": "蛋苏国服双排撞上另一组主播，经典四人麦克风名场面中的另一对是谁？",
+          "question": "蛋苏双排撞车哪两位主播时，四人语音节目效果直接拉满？",
           "options": {
-            "A": "水晶哥、节奏",
-            "B": "荔枝、老手",
-            "C": "冬瓜强、迷你",
+            "A": "冬瓜强、迷你",
+            "B": "水晶哥、节奏",
+            "C": "荔枝、老手",
             "D": "康康、XCC"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "水晶哥、节奏",
           "topic": "主播联动",
           "source_url": "https://www.bilibili.com/video/BV1Qc4YevE7U/",
           "source_title": "蛋苏国服双排偶遇K神、节奏合砍双排",
           "source_rating": 5,
           "source_row": 19,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-004"
         },
         {
           "id": "v4-D-005",
-          "question": "“等一下，苏弟”户外双人舞剪辑玩的是哪部作品中的角色梗？",
+          "question": "“等一下，苏弟！”户外双人舞，玩的是哪位动漫角色的梗？",
           "options": {
-            "A": "名侦探柯南·怪盗基德",
-            "B": "城市猎人·冴羽獠",
-            "C": "魔术快斗·白马探",
-            "D": "犬夜叉·杀生丸"
+            "A": "白马探",
+            "B": "冴羽獠",
+            "C": "杀生丸",
+            "D": "怪盗基德"
           },
-          "answer": "A",
-          "answer_text": "名侦探柯南·怪盗基德",
+          "answer": "D",
+          "answer_text": "怪盗基德",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1uc1jY7EUB/",
           "source_title": "等一下 苏弟",
           "source_rating": 5,
           "source_row": 22,
           "verification_status": "同名主播虎牙公开切片标题与标签交叉核对；原链接未播放核验",
-          "corroborating_url": "https://v-api-plus.huya.com/play/1022986822.html"
+          "corroborating_url": "https://v-api-plus.huya.com/play/1022986822.html",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-005"
         },
         {
           "id": "v4-D-006",
-          "question": "蛋苏吵完排位要单挑，经典“鱼市”对决的地图是哪张？",
+          "question": "蛋苏排位互怼后约了一场单挑，最后在哪张地图决一胜负？",
           "options": {
-            "A": "亚海悬城",
-            "B": "莲华古城",
+            "A": "莲华古城",
+            "B": "源工重镇",
             "C": "渔市",
-            "D": "源工重镇"
+            "D": "亚海悬城"
           },
           "answer": "C",
           "answer_text": "渔市",
@@ -116,88 +126,98 @@
           "source_title": "蛋苏吵架后渔市单挑",
           "source_rating": 5,
           "source_row": 27,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-006"
         },
         {
           "id": "v4-D-007",
-          "question": "官方“无法超越的经典组合”混剪中，两人的搭档被包装成什么双子星？",
+          "question": "水友心中的蛋苏经典组合，也被叫作哪对双子星？",
           "options": {
             "A": "企鹅双子星",
-            "B": "解说双子星",
+            "B": "糖豆双子星",
             "C": "太空双子星",
-            "D": "糖豆双子星"
+            "D": "解说双子星"
           },
-          "answer": "D",
+          "answer": "B",
           "answer_text": "糖豆双子星",
           "topic": "兄弟联动",
           "source_url": "https://www.bilibili.com/video/BV11zjqzuEWQ/",
           "source_title": "无法超越的经典组合",
           "source_rating": 5,
           "source_row": 29,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-007"
         },
         {
           "id": "v4-D-008",
-          "question": "蛋总把蛋苏的互怼拉进家属频道，让妈妈在微信上做了什么？",
+          "question": "蛋苏互怼升级到家属频道，蛋总让蛋妈对苏哥做了什么？",
           "options": {
-            "A": "给苏弟备注牛人",
-            "B": "删除苏弟的好友",
-            "C": "把苏弟设为置顶",
-            "D": "拉苏弟进群"
+            "A": "拉苏弟进群",
+            "B": "把苏弟设为置顶",
+            "C": "给苏弟备注牛人",
+            "D": "删除苏弟的好友"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "删除苏弟的好友",
           "topic": "兄弟联动",
           "source_url": "https://www.bilibili.com/video/BV1mv6cBUEJZ/",
           "source_title": "DANK1NG让老妈把苏弟微信删了",
           "source_rating": 5,
           "source_row": 34,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-008"
         },
         {
           "id": "v4-D-009",
-          "question": "蛋总远古CS对局被收录进切片集时，标题中被点名互动的对局玩家是谁？",
+          "question": "考古蛋总的早期CS直播，曾与哪位艺人有过对局互动？",
           "options": {
-            "A": "XCC",
-            "B": "马天宇",
-            "C": "老手",
-            "D": "康康"
+            "A": "马天宇",
+            "B": "老手",
+            "C": "康康",
+            "D": "XCC"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "马天宇",
           "topic": "职业故事",
           "source_url": "https://www.bilibili.com/video/BV1XRKJ6ZE5t/",
           "source_title": "远古视频：马天宇与蛋的CS对局互动",
           "source_rating": 5,
           "source_row": 36,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-009"
         },
         {
           "id": "v4-D-010",
-          "question": "蛋总围观苏弟七夕户外互动的那段切片，与苏弟同行的嘉宾是谁？",
+          "question": "七夕户外“猛虎王”线的互动让蛋总看得津津有味，“猛虎王”是谁？",
           "options": {
-            "A": "乔乔乔大王",
-            "B": "锅盖",
-            "C": "图一一",
-            "D": "雪芙"
+            "A": "图一一",
+            "B": "乔乔乔大王",
+            "C": "雪芙",
+            "D": "锅盖"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "乔乔乔大王",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV16X8H63ETT/",
           "source_title": "DANK1NG看苏弟七夕夜和乔乔乔大王约会",
           "source_rating": 5,
           "source_row": 37,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-010"
         },
         {
           "id": "v4-D-011",
-          "question": "蛋苏吃鸡的趣味进圈场面里，苏弟封烟后给蛋安排的交通工具是？",
+          "question": "蛋苏玩吃鸡，苏弟封烟让铁蛋进圈时，铁蛋用的是什么交通工具？",
           "options": {
-            "A": "摩托车",
+            "A": "皮卡",
             "B": "自行车",
             "C": "吉普车",
-            "D": "皮卡"
+            "D": "摩托车"
           },
           "answer": "B",
           "answer_text": "自行车",
@@ -206,36 +226,40 @@
           "source_title": "蛋苏吃鸡：封烟、骑自行车进圈名场面",
           "source_rating": 5,
           "source_row": 39,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-011"
         },
         {
           "id": "v4-D-012",
-          "question": "蛋总围观图一一带苏弟整活，切片记录中的核心表演是什么？",
+          "question": "图一一带苏哥整活、蛋总在旁围观的户外节目，苏哥表演了什么？",
           "options": {
-            "A": "小野猫",
-            "B": "青春修炼手册",
-            "C": "马竞战舞",
-            "D": "EMEA开幕舞"
+            "A": "青春修炼手册",
+            "B": "EMEA开幕舞",
+            "C": "小野猫",
+            "D": "马竞战舞"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "小野猫",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1kAnN6MEdQ/",
           "source_title": "蛋总看图一一调教苏弟",
           "source_rating": 5,
           "source_row": 42,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-012"
         },
         {
           "id": "v4-D-013",
-          "question": "蛋总回看早期那段著名的“别在那断了”，喊的是哪种颜色？",
+          "question": "“____，别在那断了！”蛋总喊的是哪个队友颜色？",
           "options": {
-            "A": "绿色",
-            "B": "紫色",
+            "A": "紫色",
+            "B": "黄色",
             "C": "蓝色",
-            "D": "黄色"
+            "D": "绿色"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "紫色",
           "topic": "名场面",
           "source_url": "https://www.bilibili.com/video/BV1hWXyYSEye/",
@@ -244,104 +268,116 @@
           "source_row": 45,
           "verification_status": "原B站视频标题与索引、同梗公开切片交叉核对；未播放核验",
           "corroborating_url": "https://csgo.5eplay.com/video/250324v3tdrl",
-          "indexed_views_snapshot": "71.6万"
+          "indexed_views_snapshot": "71.6万",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-013"
         },
         {
           "id": "v4-D-014",
           "question": "蛋苏与康康、XCC一起办元旦晚会时，牛人的经典演唱节目是？",
           "options": {
-            "A": "陀飞轮",
+            "A": "离歌",
             "B": "顺其自然",
-            "C": "兄弟抱一下",
-            "D": "离歌"
+            "C": "陀飞轮",
+            "D": "兄弟抱一下"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "离歌",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1Nw411V7oo/",
           "source_title": "DANK1NG苏弟康康XCC开办瓦区元旦晚会，苏弟一手离歌踢电门真是无敌",
           "source_rating": 5,
           "source_row": 62,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-014"
         },
         {
           "id": "v4-D-015",
-          "question": "天禄夺冠后蛋苏像老戏骨一样演起来，收录切片的标志性台词是哪句？",
+          "question": "天禄夺冠后蛋苏演起了老戏骨，以下哪句台词出自那次名场面？",
           "options": {
-            "A": "说好的并肩作战呢",
-            "B": "好兄弟不说再见",
-            "C": "我真的不想打了",
-            "D": "你为什么害我死在20岁"
+            "A": "好兄弟不说再见",
+            "B": "你为什么害我死在20岁",
+            "C": "说好的并肩作战呢",
+            "D": "我真的不想打了"
           },
-          "answer": "D",
+          "answer": "B",
           "answer_text": "你为什么害我死在20岁",
           "topic": "兄弟联动",
           "source_url": "https://www.bilibili.com/video/BV1W2gVzREZz/",
           "source_title": "\"你为什么害我死在20岁\"",
           "source_rating": 5,
           "source_row": 65,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-015"
         },
         {
           "id": "v4-D-016",
           "question": "苏弟吐槽水友线上线下判若两人：线下见到DANK1NG通常喊什么？",
           "options": {
-            "A": "蛋神",
-            "B": "苏神",
-            "C": "K神",
-            "D": "牛神"
+            "A": "苏神",
+            "B": "蛋神",
+            "C": "牛神",
+            "D": "K神"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "蛋神",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1Y9MizhEtD/",
           "source_title": "苏弟:一个个线上喊蛋傻呗 线下全是喊蛋神 全场欢呼dank1ng的!",
           "source_rating": 5,
           "source_row": 66,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-016"
         },
         {
           "id": "v4-D-017",
-          "question": "粉丝给铁蛋做“化形妖兽，外道魔蛋”的二创，谐音改编的是哪个动漫术语？",
+          "question": "粉丝二创“化形妖兽，外道魔蛋”是在玩哪个动漫术语的谐音梗？",
           "options": {
-            "A": "外道魔像",
-            "B": "九尾妖狐",
-            "C": "地爆天星",
+            "A": "九尾妖狐",
+            "B": "地爆天星",
+            "C": "外道魔像",
             "D": "须佐能乎"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "外道魔像",
           "topic": "粉丝文化",
           "source_url": "https://www.bilibili.com/video/BV1HEeazFEHe/",
           "source_title": "化形妖兽，外道魔蛋",
           "source_rating": 5,
           "source_row": 70,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-017"
         },
         {
           "id": "v4-D-018",
-          "question": "苏弟OB水晶哥OB蛋总，两位解说像演相声，围绕的是哪队的比赛？",
+          "question": "蛋总与水晶哥隔空相声、牛人套娃OB的名场面，三人围绕哪支队的比赛？",
           "options": {
-            "A": "Falcons",
+            "A": "BLG",
             "B": "TYLOO",
             "C": "EDG",
-            "D": "BLG"
+            "D": "Falcons"
           },
-          "answer": "A",
+          "answer": "D",
           "answer_text": "Falcons",
           "topic": "主播联动",
           "source_url": "https://www.bilibili.com/video/BV1rcCPzgEeH/",
           "source_title": "【苏弟】OB水晶哥OB蛋看falcons，水晶哥和蛋两人各自支持一队，像演相声似的笑死了😂😂！三人同堂巨有节目！",
           "source_rating": 5,
           "source_row": 73,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-018"
         },
         {
           "id": "v4-D-019",
-          "question": "铁蛋考古三角洲蛋苏迷组队时，“小偷蜀黍喷气”的经典位置是哪里？",
+          "question": "“小偷蜀黍喷气”是蛋苏迷三角洲开黑的经典梗，发生在航天基地哪个位置？",
           "options": {
-            "A": "黑室",
-            "B": "中控",
+            "A": "中控",
+            "B": "黑室",
             "C": "离心机室",
             "D": "二员"
           },
@@ -352,32 +388,36 @@
           "source_title": "DANK1NG考古苏弟带自己玩三角洲，这两兄弟那唐劲一模一样，看了直接笑抽",
           "source_rating": 5,
           "source_row": 87,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-019"
         },
         {
           "id": "v4-D-020",
-          "question": "蛋总念给队友听的“中门鸟狙爆头”小说趣文，把哪位选手写进了故事？",
+          "question": "蛋总反复念“中门鸟狙爆头”的小说趣文时，故事中另一位选手是谁？",
           "options": {
             "A": "sh1ro",
-            "B": "s1mple",
-            "C": "m0NESY",
-            "D": "ZywOo"
+            "B": "ZywOo",
+            "C": "s1mple",
+            "D": "m0NESY"
           },
-          "answer": "D",
+          "answer": "B",
           "answer_text": "ZywOo",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1PSSQByEu9/",
           "source_title": "DANK1NG念自己中门鸟狙爆头zywoo的小说趣文给队友听笑不活了，坐好咯！真拿你没办法！",
           "source_rating": 5,
           "source_row": 97,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-020"
         },
         {
           "id": "v4-D-021",
-          "question": "蛋苏线下被水友连续投喂，打开各种意外物品的节目是什么形式？",
+          "question": "蛋苏线下团建时，水友点的东西一个比一个离谱，这是哪种互动玩法？",
           "options": {
-            "A": "随机菜单",
-            "B": "自助餐挑战",
+            "A": "自助餐挑战",
+            "B": "随机菜单",
             "C": "盲盒外卖",
             "D": "盲盒快递"
           },
@@ -388,68 +428,76 @@
           "source_title": "DANKING苏弟被水友盲盒外卖投喂,兄弟们的外卖一个比一个搞,最后一个简直逆天.",
           "source_rating": 5,
           "source_row": 99,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-021"
         },
         {
           "id": "v4-D-022",
-          "question": "蛋苏那次突然变得很好笑的语音整活，两人用了什么功能？",
+          "question": "“俩扫完一，我顶死你们”那次蛋苏语音节目，两人用了什么功能改变声音？",
           "options": {
-            "A": "语音转文字",
+            "A": "变声器",
             "B": "混响消除",
-            "C": "变声器",
+            "C": "语音转文字",
             "D": "自动翻译"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "变声器",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1RW4y1o7Jf/",
           "source_title": "当DANK1NG和苏弟开启变声器后 节目效果爆炸",
           "source_rating": 5,
           "source_row": 102,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-022"
         },
         {
           "id": "v4-D-023",
-          "question": "“八方来财”切片的节目特点之一是什么？",
+          "question": "蛋总“八方来财”名场面是在调侃他直播的哪种行为？",
           "options": {
-            "A": "一场直播连续切换多款游戏",
+            "A": "通宵只玩一款游戏",
             "B": "和队友进行歌名接龙",
-            "C": "通宵只玩一款游戏",
+            "C": "一场直播连续切换多款游戏",
             "D": "连续解说同一场赛事"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "一场直播连续切换多款游戏",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1C81vBUEw5/",
           "source_title": "DANKING八方来财一场直播直播5个游戏",
           "source_rating": 5,
           "source_row": 103,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-023"
         },
         {
           "id": "v4-D-024",
           "question": "蛋总复盘双人落水视频时，水友用什么梗形容苏弟的落水画面？",
           "options": {
-            "A": "自动巡航",
+            "A": "漏机油",
             "B": "断电重启",
-            "C": "漏机油",
+            "C": "自动巡航",
             "D": "水冷失效"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "漏机油",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1aSt1e5EyZ/",
           "source_title": "DANK1NG复盘自己和苏弟落水视频，看自己亲赛道和苏弟漏机油笑到岔气",
           "source_rating": 5,
           "source_row": 110,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-024"
         },
         {
           "id": "v4-D-025",
-          "question": "蛋总职业生涯高光混剪，“意气风发的少年”那句标题提到的城市是？",
+          "question": "“意气风发的少年死在了____”是蛋总职业回忆的著名二创，空白填什么？",
           "options": {
-            "A": "斯德哥尔摩",
-            "B": "卡托维兹",
+            "A": "卡托维兹",
+            "B": "斯德哥尔摩",
             "C": "哥本哈根",
             "D": "乌兰巴托"
           },
@@ -461,34 +509,38 @@
           "source_rating": 5,
           "source_row": 122,
           "verification_status": "原B站视频标题或索引可见，切片表看点交叉核对；未播放核验",
-          "indexed_views_snapshot": "137.7万"
+          "indexed_views_snapshot": "137.7万",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-025"
         },
         {
           "id": "v4-D-026",
-          "question": "蛋总把家里整理得清爽不少，相关合集展示的是哪种直播活动？",
+          "question": "蛋总直播结束后家里变得干净不少，水友戏称他靠哪种活动清理了家里？",
           "options": {
-            "A": "抽取并送出礼物",
-            "B": "现场拍卖旧衣",
-            "C": "挑战收纳桌面",
-            "D": "直播搬运设备"
+            "A": "挑战收纳桌面",
+            "B": "直播搬运设备",
+            "C": "现场拍卖旧衣",
+            "D": "抽取并送出礼物"
           },
-          "answer": "A",
+          "answer": "D",
           "answer_text": "抽取并送出礼物",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV17zmozfEfm/",
           "source_title": "Danking直播间roll礼物合集，roll完家里干净不少了",
           "source_rating": 5,
           "source_row": 127,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-026"
         },
         {
           "id": "v4-D-027",
-          "question": "“空悲切”经常与蛋总哪项复出豪言放在一起传播？",
+          "question": "以下哪句是蛋总“空悲切”复出梗中的经典豪言？",
           "options": {
-            "A": "我要打哥本哈根Major",
+            "A": "我要打里约Major",
             "B": "我能打上海Major",
-            "C": "我要打巴黎Major",
-            "D": "我要打里约Major"
+            "C": "我要打哥本哈根Major",
+            "D": "我要打巴黎Major"
           },
           "answer": "B",
           "answer_text": "我能打上海Major",
@@ -498,215 +550,198 @@
           "source_rating": 5,
           "source_row": 128,
           "verification_status": "同梗公开切片、新闻索引交叉核对；原链接未播放核验",
-          "corroborating_url": "https://www.bilibili.com/video/BV1sN411z765/"
+          "corroborating_url": "https://www.bilibili.com/video/BV1sN411z765/",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-027"
         },
         {
           "id": "v4-D-028",
-          "question": "蛋总围观苏弟和凯文女装，水友给苏弟这次Cos造型起的外号是什么？",
+          "question": "苏哥女装龙葵时，水友给他的造型取了什么外号？",
           "options": {
-            "A": "牛朝伟",
-            "B": "牛葵",
-            "C": "苏妹",
-            "D": "苏润发"
+            "A": "苏润发",
+            "B": "苏妹",
+            "C": "牛朝伟",
+            "D": "牛葵"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "牛葵",
           "topic": "舞台整活",
           "source_url": "https://www.bilibili.com/video/BV1uQWi6mE6r/",
           "source_title": "DANK1NG看牛葵和大烧凯文女装，鼻涕狂喷+脚软站不起来，不蛋神不过是犯了每个男人都会犯的错罢了",
           "source_rating": 5,
           "source_row": 132,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
-        },
-        {
-          "id": "v4-D-029",
-          "question": "蛋苏和一名队友长时间语音交流的切片里，队友说谁拉满他就跟着拉满？",
-          "options": {
-            "A": "苏弟",
-            "B": "荔枝",
-            "C": "迷你",
-            "D": "蛋总"
-          },
-          "answer": "D",
-          "answer_text": "蛋总",
-          "topic": "游戏整活",
-          "source_url": "https://www.bilibili.com/video/BV15TuhzHEa6/",
-          "source_title": "DANK1NG苏弟遇到外挂队友，苏弟诈他，他就说蛋拉满他就拉满，后来和蛋、苏弟展开十几分钟的学术交流",
-          "source_rating": 5,
-          "source_row": 133,
-          "verification_status": "原B站视频标题或索引可见，切片表看点交叉核对；未播放核验",
-          "indexed_views_snapshot": "22.2万"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-028"
         },
         {
           "id": "v4-D-030",
-          "question": "蛋总看苏弟打篮球整活时，画面致敬《篮球火》的角色梗是什么？",
+          "question": "牛人打篮球时蛋总笑得停不下来，牛人致敬的是《篮球火》里的谁？",
           "options": {
-            "A": "无极威",
+            "A": "无极尊",
             "B": "东方翔",
-            "C": "元大鹰",
-            "D": "无极尊"
+            "C": "无极威",
+            "D": "元大鹰"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "无极尊",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1mdcXzUEiT/",
           "source_title": "DANK1NG看苏弟整活篮球火打篮球笑不活了，牛人牛大了！牛人帅完了！",
           "source_rating": 5,
           "source_row": 136,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
-        },
-        {
-          "id": "v4-D-031",
-          "question": "睡前被蛋粉反复翻看的亲密互动合集，里面反复出现的标志性问句是？",
-          "options": {
-            "A": "你想不想我",
-            "B": "要不要连麦",
-            "C": "要不要亲亲",
-            "D": "能不能抱抱"
-          },
-          "answer": "C",
-          "answer_text": "要不要亲亲",
-          "topic": "直播梗",
-          "source_url": "https://www.bilibili.com/video/BV1nGeA6hEW6/",
-          "source_title": "睡前必看！Danking要不要亲亲合集",
-          "source_rating": 5,
-          "source_row": 142,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-030"
         },
         {
           "id": "v4-D-032",
-          "question": "“法尔孔战舞”切片对应蛋总激动观看哪支队伍晋级决赛？",
+          "question": "“法尔孔战舞”是蛋总看哪支CS战队比赛时跳的？",
           "options": {
-            "A": "Vitality",
-            "B": "Spirit",
-            "C": "NAVI",
-            "D": "Falcons"
+            "A": "Falcons",
+            "B": "NAVI",
+            "C": "Vitality",
+            "D": "Spirit"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "Falcons",
           "topic": "赛场整活",
           "source_url": "https://www.bilibili.com/video/BV1i6zDBvE9T/",
           "source_title": "尼神双五杀！Falcons晋级决赛！看得太爽了！",
           "source_rating": 5,
           "source_row": 144,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-032"
         },
         {
           "id": "v4-D-033",
-          "question": "蛋总看“蜡笔小蛋”二创笑得停不下来，那段剪辑的主题是什么？",
+          "question": "“蜡笔小蛋”二创中，铁蛋出门买的是什么？",
           "options": {
-            "A": "买可乐",
+            "A": "吃泡面",
             "B": "打出租车",
-            "C": "吃泡面",
-            "D": "买槟榔"
+            "C": "买槟榔",
+            "D": "买可乐"
           },
-          "answer": "D",
+          "answer": "C",
           "answer_text": "买槟榔",
           "topic": "粉丝文化",
           "source_url": "https://www.bilibili.com/video/BV1Wu4y1J7qt/",
           "source_title": "蛋总看蜡笔小蛋绷不住狂笑：哪个狗东西剪的！我艹了都哈哈哈！",
           "source_rating": 5,
           "source_row": 146,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-033"
         },
         {
           "id": "v4-D-034",
-          "question": "KTV切片“蛋在唱、苏在闹”，两人同台合唱的歌曲是哪首？",
+          "question": "“蛋在唱，苏在闹”是哪首蛋苏KTV合唱的名场面？",
           "options": {
-            "A": "戒烟",
-            "B": "爱错",
-            "C": "说谎",
-            "D": "慢慢"
+            "A": "说谎",
+            "B": "戒烟",
+            "C": "慢慢",
+            "D": "爱错"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "爱错",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1UoaUznER6/",
           "source_title": "苏弟Dank1ng合唱一首《爱错》撕心裂肺：蛋在唱，苏在闹！",
           "source_rating": 5,
           "source_row": 148,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-034"
         },
         {
           "id": "v4-D-035",
-          "question": "“没有技巧全是感情”的蛋总KTV拿手曲之一，切片中演唱的是？",
+          "question": "蛋总在KTV被水友称为“单板斧”的拿手歌曲是哪首？",
           "options": {
             "A": "我可以",
-            "B": "我是真的爱上你",
+            "B": "我不愿让你一个人",
             "C": "爱很简单",
-            "D": "我不愿让你一个人"
+            "D": "我是真的爱上你"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "我是真的爱上你",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1jbf2Y2EXW/",
           "source_title": "KTV时刻！蛋总激情献唱《我是真的爱上你》：没有技巧全是感情！",
           "source_rating": 5,
           "source_row": 149,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-035"
         },
         {
           "id": "v4-D-036",
-          "question": "蛋总笑到停不下来的“潘嘎之交、卖酸奶”合集，看的是什么人的名场面？",
+          "question": "蛋总看到“潘嘎之交”“卖酸奶”等梗笑到不行，这些梗的主角是谁？",
           "options": {
-            "A": "刘华强",
-            "B": "马保国",
-            "C": "嘎子",
-            "D": "王境泽"
+            "A": "王境泽",
+            "B": "嘎子",
+            "C": "刘华强",
+            "D": "马保国"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "嘎子",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1cHQVBTEz8/",
           "source_title": "DANK1NG看嘎子名场面合集,各个都是经典名场面,潘嘎之交,卖酸奶,吃出奶奶的味道,丁丁消这真有人能绷得住吗？",
           "source_rating": 5,
           "source_row": 157,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-036"
         },
         {
           "id": "v4-D-037",
-          "question": "蛋总“不要哭，把头抬起来”那段投入跟唱，选择的孙燕姿歌曲是什么？",
+          "question": "蛋总安慰水友“不要哭，把头抬起来”时，跟唱的是哪首孙燕姿的歌？",
           "options": {
-            "A": "我怀念的",
-            "B": "天黑黑",
-            "C": "遇见",
-            "D": "开始懂了"
+            "A": "天黑黑",
+            "B": "我怀念的",
+            "C": "开始懂了",
+            "D": "遇见"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "我怀念的",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1RRffYjEK8/",
           "source_title": "铁蛋放情跟唱孙燕姿神曲《我怀念的》全直播间人都哭了！太好听了！铁蛋放情跟唱",
           "source_rating": 5,
           "source_row": 169,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-037"
         },
         {
           "id": "v4-D-038",
           "question": "早期亚一狙排位联动中，哪名选手撞车蛋苏并用刀拿下了铁蛋？",
           "options": {
-            "A": "nobody",
-            "B": "Smoggy",
-            "C": "ZmjjKK",
+            "A": "ZmjjKK",
+            "B": "nobody",
+            "C": "Smoggy",
             "D": "whzy"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "ZmjjKK",
           "topic": "赛场整活",
           "source_url": "https://www.bilibili.com/video/BV1SN411g7YV/",
           "source_title": "康康撞车DANK1NG、苏弟，直接刀了铁蛋",
           "source_rating": 4,
           "source_row": 8,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-038"
         },
         {
           "id": "v4-D-039",
-          "question": "三小只线下聚餐的经典小节目，三人放下游戏聊什么？",
+          "question": "早期三小只线下吃饭时，除了聊天，还特意做了什么比较？",
           "options": {
             "A": "比身高",
-            "B": "比手掌大小",
-            "C": "比臂长",
-            "D": "比鞋码"
+            "B": "比鞋码",
+            "C": "比手掌大小",
+            "D": "比臂长"
           },
           "answer": "A",
           "answer_text": "比身高",
@@ -716,36 +751,20 @@
           "source_rating": 4,
           "source_row": 10,
           "verification_status": "原B站视频标题或索引可见，切片表看点交叉核对；未播放核验",
-          "indexed_views_snapshot": "28.5万"
-        },
-        {
-          "id": "v4-D-040",
-          "question": "蛋苏那次加时惨遭逆转、下播前互相埋怨的对局，切片描述提到遇到了什么？",
-          "options": {
-            "A": "选手掉线",
-            "B": "服务器维护",
-            "C": "外挂",
-            "D": "队友误选角色"
-          },
-          "answer": "C",
-          "answer_text": "外挂",
-          "topic": "游戏整活",
-          "source_url": "https://www.bilibili.com/video/BV1Br421s7DY/",
-          "source_title": "蛋苏遇挂加时被翻，疯狂对喷十分钟（从第九分钟开始看）",
-          "source_rating": 4,
-          "source_row": 11,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "indexed_views_snapshot": "28.5万",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-039"
         },
         {
           "id": "v4-D-041",
           "question": "蛋苏的合砍挑战翻车时，竟然被哪位特工的小机器人终结？",
           "options": {
-            "A": "盖可",
+            "A": "奇乐",
             "B": "雷兹",
-            "C": "KAY/O",
-            "D": "奇乐"
+            "C": "盖可",
+            "D": "KAY/O"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "奇乐",
           "topic": "游戏整活",
           "source_url": "https://www.bilibili.com/video/BV1uaHjekEuK/",
@@ -753,90 +772,100 @@
           "source_rating": 4,
           "source_row": 18,
           "verification_status": "原B站视频标题或索引可见，切片表看点交叉核对；未播放核验",
-          "indexed_views_snapshot": "32.7万"
+          "indexed_views_snapshot": "32.7万",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-041"
         },
         {
           "id": "v4-D-042",
           "question": "DANK1NG和苏弟并肩参赛拿下冠军、苏弟多次残局发挥，这场主播杯叫什么？",
           "options": {
-            "A": "瓦区解说杯",
-            "B": "CS主播邀请赛",
-            "C": "虎牙绝地杯",
-            "D": "开瓦杯"
+            "A": "开瓦杯",
+            "B": "虎牙绝地杯",
+            "C": "CS主播邀请赛",
+            "D": "瓦区解说杯"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "开瓦杯",
           "topic": "赛事回忆",
           "source_url": "https://www.bilibili.com/video/BV1AV2VYvEP2/",
           "source_title": "EGG开瓦杯夺冠，苏弟多次残局兜底",
           "source_rating": 4,
           "source_row": 21,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-042"
         },
         {
           "id": "v4-D-043",
           "question": "“槟榔闪光”“为天禄盖楼”往事的深夜连麦中，蛋总对话的是哪位天禄管理层？",
           "options": {
-            "A": "荣爷",
-            "B": "节奏",
-            "C": "老手",
-            "D": "小鬼"
+            "A": "老手",
+            "B": "小鬼",
+            "C": "荣爷",
+            "D": "节奏"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "荣爷",
           "topic": "职业故事",
           "source_url": "https://www.bilibili.com/video/BV151kxzdERR/",
           "source_title": "荣爷开爆蛋神往事，忘恩负义蛋小弟，槟榔投手吕郑豪。曾把槟榔丢队友脸上？荣爷想让蛋神iem北京上场吸引火力帮助莫斯雨解决心态问题",
           "source_rating": 4,
           "source_row": 53,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-043"
         },
         {
           "id": "v4-D-044",
           "question": "牛牛传媒首次集体线下，PK失败兑现徒步一圈的惩罚，队伍绕的是哪里？",
           "options": {
-            "A": "玄武湖",
-            "B": "东湖",
-            "C": "西湖",
-            "D": "太湖"
+            "A": "东湖",
+            "B": "玄武湖",
+            "C": "太湖",
+            "D": "西湖"
           },
-          "answer": "C",
+          "answer": "D",
           "answer_text": "西湖",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1V5kzzsExn/",
           "source_title": "蛋神我们做到了! 苏弟鲤鱼炫凯文完成徒步西湖一圈惩罚 回到最初的起点给蛋神表演女团舞",
           "source_rating": 4,
           "source_row": 54,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-044"
         },
         {
           "id": "v4-D-045",
           "question": "“我们是熊弟”的四人游戏联动出自哪款游戏？",
           "options": {
-            "A": "人类一败涂地",
-            "B": "恐鬼症",
-            "C": "致命公司",
+            "A": "恐鬼症",
+            "B": "致命公司",
+            "C": "人类一败涂地",
             "D": "逃离后室"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "致命公司",
           "topic": "游戏整活",
           "source_url": "https://www.bilibili.com/video/BV1Ca4y1m7cW/",
           "source_title": "DANKING，荔枝，苏弟,XCC《致命公司》爆笑瞬间,让你从头笑到尾！不错过任何一个笑点！",
           "source_rating": 4,
           "source_row": 60,
-          "verification_status": "原B站视频标题与人物已核对；具体台词依据切片表看点，未播放核验"
+          "verification_status": "原B站视频标题与人物已核对；具体台词依据切片表看点，未播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-045"
         },
         {
           "id": "v4-D-046",
           "question": "蛋苏在经典赛车双视角中互相不服、拿有没有驾照开玩笑，玩的是什么游戏？",
           "options": {
-            "A": "跑跑卡丁车",
+            "A": "QQ飞车",
             "B": "极限竞速：地平线",
-            "C": "QQ飞车",
+            "C": "跑跑卡丁车",
             "D": "极品飞车"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "QQ飞车",
           "topic": "游戏整活",
           "source_url": "https://www.bilibili.com/video/BV1Sb421J7ag/",
@@ -844,111 +873,1308 @@
           "source_rating": 4,
           "source_row": 86,
           "verification_status": "原B站视频标题或索引可见，切片表看点交叉核对；未播放核验",
-          "indexed_views_snapshot": "5273"
+          "indexed_views_snapshot": "5273",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-046"
         },
         {
           "id": "v4-D-047",
-          "question": "早年苏弟和DANK1NG合体直播，苏弟负责直播时给旁边的蛋安排了什么工作？",
+          "question": "老粉考古：苏弟还在直播的早期蛋苏同框里，铁蛋坐在旁边帮苏哥干什么？",
           "options": {
             "A": "拿手机拍花絮",
-            "B": "帮忙感谢礼物",
-            "C": "帮他选地图",
+            "B": "帮他选地图",
+            "C": "帮忙感谢礼物",
             "D": "替他看回放"
           },
-          "answer": "B",
+          "answer": "C",
           "answer_text": "帮忙感谢礼物",
           "topic": "职业故事",
           "source_url": "https://www.bilibili.com/video/BV1RVyoYiEA7/",
           "source_title": "来看21年苏弟直播圈米让蛋在旁边感谢给孩子羡慕坏了 Dank1ng和苏弟早期合体视频考古",
           "source_rating": 4,
           "source_row": 90,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-047"
         },
         {
           "id": "v4-D-048",
           "question": "蛋总看迷你打开摄像头时，弹幕给迷你的经典动物比喻是什么？",
           "options": {
-            "A": "河豚",
-            "B": "鲶鱼",
-            "C": "鼻涕鱼",
-            "D": "水母"
+            "A": "水母",
+            "B": "鼻涕鱼",
+            "C": "鲶鱼",
+            "D": "河豚"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "鼻涕鱼",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV12NTJzKES4/",
           "source_title": "DANK1NG看迷你开摄像头直播，弹幕说长的像鼻涕鱼，看到迷你的脸绷不住了，太搞了",
           "source_rating": 4,
           "source_row": 101,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-048"
+        },
+        {
+          "id": "v4-D-049",
+          "question": "“哎呀冬瓜强”名场面发生时，几位主播正在玩什么游戏？",
+          "options": {
+            "A": "你画我猜",
+            "B": "国王游戏",
+            "C": "谁是卧底",
+            "D": "真心话大冒险"
+          },
+          "answer": "D",
+          "answer_text": "真心话大冒险",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1Nu2iYiEsR/",
+          "source_title": "kita你喜不喜欢你苏哥！",
+          "source_rating": 5,
+          "source_row": 44,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-049"
+        },
+        {
+          "id": "v4-D-050",
+          "question": "早期“我们是熊弟”那次四人团建，蛋、苏、荔枝之外的第四位队友是谁？",
+          "options": {
+            "A": "迷你",
+            "B": "冬瓜强",
+            "C": "XCC",
+            "D": "老手"
+          },
+          "answer": "C",
+          "answer_text": "XCC",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1Ca4y1m7cW/",
+          "source_title": "DANKING，荔枝，苏弟,XCC《致命公司》爆笑瞬间,让你从头笑到尾！不错过任何一个笑点！",
+          "source_rating": 4,
+          "source_row": 60,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-050"
+        },
+        {
+          "id": "v4-D-051",
+          "question": "瓦区元旦晚会蛋苏合体，另外两位一起开办晚会的主播是谁？",
+          "options": {
+            "A": "迷你、老手",
+            "B": "冬瓜强、阿乐",
+            "C": "水晶哥、节奏",
+            "D": "康康、XCC"
+          },
+          "answer": "D",
+          "answer_text": "康康、XCC",
+          "topic": "主播联动",
+          "source_url": "https://www.bilibili.com/video/BV1Nw411V7oo/",
+          "source_title": "DANK1NG苏弟康康XCC开办瓦区元旦晚会，苏弟一手离歌踢电门真是无敌",
+          "source_rating": 5,
+          "source_row": 62,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-051"
+        },
+        {
+          "id": "v4-D-052",
+          "question": "蛋苏假装吵架时，两人一度从游戏语音互怼升级为什么？",
+          "options": {
+            "A": "连麦唱歌",
+            "B": "打电话",
+            "C": "发邮件",
+            "D": "朋友圈互评"
+          },
+          "answer": "B",
+          "answer_text": "打电话",
+          "topic": "兄弟联动",
+          "source_url": "https://www.bilibili.com/video/BV1kf14z2EVp/",
+          "source_title": "【双视角】蛋苏吵架上升至打电话对喷！两军\n交战不斩乐师，牛蛋吵自己的，鲤鱼炫唱自己\n的两不耽搁！",
+          "source_rating": 5,
+          "source_row": 77,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-052"
+        },
+        {
+          "id": "v4-D-053",
+          "question": "以下哪座城市的名字经常和蛋总的“大拉”梗一起出现？",
+          "options": {
+            "A": "天津",
+            "B": "厦门",
+            "C": "大连",
+            "D": "青岛"
+          },
+          "answer": "D",
+          "answer_text": "青岛",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1TXq3BTEZn/",
+          "source_title": "蛋讲讲青岛大拉呗",
+          "source_rating": 5,
+          "source_row": 95,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-053"
+        },
+        {
+          "id": "v4-D-054",
+          "question": "以下哪个牌子曾因“火腿肠”梗被蛋粉反复提起？",
+          "options": {
+            "A": "得利斯",
+            "B": "双汇",
+            "C": "雨润",
+            "D": "金锣"
+          },
+          "answer": "B",
+          "answer_text": "双汇",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1kf421d77g/",
+          "source_title": "danking看女主播锐评《双汇火腿肠》",
+          "source_rating": 5,
+          "source_row": 96,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-054"
+        },
+        {
+          "id": "v4-D-055",
+          "question": "蛋苏落水整活后，铁蛋自己的经典姿势被水友怎么称呼？",
+          "options": {
+            "A": "抱赛道",
+            "B": "滑赛道",
+            "C": "亲赛道",
+            "D": "拜赛道"
+          },
+          "answer": "C",
+          "answer_text": "亲赛道",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1aSt1e5EyZ/",
+          "source_title": "DANK1NG复盘自己和苏弟落水视频，看自己亲赛道和苏弟漏机油笑到岔气",
+          "source_rating": 5,
+          "source_row": 110,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-055"
+        },
+        {
+          "id": "v4-D-056",
+          "question": "🥚被粉丝调侃像哪位EXO成员？",
+          "options": {
+            "A": "边伯贤",
+            "B": "吴世勋",
+            "C": "朴灿烈",
+            "D": "金钟仁"
+          },
+          "answer": "B",
+          "answer_text": "吴世勋",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1q6iFBQEbV/",
+          "source_title": "吴世勋合集",
+          "source_rating": 5,
+          "source_row": 147,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-056"
+        },
+        {
+          "id": "v4-D-057",
+          "question": "蛋总的饮品梗把哪种汽水和冰美式联系起来？",
+          "options": {
+            "A": "橙汁",
+            "B": "红茶",
+            "C": "可乐",
+            "D": "雪碧"
+          },
+          "answer": "C",
+          "answer_text": "可乐",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1Gm4y1n7Zm/",
+          "source_title": "《可乐冰美式》",
+          "source_rating": 5,
+          "source_row": 170,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-D-057"
+        },
+        {
+          "id": "v4-D-058",
+          "question": "蛋总看NiKo纪录片看到破防时，冲屏幕反复喊的是什么？",
+          "options": {
+            "A": "不要换枪",
+            "B": "不要拆包",
+            "C": "不要回头",
+            "D": "不要上去"
+          },
+          "answer": "D",
+          "answer_text": "不要上去",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV15y41187EP/",
+          "source_title": "danking看niko记录片潸然泪下，直言21年simple太强了1.75看到niko图三经典名场面当场破防niko不要上去啊！😭😭😭",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-058"
+        },
+        {
+          "id": "v4-D-059",
+          "question": "NiKo五杀后蛋总激动回看，水友调侃这把枪终于没背叛NiKo，是哪把？",
+          "options": {
+            "A": "格洛克",
+            "B": "鸟狙",
+            "C": "USP",
+            "D": "沙鹰"
+          },
+          "answer": "D",
+          "answer_text": "沙鹰",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1AJ4m1J7Eh/",
+          "source_title": "DANKIING反复观看NIKO五杀,这次最信任的沙鹰没有背叛他,年度级名场面！NIKO做到了！-大火烤蛋-大火烤蛋",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-059"
+        },
+        {
+          "id": "v4-D-060",
+          "question": "蛋总考古紫色名场面之外，同一回顾合集还收录哪种标志性步法？",
+          "options": {
+            "A": "太空步",
+            "B": "企鹅步",
+            "C": "蝴蝶步",
+            "D": "螃蟹步"
+          },
+          "answer": "D",
+          "answer_text": "螃蟹步",
+          "topic": "名场面",
+          "source_url": "https://www.bilibili.com/video/BV1apXyYnEps/",
+          "source_title": "DANK1NG回顾自己名场面——紫色别tm在那断了+螃蟹步 节目效果拉满了-夙偃_DANK1NG切片-夙偃_DANK1NG切片",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-060"
+        },
+        {
+          "id": "v4-D-061",
+          "question": "蛋总跟kaze连麦“认爹”后，欠了kaze什么？",
+          "options": {
+            "A": "一顿饭",
+            "B": "一件队服",
+            "C": "一把刀",
+            "D": "一张贴纸"
+          },
+          "answer": "A",
+          "answer_text": "一顿饭",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1Mz4y1n7Rc/",
+          "source_title": "DANK1NK连麦kaze，当场认爹，承认自己是亚一狙？dank1ng直接欠了kaze一顿饭-小凡ov0-小凡ov0",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-061"
+        },
+        {
+          "id": "v4-D-062",
+          "question": "蛋总在职业比赛公屏中曾和哪位狙击手开过“索吻”的玩笑？",
+          "options": {
+            "A": "device",
+            "B": "kaze",
+            "C": "Jame",
+            "D": "s1mple"
+          },
+          "answer": "B",
+          "answer_text": "kaze",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1Yh411M7Qy/",
+          "source_title": "dank1ng竟公屏索吻kaze！？【职业哥整活场面！#17】RMR-Yuukaze-Yuukaze",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-062"
+        },
+        {
+          "id": "v4-D-063",
+          "question": "蛋总七夕收到陪玩表白，这波节目效果是谁提前安排的？",
+          "options": {
+            "A": "荔枝",
+            "B": "XCC",
+            "C": "冬瓜强",
+            "D": "苏弟"
+          },
+          "answer": "D",
+          "answer_text": "苏弟",
+          "topic": "兄弟联动",
+          "source_url": "https://www.bilibili.com/video/BV1R4421Z7GB/",
+          "source_title": "DANK1NG七夕当晚被苏弟点的陪玩表白，少年的脸红胜过一切情话-小凡ov0-小凡ov0-哔哩哔哩视频",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-063"
+        },
+        {
+          "id": "v4-D-065",
+          "question": "上海大师赛蛋苏看哪位老熟人打出五杀时，直呼“上来就TOP10”？",
+          "options": {
+            "A": "XCC",
+            "B": "康康",
+            "C": "LYSOAR",
+            "D": "Smoggy"
+          },
+          "answer": "A",
+          "answer_text": "XCC",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1PD421V7N8/",
+          "source_title": "上海大师赛首个五杀！danking苏弟看XCC五杀ACE“上来就top10”凯文XCC!_游戏集锦",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-065"
+        },
+        {
+          "id": "v4-D-066",
+          "question": "蛋总被苏弟荔枝落在原地后误以为自己获得什么路演机会，结果遭拒？",
+          "options": {
+            "A": "上台跳舞",
+            "B": "上台主持",
+            "C": "上台唱歌",
+            "D": "上台抽奖"
+          },
+          "answer": "C",
+          "answer_text": "上台唱歌",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV16N4y1W78j/",
+          "source_title": "danking被苏弟荔枝抛下，原地孤苦伶仃，遇到路演直播间被串子搞到了，以为要上台唱歌结果被狠狠拒绝-长生剑客续长生-长生剑客续长生-哔哩哔哩视频",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-066"
+        },
+        {
+          "id": "v4-D-067",
+          "question": "蛋总试玩一个能对技能道具起作用的新特工并直呼无敌，说的是哪位？",
+          "options": {
+            "A": "TEJO",
+            "B": "CLOVE",
+            "C": "ISO",
+            "D": "VETO"
+          },
+          "answer": "D",
+          "answer_text": "VETO",
+          "topic": "无畏契约",
+          "source_url": "https://www.bilibili.com/video/BV1nDxMzrESd/",
+          "source_title": "DANKING品鉴无畏契约新特工VETO，后续直呼这英雄无敌了啊，连技能道具都能直接打掉（全程录像带字幕）#卖无畏契约上7881平台",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-067"
+        },
+        {
+          "id": "v4-D-068",
+          "question": "蛋苏一起研究强队Demo时，水友给这段节目起了什么名字？",
+          "options": {
+            "A": "铁甲小宝",
+            "B": "铁B阿童木",
+            "C": "天禄葫芦娃",
+            "D": "无畏赛亚人"
+          },
+          "answer": "B",
+          "answer_text": "铁B阿童木",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1yS421w7CH/",
+          "source_title": "DANK1NG苏弟研究强队demo《铁B阿童木》",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-068"
+        },
+        {
+          "id": "v4-D-069",
+          "question": "蛋总看EDG巴黎冠军赛失利，反复表示不想再看到队伍使用哪个特工？",
+          "options": {
+            "A": "雷兹",
+            "B": "捷风",
+            "C": "霓虹",
+            "D": "夜露"
+          },
+          "answer": "D",
+          "answer_text": "夜露",
+          "topic": "赛场观察",
+          "source_url": "https://www.bilibili.com/video/BV13PWLzuEF9/",
+          "source_title": "〖无畏契约〗众主播看EDG冠军赛惨遭TL淘汰",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-069"
+        },
+        {
+          "id": "v4-D-070",
+          "question": "蛋总与S1Mon双排向他学了哪位特工的单向闪技巧？",
+          "options": {
+            "A": "KAY/O",
+            "B": "斯凯",
+            "C": "铁臂",
+            "D": "盖可"
+          },
+          "answer": "A",
+          "answer_text": "KAY/O",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV18kmhYaE5o/",
+          "source_title": "DANK1NG和S1mon双排，跟着谢孟勋学KO无敌单向闪！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-070"
+        },
+        {
+          "id": "v4-D-071",
+          "question": "蛋苏驰骋亚服的双排切片中，铁蛋连杀与翻车齐飞时使用的特工是谁？",
+          "options": {
+            "A": "雷兹",
+            "B": "霓虹",
+            "C": "捷风",
+            "D": "壹决"
+          },
+          "answer": "B",
+          "answer_text": "霓虹",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1osX7BCEec/",
+          "source_title": "别跟牛人玩钱！DANK1NG 苏弟驰骋亚服,蛋的霓虹连杀与白给齐飞要素过多,牛人苏弟残局1V4上演职业级从容,康神来了跟苏弟玩钱也得丢200！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-071"
+        },
+        {
+          "id": "v4-D-072",
+          "question": "蛋总聊签约无畏契约，说明不限制CS，但以后不再打哪款游戏？",
+          "options": {
+            "A": "三角洲行动",
+            "B": "PUBG",
+            "C": "永劫无间",
+            "D": "APEX英雄"
+          },
+          "answer": "A",
+          "answer_text": "三角洲行动",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1bmjVz1EYq/",
+          "source_title": "DANK1NG谈自己准备签约无畏契约了，并且不会限制cs的任何事情，但是以后不会打三角洲了。",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-072"
+        },
+        {
+          "id": "v4-D-073",
+          "question": "“人不能忘本啊！我爱____！”蛋总的经典宣言里缺了什么？",
+          "options": {
+            "A": "无畏契约",
+            "B": "英雄联盟",
+            "C": "CS",
+            "D": "穿越火线"
+          },
+          "answer": "C",
+          "answer_text": "CS",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1Am421T7iY/",
+          "source_title": "Dank1ng：“人不能忘本啊！我爱CS！” 明天上海大师赛我不播了！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-073"
+        },
+        {
+          "id": "v4-D-074",
+          "question": "“苏弟已是过往”，蛋总用来调侃牛人的新搭档叫什么？",
+          "options": {
+            "A": "杰米",
+            "B": "老手",
+            "C": "迷你",
+            "D": "凯文"
+          },
+          "answer": "A",
+          "answer_text": "杰米",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1a8411k7Fn/",
+          "source_title": "苏弟已是过往，DANK1NG的新搭档杰米版本强势，以后跟杰米开黑苏弟就在直播间外听着吧-小凡ov0-小凡ov0",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-074"
+        },
+        {
+          "id": "v4-D-075",
+          "question": "“你是DANK1NG。”按著名身份错位梗，下一句是？",
+          "options": {
+            "A": "那你叫什么",
+            "B": "那你在哪",
+            "C": "那我走了",
+            "D": "那我是谁"
+          },
+          "answer": "D",
+          "answer_text": "那我是谁",
+          "topic": "名场面",
+          "source_url": "https://www.bilibili.com/video/BV1iH4y1g71H/",
+          "source_title": "“你是dank1ng。那我是谁？”",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-075"
+        },
+        {
+          "id": "v4-D-077",
+          "question": "老节目里蛋苏和马西西讨论的虎牙斗鱼双平台直播主播是谁？",
+          "options": {
+            "A": "玩机器",
+            "B": "冬瓜强",
+            "C": "QUQU",
+            "D": "茄子"
+          },
+          "answer": "C",
+          "answer_text": "QUQU",
+          "topic": "主播联动",
+          "source_url": "https://www.bilibili.com/video/BV1xy411B7te/",
+          "source_title": "QUQU虎牙斗鱼双平台直播真正的两头圈，DANK1NG苏弟马西西商讨应对之法，喜欢玩CS的有福了，QUQU只玩CS",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-077"
+        },
+        {
+          "id": "v4-D-078",
+          "question": "蛋总查房牛人后感叹“还有这种直播的啊”，牛人当时在播谁的内容？",
+          "options": {
+            "A": "迷你",
+            "B": "水晶哥",
+            "C": "康康",
+            "D": "蛋总自己"
+          },
+          "answer": "D",
+          "answer_text": "蛋总自己",
+          "topic": "兄弟联动",
+          "source_url": "https://www.bilibili.com/video/BV1gJfvBYEyw/",
+          "source_title": "牛人牛大了！蛋神难绷苏弟每天直播内容竟是盗播你蛋哥：还有这种直播的啊？",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-078"
+        },
+        {
+          "id": "v4-D-079",
+          "question": "蛋苏迷三排被打成“路边一条”的三角洲切片，地点是哪张地图？",
+          "options": {
+            "A": "航天基地",
+            "B": "长弓溪谷",
+            "C": "零号大坝",
+            "D": "巴克什"
+          },
+          "answer": "A",
+          "answer_text": "航天基地",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1wurYY3Ext/",
+          "source_title": "〖Danking〗蛋和苏弟、迷你连排三局绝密航天基地，连续三局被轻松爆杀！路边一条！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-079"
+        },
+        {
+          "id": "v4-D-080",
+          "question": "康康的哪句口号火出瓦圈，连蛋总看CS比赛时也听见了？",
+          "options": {
+            "A": "Nice try",
+            "B": "Good game",
+            "C": "Let's go",
+            "D": "No way"
+          },
+          "answer": "C",
+          "answer_text": "Let's go",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1i6LE6QEN6/",
+          "source_title": "CS2比赛现场惊现ZmjjKK梗！ let's go！Dank1ng：你康哥现在火出圈了呀，王俊凯表演赛都在let's go！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-080"
+        },
+        {
+          "id": "v4-D-081",
+          "question": "蛋总看EXO时夸吴世勋太帅了，当时在听哪首歌？",
+          "options": {
+            "A": "狼与美女",
+            "B": "上瘾",
+            "C": "咆哮",
+            "D": "MAMA"
+          },
+          "answer": "C",
+          "answer_text": "咆哮",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1MTaYzzEZW/",
+          "source_title": "DANK1NG看EXO咆哮，夸赞吴世勋长的太帅了，随后凡凡那突然蹦出来给蛋吓一跳",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-081"
+        },
+        {
+          "id": "v4-D-082",
+          "question": "“不上超凡就上超话”对应蛋总与哪位明星的游戏联动？",
+          "options": {
+            "A": "王俊凯",
+            "B": "王源",
+            "C": "易烊千玺",
+            "D": "鹿晗"
+          },
+          "answer": "A",
+          "answer_text": "王俊凯",
+          "topic": "主播联动",
+          "source_url": "https://www.bilibili.com/video/BV1SUrTYmE8b/",
+          "source_title": "DANKING和王俊凯打游戏不上超凡就上超话！_VALORANT",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-082"
+        },
+        {
+          "id": "v4-D-083",
+          "question": "蛋总炼金成功后弹幕反而绷不住的名场面，出了哪款皮肤？",
+          "options": {
+            "A": "潘多拉魔盒",
+            "B": "迈阿密风云",
+            "C": "树篱迷宫",
+            "D": "深红之网"
+          },
+          "answer": "C",
+          "answer_text": "树篱迷宫",
+          "topic": "CS2 整活",
+          "source_url": "https://www.bilibili.com/video/BV15oUtBZEqd/",
+          "source_title": "DANK1NG炼金出树篱迷宫弹幕全吓哭了？！谁tm让他炼的啊，呜呜呜呜呜真出了你又不高兴了",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-083"
+        },
+        {
+          "id": "v4-D-084",
+          "question": "蛋看donk打出精彩五杀还调侃是NiKo之下第一人，这次donk用了什么武器？",
+          "options": {
+            "A": "沙鹰",
+            "B": "吹风机",
+            "C": "双枪",
+            "D": "鸟狙"
+          },
+          "answer": "C",
+          "answer_text": "双枪",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1Ek23BjELq/",
+          "source_title": "蛋看donk双枪五杀把鸡哥打笑：不愧是niko之下第一人",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-084"
+        },
+        {
+          "id": "v4-D-085",
+          "question": "NiKo和b1t残局单挑时，NiKo哪一举动让蛋总当场破防？",
+          "options": {
+            "A": "跳投",
+            "B": "切刀",
+            "C": "换弹",
+            "D": "丢闪"
+          },
+          "answer": "B",
+          "answer_text": "切刀",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1QVtme2Ehz/",
+          "source_title": "danking看NIKO和Bit 残局1V1单挑 看到尼公子切刀被爆头 直接破防大哭-idan蛋炒饭-idan蛋炒饭",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-085"
+        },
+        {
+          "id": "v4-D-086",
+          "question": "蛋总打PL连续排到哪位老艺术家，开麦就进入节目效果？",
+          "options": {
+            "A": "玩机器",
+            "B": "QUQU",
+            "C": "茄子",
+            "D": "马西西"
+          },
+          "answer": "C",
+          "answer_text": "茄子",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1MWBBYxELZ/",
+          "source_title": "〖上〗dank1ng打PL连续两把排到老茄子，老艺术家开口就是节目效果！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-086"
+        },
+        {
+          "id": "v4-D-087",
+          "question": "“我要打上海Major”的应援梗传播到了海外，蛋总看到水友举牌的场馆位于哪座城市？",
+          "options": {
+            "A": "柏林",
+            "B": "巴黎",
+            "C": "哥本哈根",
+            "D": "斯德哥尔摩"
+          },
+          "answer": "C",
+          "answer_text": "哥本哈根",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1xZ421q7WY/",
+          "source_title": "danking看哥本哈根场馆水友举牌子：我要打上海Major 现场大喊DANKING！闹麻了",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-087"
+        },
+        {
+          "id": "v4-D-088",
+          "question": "蛋苏互相不服时，除了瓦和CS，还曾用哪种棋类游戏决胜负？",
+          "options": {
+            "A": "象棋",
+            "B": "五子棋",
+            "C": "国际象棋",
+            "D": "围棋"
+          },
+          "answer": "B",
+          "answer_text": "五子棋",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV14t421P7z8/",
+          "source_title": "〖双视角〗danking和苏弟下五子棋，danking“精湛”棋艺差点把苏弟仿生人打成faker表情包！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-088"
+        },
+        {
+          "id": "v4-D-090",
+          "question": "蛋苏玩《艾尔登法环》时蛋总冒充高玩跑酷去打的经典Boss是谁？",
+          "options": {
+            "A": "蒙格",
+            "B": "拉塔恩",
+            "C": "恶兆妖鬼",
+            "D": "葛瑞克"
+          },
+          "answer": "D",
+          "answer_text": "葛瑞克",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1jJ4m1n79P/",
+          "source_title": "苏弟和danking玩艾尔登法环，danking冒充高玩，一路跑酷到boss房前，然后呼朋唤友力斩葛瑞克！-长生剑客续长生-长生剑客续长生",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-090"
+        },
+        {
+          "id": "v4-D-091",
+          "question": "蛋苏排到海外EDG粉丝，蛋总说还要让对方爱上自己，匹配发生在哪个服？",
+          "options": {
+            "A": "国服",
+            "B": "日服",
+            "C": "港服",
+            "D": "欧服"
+          },
+          "answer": "B",
+          "answer_text": "日服",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1RBnXeJErL/",
+          "source_title": "DANKING排到日服EDG康康粉丝,孩子苏弟尽显cn实力风采,DAN:我让他不止喜欢EDG,我还要让他爱上我！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-091"
+        },
+        {
+          "id": "v4-D-092",
+          "question": "蛋总直播发现“紫色洋芋”时玩的是哪款游戏？",
+          "options": {
+            "A": "米塔",
+            "B": "甜蜜之家",
+            "C": "逃生",
+            "D": "女鬼桥"
+          },
+          "answer": "A",
+          "answer_text": "米塔",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1aj9ZYdEDw/",
+          "source_title": "DANKING搞笑名场面！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-092"
+        },
+        {
+          "id": "v4-D-093",
+          "question": "蛋总听到TFBOYS哪首歌时曾激情跟着音乐互动？",
+          "options": {
+            "A": "样YOUNG",
+            "B": "宠爱",
+            "C": "大梦想家",
+            "D": "不完美小孩"
+          },
+          "answer": "C",
+          "answer_text": "大梦想家",
+          "topic": "才艺名场面",
+          "source_url": "https://www.bilibili.com/video/BV1aj9ZYdEDw/",
+          "source_title": "DANKING搞笑名场面！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-093"
+        },
+        {
+          "id": "v4-D-094",
+          "question": "蛋总过年时曾用哪种民俗表演给水友拜年？",
+          "options": {
+            "A": "舞狮",
+            "B": "变脸",
+            "C": "踩高跷",
+            "D": "舞龙"
+          },
+          "answer": "A",
+          "answer_text": "舞狮",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1aj9ZYdEDw/",
+          "source_title": "DANKING搞笑名场面！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-094"
+        },
+        {
+          "id": "v4-D-095",
+          "question": "铁蛋做网络趣味人格测试，第一次结果不满意。这次做的是什么测试？",
+          "options": {
+            "A": "SBTI",
+            "B": "九型人格",
+            "C": "大五人格",
+            "D": "霍兰德测试"
+          },
+          "answer": "A",
+          "answer_text": "SBTI",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1aj9ZYdEDw/",
+          "source_title": "DANKING搞笑名场面！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-095"
+        },
+        {
+          "id": "v4-D-096",
+          "question": "蛋总品鉴时代少年团翻唱，“嚼柠檬”对应哪首歌？",
+          "options": {
+            "A": "打上花火",
+            "B": "Lemon",
+            "C": "LOSER",
+            "D": "Pretender"
+          },
+          "answer": "B",
+          "answer_text": "Lemon",
+          "topic": "才艺名场面",
+          "source_url": "https://www.bilibili.com/video/BV1aj9ZYdEDw/",
+          "source_title": "DANKING搞笑名场面！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-096"
+        },
+        {
+          "id": "v4-D-097",
+          "question": "蛋粉所说的“尼爹”指的是哪位CS选手？",
+          "options": {
+            "A": "m0NESY",
+            "B": "donk",
+            "C": "NiKo",
+            "D": "ropz"
+          },
+          "answer": "C",
+          "answer_text": "NiKo",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1y7meBREyR/",
+          "source_title": "DANK1NG看niko和zweih鬼畜二创哄堂大孝，ni爹伟大无需多言",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-097"
+        },
+        {
+          "id": "v4-D-099",
+          "question": "蛋苏重温CS全场指挥的名场面里，蛋总气到拿什么家具开玩笑？",
+          "options": {
+            "A": "书架",
+            "B": "电竞椅",
+            "C": "电脑桌",
+            "D": "沙发"
+          },
+          "answer": "B",
+          "answer_text": "电竞椅",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1ui421Z7u8/",
+          "source_title": "DANKING苏弟天禄组合，苏弟重温CS蛋全场指挥苏弟，游戏结束气得蛋要电竞椅砸苏弟！-Thanks__-_-_--danking 搞笑切片。-哔哩哔哩视频",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-099"
+        },
+        {
+          "id": "v4-D-100",
+          "question": "蛋总被哪位PRX选手的集锦震撼，节目中冒出邀请他进瓦战队的想法？",
+          "options": {
+            "A": "forsaken",
+            "B": "d4v41",
+            "C": "something",
+            "D": "Jinggg"
+          },
+          "answer": "A",
+          "answer_text": "forsaken",
+          "topic": "赛场观察",
+          "source_url": "https://www.bilibili.com/video/BV1dV4y1r7i6/",
+          "source_title": "DANK1NG直播打瓦看谁都像职业，看XCC弟弟forsaken的集锦被震惊欲邀请加入瓦战队-小凡ov0-小凡ov0-哔哩哔哩视频",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-100"
+        },
+        {
+          "id": "v4-D-101",
+          "question": "XCC虎牙首秀时，蛋总到场捧场并留下哪句经典宣言？",
+          "options": {
+            "A": "我们是兄弟",
+            "B": "我们是师徒",
+            "C": "我们是同学",
+            "D": "我们是对手"
+          },
+          "answer": "A",
+          "answer_text": "我们是兄弟",
+          "topic": "主播联动",
+          "source_url": "https://www.bilibili.com/video/BV1mF4m1L7do/",
+          "source_title": "亚一狙XCC虎牙首秀，DANK1NG前来捧场，经典我们是兄弟！_VALORANT",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-101"
+        },
+        {
+          "id": "v4-D-102",
+          "question": "DANK1NG早年在TYLOO打CS职业时，主要担任什么位置？",
+          "options": {
+            "A": "狙击手",
+            "B": "突破手",
+            "C": "自由人",
+            "D": "辅助位"
+          },
+          "answer": "A",
+          "answer_text": "狙击手",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1K34y1K798/",
+          "source_title": "DANK1NG，亚一狙的回忆录！莽是莽村的莽，天是天禄的天！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-102",
+          "additional_evidence": "https://blog.huya.com/news/43727"
+        },
+        {
+          "id": "v4-D-103",
+          "question": "蛋总职业时期曾获BLAST亚洲预选赛的哪项个人荣誉？",
+          "options": {
+            "A": "最佳新人",
+            "B": "最佳指挥",
+            "C": "赛事MVP",
+            "D": "最佳教练"
+          },
+          "answer": "C",
+          "answer_text": "赛事MVP",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1YG4y1v7ZK/",
+          "source_title": "DANK1NG本人B站自我介绍；主页索引收录BLAST Asia Qualifier MVP",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-103",
+          "additional_evidence": "https://www.sgamer.com/news/202208/40625.html"
+        },
+        {
+          "id": "v4-D-104",
+          "question": "“莽是莽村的莽，天是____的天”，蛋总回忆录里的空白是什么？",
+          "options": {
+            "A": "天空",
+            "B": "天禄",
+            "C": "天梯",
+            "D": "天才"
+          },
+          "answer": "B",
+          "answer_text": "天禄",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1K34y1K798/",
+          "source_title": "DANK1NG，亚一狙的回忆录！莽是莽村的莽，天是天禄的天！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-104"
+        },
+        {
+          "id": "v4-D-105",
+          "question": "以下哪个名字是DANK1NG的本名？",
+          "options": {
+            "A": "郑永康",
+            "B": "苏麒芳",
+            "C": "谢孟勋",
+            "D": "吕郑豪"
+          },
+          "answer": "D",
+          "answer_text": "吕郑豪",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1K34y1K798/",
+          "source_title": "DANK1NG，亚一狙的回忆录！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-105",
+          "additional_evidence": "https://m.dongqiudi.com/article/4794609.html"
+        },
+        {
+          "id": "v4-D-106",
+          "question": "前天禄狙击手蛋总与现役天禄狙击手单挑大狙，被打得直接下播，对方是？",
+          "options": {
+            "A": "JamYoung",
+            "B": "Jee",
+            "C": "XCC",
+            "D": "kaze"
+          },
+          "answer": "B",
+          "answer_text": "Jee",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1hFbvz3E2L/",
+          "source_title": "Jee单挑DANK1NG大狙纯虐菜！直接给铁蛋打下播！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-106"
+        },
+        {
+          "id": "v4-D-107",
+          "question": "蛋总出现幽默操作后，苏弟试图帮他解围，蛋总的经典自嘲是？",
+          "options": {
+            "A": "别说了苏弟，还能翻的",
+            "B": "别夸了苏弟，我都懂的",
+            "C": "别急了苏弟，下一把的",
+            "D": "别洗了苏弟，洗不干净的"
+          },
+          "answer": "D",
+          "answer_text": "别洗了苏弟，洗不干净的",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1Dy421a7JS/",
+          "source_title": "蛋总幽默操作把自己干沉默了：别洗了苏弟，洗不干净的",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-107"
+        },
+        {
+          "id": "v4-D-108",
+          "question": "三小只开黑时，蛋总调侃“苏弟能杀是苏神”，却把自己戏称成什么？",
+          "options": {
+            "A": "苏妹",
+            "B": "苏菲",
+            "C": "苏润发",
+            "D": "苏老师"
+          },
+          "answer": "B",
+          "answer_text": "苏菲",
+          "topic": "三小只",
+          "source_url": "https://www.bilibili.com/video/BV1LN4y1e7yZ/",
+          "source_title": "DANK1NG苏弟和荔枝开黑争风吃醋，但是苏弟能杀是苏神，我蛋吸女生血是苏菲",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-108"
+        },
+        {
+          "id": "v4-D-109",
+          "question": "蛋苏因为道具吵起来，蛋总称“没有道具的人也用上了”，是谁的一句话引起的？",
+          "options": {
+            "A": "老手",
+            "B": "节奏",
+            "C": "康康",
+            "D": "S1Mon"
+          },
+          "answer": "D",
+          "answer_text": "S1Mon",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1nDVXzKEYf/",
+          "source_title": "苏弟蛋总激情互喷吵架单挑，蛋总：Simon一句话让没有道具的人也用上了！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-109"
+        },
+        {
+          "id": "v4-D-110",
+          "question": "蛋总职业生涯曾打进哪座城市举办的CS Major正赛？",
+          "options": {
+            "A": "里约热内卢",
+            "B": "巴黎",
+            "C": "安特卫普",
+            "D": "斯德哥尔摩"
+          },
+          "answer": "D",
+          "answer_text": "斯德哥尔摩",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1K34y1K798/",
+          "source_title": "DANK1NG，亚一狙的回忆录！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-110",
+          "additional_evidence": "https://www.hltv.org/stats/players/events/16207/dank1ng"
+        },
+        {
+          "id": "v4-D-111",
+          "question": "老粉喊蛋总“亚一狙”，这一称号最初与他在哪款游戏的职业生涯有关？",
+          "options": {
+            "A": "无畏契约",
+            "B": "PUBG",
+            "C": "CS",
+            "D": "穿越火线"
+          },
+          "answer": "C",
+          "answer_text": "CS",
+          "topic": "赛事回忆",
+          "source_url": "https://www.bilibili.com/video/BV1tC4y1d7Ff/",
+          "source_title": "亚一狙——DANK1NG",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-D-111",
+          "additional_evidence": "https://blog.huya.com/news/43727"
         }
       ]
     },
     {
       "person": "Karsamzing苏弟",
-      "count": 61,
+      "count": 102,
       "questions": [
         {
           "id": "v4-S-001",
-          "question": "苏弟认真演唱，水晶哥在旁配合反应形成经典唱歌节目，曲目是哪首？",
+          "question": "牛人哪首周杰伦歌曲的演唱版本，曾配合水晶哥的反应成为名场面？",
           "options": {
-            "A": "我落泪情绪零碎",
-            "B": "搁浅",
+            "A": "搁浅",
+            "B": "我落泪情绪零碎",
             "C": "我不配",
             "D": "说好的幸福呢"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "我落泪情绪零碎",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV16z421B7vS/",
           "source_title": "苏弟唱哭水晶哥《我落泪情绪零碎》",
           "source_rating": 5,
           "source_row": 14,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-001"
         },
         {
           "id": "v4-S-002",
-          "question": "EDG夺冠相关线下活动上，面对牛人现场采访反应忍不住吐槽的是哪位主持人？",
+          "question": "“苏弟是人我吃”出自哪位主持人在EDG夺冠活动上的现场反应？",
           "options": {
-            "A": "唯嘉",
-            "B": "希然",
-            "C": "余霜",
-            "D": "骆歆"
+            "A": "骆歆",
+            "B": "余霜",
+            "C": "希然",
+            "D": "唯嘉"
           },
-          "answer": "A",
+          "answer": "D",
           "answer_text": "唯嘉",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1JvsLeaEYL/",
           "source_title": "唯嘉：苏弟是人我吃",
           "source_rating": 5,
           "source_row": 17,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-002"
         },
         {
           "id": "v4-S-003",
-          "question": "丫丫线“这算不算吃饭”的老梗，争论的餐饮品牌是哪家？",
+          "question": "“这不算吃饭”是苏弟与丫丫之间关于哪家餐厅的著名争论？",
           "options": {
-            "A": "巴奴",
-            "B": "海底捞",
-            "C": "捞王",
+            "A": "海底捞",
+            "B": "捞王",
+            "C": "巴奴",
             "D": "凑凑"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "海底捞",
           "topic": "联动名场面",
           "source_url": "https://www.bilibili.com/video/BV1rmUkYDEzT/",
           "source_title": "YamZzi她说海底捞不算饭",
           "source_rating": 5,
           "source_row": 23,
-          "verification_status": "原B站视频标题已核对，未播放核验"
+          "verification_status": "原B站视频标题已核对，未播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-003"
         },
         {
           "id": "v4-S-004",
-          "question": "“那个冬天又杀回来了”的回忆向切片，将丫丫互动与哪首歌连接起来？",
+          "question": "“那个冬天又杀回来了”，丫丫党经常用哪首歌唤醒这段回忆？",
           "options": {
-            "A": "Haru Haru",
-            "B": "像中枪一样",
-            "C": "雪之花",
+            "A": "雪之花",
+            "B": "Haru Haru",
+            "C": "像中枪一样",
             "D": "眼鼻嘴"
           },
           "answer": "D",
@@ -958,14 +2184,16 @@
           "source_title": "那个冬天又杀回来了？但是《眼鼻嘴》怎么唱",
           "source_rating": 5,
           "source_row": 24,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-004"
         },
         {
           "id": "v4-S-005",
-          "question": "Kita吐槽苏弟发出奇怪声音时，切片中她给这种声音取的经典称呼是？",
+          "question": "Kita听苏哥怪叫之后，给他的声音起了什么外号？",
           "options": {
-            "A": "播音腔",
-            "B": "气泡音",
+            "A": "气泡音",
+            "B": "播音腔",
             "C": "电流麦",
             "D": "极品龟男音"
           },
@@ -976,52 +2204,58 @@
           "source_title": "Kita直说苏弟是极品龟男音",
           "source_rating": 5,
           "source_row": 28,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-005"
         },
         {
           "id": "v4-S-006",
-          "question": "牛人不停自言自语的切片里，被碎碎念逗到崩溃追问“到底谁在问”的搭档是谁？",
+          "question": "“到底谁在问！”被牛人自言自语整崩溃的三小只成员是谁？",
           "options": {
-            "A": "丫丫",
+            "A": "荔枝",
             "B": "迷你",
-            "C": "Kita",
-            "D": "荔枝"
+            "C": "丫丫",
+            "D": "Kita"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "荔枝",
           "topic": "三小只",
           "source_url": "https://www.bilibili.com/video/BV1hH3wzKEro/",
           "source_title": "苏弟自言自语嘴没停过，荔枝直接疯了",
           "source_rating": 5,
           "source_row": 30,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-006"
         },
         {
           "id": "v4-S-007",
-          "question": "丫丫和苏弟重约双排的回归联动里，她邀请苏弟去哪个城市看比赛？",
+          "question": "丫丫与牛人重新双排后，曾邀请苏哥到哪座城市看比赛？",
           "options": {
-            "A": "釜山",
-            "B": "曼谷",
-            "C": "首尔",
-            "D": "东京"
+            "A": "首尔",
+            "B": "釜山",
+            "C": "东京",
+            "D": "曼谷"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "首尔",
           "topic": "联动名场面",
           "source_url": "https://www.bilibili.com/video/BV14UupzHEQt/",
           "source_title": "苏弟丫丫约上双排：全都回来了",
           "source_rating": 5,
           "source_row": 32,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-007"
         },
         {
           "id": "v4-S-008",
-          "question": "迷你、锅盖第三视角记录苏弟街头演唱并吸引路人驻足，这次路演唱的是？",
+          "question": "锅盖与迷你围观苏哥街头路演时，苏哥唱了哪首歌？",
           "options": {
             "A": "只是太爱你",
-            "B": "我是真的爱上你",
-            "C": "天外来物",
-            "D": "爱错"
+            "B": "爱错",
+            "C": "我是真的爱上你",
+            "D": "天外来物"
           },
           "answer": "A",
           "answer_text": "只是太爱你",
@@ -1030,51 +2264,57 @@
           "source_title": "苏弟街头演唱《只是太爱你》",
           "source_rating": 5,
           "source_row": 41,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-008"
         },
         {
           "id": "v4-S-009",
-          "question": "水晶哥等主播围观苏弟在杯赛中喊“不想玩了”的红温切片，背景是什么赛事？",
+          "question": "苏哥红温喊“我不想玩了”、水晶哥等主播看热闹，发生在哪场主播赛事？",
           "options": {
-            "A": "解说杯",
-            "B": "开瓦杯",
-            "C": "冠军赛",
+            "A": "冠军赛",
+            "B": "解说杯",
+            "C": "开瓦杯",
             "D": "大师赛"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "解说杯",
           "topic": "赛场整活",
           "source_url": "https://www.bilibili.com/video/BV18Y1RzME6x/",
           "source_title": "众主播看苏弟解说杯彻底红温",
           "source_rating": 5,
           "source_row": 43,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-009"
         },
         {
           "id": "v4-S-010",
-          "question": "真心话大冒险被问喜不喜欢苏哥后，Kita那声经典回应喊出的名字是谁？",
+          "question": "Kita被问“你喜不喜欢你苏哥”时，接了哪句经典回应？",
           "options": {
-            "A": "DANK1NG",
-            "B": "冬瓜强",
-            "C": "XCC",
-            "D": "苏弟"
+            "A": "哎呀！冬瓜强",
+            "B": "哎呀！DANK1NG",
+            "C": "哎呀！XCC",
+            "D": "哎呀！苏弟"
           },
-          "answer": "B",
-          "answer_text": "冬瓜强",
+          "answer": "A",
+          "answer_text": "哎呀！冬瓜强",
           "topic": "主播联动",
           "source_url": "https://www.bilibili.com/video/BV1Nu2iYiEsR/",
           "source_title": "kita你喜不喜欢你苏哥！",
           "source_rating": 5,
           "source_row": 44,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-010"
         },
         {
           "id": "v4-S-011",
-          "question": "把牛人和多位线下嘉宾的互动剪成连续考验，粉丝给这个系列起了什么名字？",
+          "question": "牛牛传媒户外考验苏哥的各种节目，被水友合称为什么？",
           "options": {
-            "A": "苏弟三板斧",
+            "A": "牛人七问",
             "B": "苏神九考",
-            "C": "牛人七问",
+            "C": "苏弟三板斧",
             "D": "牛棚挑战赛"
           },
           "answer": "B",
@@ -1084,68 +2324,76 @@
           "source_title": "苏神九考（户外版）",
           "source_rating": 5,
           "source_row": 46,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-011"
         },
         {
           "id": "v4-S-012",
-          "question": "苏弟解说杯期间出现节目性“开圈”时，切片标题将哪首歌曲和这个场景联系在一起？",
+          "question": "“谁圈得过你啊苏哥”解说杯名场面中，伴随牛人开圈的是哪首歌？",
           "options": {
-            "A": "隆里电丝",
-            "B": "苦咖啡",
-            "C": "歃血",
-            "D": "朝天门"
+            "A": "朝天门",
+            "B": "歃血",
+            "C": "苦咖啡",
+            "D": "隆里电丝"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "朝天门",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV14n1yziET4/",
           "source_title": "【苏弟】众宾欢也，众主播看牛人解说杯起节奏直接《朝天门》开圈“谁圈的过你啊苏哥”",
           "source_rating": 5,
           "source_row": 47,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-012"
         },
         {
           "id": "v4-S-013",
-          "question": "“打你们辟谷啦”原版名场面中，苏弟在玩哪款游戏给队友报点？",
+          "question": "牛人报点时喊“打你们辟谷啦！”玩的是什么游戏？",
           "options": {
-            "A": "APEX英雄",
+            "A": "PUBG",
             "B": "三角洲行动",
-            "C": "PUBG",
-            "D": "堡垒之夜"
+            "C": "堡垒之夜",
+            "D": "APEX英雄"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "PUBG",
           "topic": "游戏整活",
           "source_url": "https://www.bilibili.com/video/BV1ze4y147z7/",
           "source_title": "打你们辟谷啦！（原版）",
           "source_rating": 5,
           "source_row": 48,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-013"
         },
         {
           "id": "v4-S-014",
-          "question": "全力苏那次演唱《朝天门》的798节目，现场反应特别热烈的是哪位主播？",
+          "question": "全力苏在798唱《朝天门》时，哪位户外主播反应格外热烈？",
           "options": {
             "A": "节奏",
-            "B": "冬瓜强",
-            "C": "童锦程",
-            "D": "水晶哥"
+            "B": "水晶哥",
+            "C": "冬瓜强",
+            "D": "童锦程"
           },
-          "answer": "C",
+          "answer": "D",
           "answer_text": "童锦程",
           "topic": "主播联动",
           "source_url": "https://www.bilibili.com/video/BV1YKJo6PE57/",
           "source_title": "超越原唱！全力苏弟最燃《朝天门》看嗨童锦程！以下犯上就是弄dank1ng!",
           "source_rating": 5,
           "source_row": 49,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-014"
         },
         {
           "id": "v4-S-015",
-          "question": "苏弟回忆网吧到职业之路后，将经历总结为人生的什么？",
+          "question": "回忆从网吧到职业赛场的经历后，苏哥曾说“人生就是一个____”。",
           "options": {
-            "A": "判断题",
-            "B": "填空题",
+            "A": "填空题",
+            "B": "判断题",
             "C": "选择题",
             "D": "附加题"
           },
@@ -1156,51 +2404,37 @@
           "source_title": "苏弟回想职业路；忆往昔职业坎坷；追梦少年终妥协",
           "source_rating": 5,
           "source_row": 52,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-015"
         },
         {
           "id": "v4-S-016",
-          "question": "芜湖户外苏弟想帮嘉宾引流，锅盖把“直播间号”误理解成了什么？",
+          "question": "苏哥让锅盖报直播间号准备帮她引流，锅盖却报了什么？",
           "options": {
             "A": "手机尾号",
-            "B": "车牌号",
-            "C": "酒店房间号",
-            "D": "排队取号"
+            "B": "酒店房间号",
+            "C": "排队取号",
+            "D": "车牌号"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "酒店房间号",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV13pbe64ESY/",
           "source_title": "苏弟想帮女队员引流，让妹子报直播间号，结果妹子报了酒店房间号，给牛人听懵了",
           "source_rating": 5,
           "source_row": 55,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
-        },
-        {
-          "id": "v4-S-017",
-          "question": "牛人组成“银河战舰”并让队友自我介绍的线下团播，玩的是什么游戏？",
-          "options": {
-            "A": "PUBG",
-            "B": "CS2",
-            "C": "无畏契约",
-            "D": "三角洲行动"
-          },
-          "answer": "A",
-          "answer_text": "PUBG",
-          "topic": "户外整活",
-          "source_url": "https://www.bilibili.com/video/BV1vqyazVE8t/",
-          "source_title": "【苏弟】牛人吃鸡户外组成银河战舰，队伍里有十一锅盖等熟人，牛人让她们自我介绍，锅盖直接爆了！",
-          "source_rating": 5,
-          "source_row": 56,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-016"
         },
         {
           "id": "v4-S-018",
-          "question": "牛人那次一边唱歌一边抹眼泪，歌词之外被水友记住的“回家辽”切片，他唱的是？",
+          "question": "“回家辽～”名场面，牛人一边唱哪首歌一边抹眼泪？",
           "options": {
             "A": "戒烟",
-            "B": "说谎",
-            "C": "离歌",
+            "B": "离歌",
+            "C": "说谎",
             "D": "慢慢"
           },
           "answer": "A",
@@ -1210,142 +2444,158 @@
           "source_title": "苏弟跟祖祖发微信又被拒绝 一边唱《戒烟》一边抹眼泪",
           "source_rating": 5,
           "source_row": 57,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-018"
         },
         {
           "id": "v4-S-019",
-          "question": "水友常说的“没人嗦”梗，收录来源是苏弟演唱哪一首歌的切片？",
+          "question": "“没人嗦”这个牛人唱歌梗对应哪首歌的经典切片？",
           "options": {
-            "A": "其实",
+            "A": "体面",
             "B": "绅士",
             "C": "演员",
-            "D": "体面"
+            "D": "其实"
           },
-          "answer": "A",
+          "answer": "D",
           "answer_text": "其实",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1hyLx6AEUD/",
           "source_title": "苏弟《其实》 冬瓜强danking天天阿乐洛宝小温馨儿小青",
           "source_rating": 5,
           "source_row": 58,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-019"
         },
         {
           "id": "v4-S-020",
-          "question": "苏弟与童锦程联动被剪成“三阶段全力苏”的那次经典合唱是？",
+          "question": "“三阶段全力苏”与童锦程合唱的经典曲目是哪首？",
           "options": {
-            "A": "爱错",
+            "A": "葡萄成熟时",
             "B": "说谎",
-            "C": "慢慢",
-            "D": "葡萄成熟时"
+            "C": "爱错",
+            "D": "慢慢"
           },
-          "answer": "C",
+          "answer": "D",
           "answer_text": "慢慢",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1rmJd6jE26/",
           "source_title": "史上最佳版本！ 三阶段全力苏献唱《慢慢》唱哭童锦程！牛人，这样的歌，你竟从未在牛棚对我们唱过！",
           "source_rating": 5,
           "source_row": 59,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-020"
         },
         {
           "id": "v4-S-021",
-          "question": "“十年职业无人知，一朝转___天下知”是回顾苏弟职业生涯纪录片的主题，中间填什么？",
+          "question": "“十年职业无人知，一朝转____天下知”，空格里的字是？",
           "options": {
-            "A": "吃鸡",
+            "A": "瓦",
             "B": "洲",
             "C": "APEX",
-            "D": "瓦"
+            "D": "吃鸡"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "瓦",
           "topic": "职业故事",
           "source_url": "https://www.bilibili.com/video/BV17u411V7eG/",
           "source_title": "十年职业无人知 一朝转瓦天下知 回顾苏弟十年职业生涯",
           "source_rating": 5,
           "source_row": 61,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-021"
         },
         {
           "id": "v4-S-022",
-          "question": "苏弟Kita双排回忆剪辑使用了哪个粉丝熟悉的主题梗？",
+          "question": "以下哪句是苏神Kita党回忆向双排剪辑的经典主题？",
           "options": {
-            "A": "戒了曼波我不习惯",
-            "B": "海底捞不算饭",
-            "C": "那个冬天又回来了",
-            "D": "等一下苏弟"
+            "A": "等一下苏弟",
+            "B": "那个冬天又回来了",
+            "C": "戒了曼波我不习惯",
+            "D": "海底捞不算饭"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "戒了曼波我不习惯",
           "topic": "联动名场面",
           "source_url": "https://www.bilibili.com/video/BV1nQtceNEQp/",
           "source_title": "苏弟kita双排瞬间收集，戒了曼波我不习惯！",
           "source_rating": 5,
           "source_row": 64,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-022"
         },
         {
           "id": "v4-S-023",
-          "question": "牛人凌晨街头那段被调侃录入北影教材的切片，去吃的是哪类美食？",
+          "question": "苏哥凌晨出门吃什么的户外名场面，被调侃为北影教材？",
           "options": {
-            "A": "日式拉面",
-            "B": "铁板烧",
-            "C": "烤冷面",
-            "D": "烧鸟"
+            "A": "烤冷面",
+            "B": "烧鸟",
+            "C": "日式拉面",
+            "D": "铁板烧"
           },
-          "answer": "D",
+          "answer": "B",
           "answer_text": "烧鸟",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1ZK41147LT/",
           "source_title": "karsaj苏弟凌晨沦落街头，深夜去吃烧鸟好烧啊，结尾直接录入北影教材！",
           "source_rating": 5,
           "source_row": 69,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-023"
         },
         {
           "id": "v4-S-024",
-          "question": "芜湖户外收尾时锅盖唱完歌又做了“以下犯上”手势，唱的是哪首？",
+          "question": "芜湖户外锅盖唱完哪首歌，又给牛人做了“以下犯上”的手势？",
           "options": {
             "A": "隆里电丝",
-            "B": "歃血",
-            "C": "地球上最后一朵花",
+            "B": "地球上最后一朵花",
+            "C": "歃血",
             "D": "朝天门"
           },
-          "answer": "B",
+          "answer": "C",
           "answer_text": "歃血",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1omba6hE9i/",
           "source_title": "【苏弟】女主播现场表演唱《歃血》最后献上以下犯上手势真爆了",
           "source_rating": 5,
           "source_row": 71,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-024"
         },
         {
           "id": "v4-S-025",
-          "question": "老手当捧场王的下播才艺片段里，苏弟唱了哪首歌曲？",
+          "question": "老手给苏哥捧场的下播才艺节目中，苏哥唱了哪首TFBOYS的歌？",
           "options": {
-            "A": "剩下的盛夏",
-            "B": "宠爱",
-            "C": "青春修炼手册",
-            "D": "大梦想家"
+            "A": "宠爱",
+            "B": "青春修炼手册",
+            "C": "大梦想家",
+            "D": "剩下的盛夏"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "青春修炼手册",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1NwJ2zTEjN/",
           "source_title": "苏弟下播前来首《青春修炼手册》，老手成捧场王了",
           "source_rating": 5,
           "source_row": 72,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-025"
         },
         {
           "id": "v4-S-026",
-          "question": "水友评价牛人“只有____才会出细活”，空白处对应切片里的什么状态？",
+          "question": "牛人“只有____才会出细活”，空白处对应哪种状态？",
           "options": {
-            "A": "紧张",
+            "A": "疲惫",
             "B": "饥饿",
-            "C": "疲惫",
-            "D": "兴奋"
+            "C": "兴奋",
+            "D": "紧张"
           },
           "answer": "B",
           "answer_text": "饥饿",
@@ -1354,87 +2604,97 @@
           "source_title": "属于牛人的节目效果，苏弟只有饥饿才会出细活！",
           "source_rating": 5,
           "source_row": 78,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-026"
         },
         {
           "id": "v4-S-027",
-          "question": "牛人新年祝福切片里，“把霉运炸掉”的整活对象是什么？",
+          "question": "“打个头，炸一泡，把霉运炸掉！”牛人新年整活的对象是什么？",
           "options": {
-            "A": "雪球",
-            "B": "沙堆",
-            "C": "牛粪",
-            "D": "纸箱"
+            "A": "沙堆",
+            "B": "牛粪",
+            "C": "纸箱",
+            "D": "雪球"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "牛粪",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1v4421c7qR/",
           "source_title": "祝大家新年快乐 万事如意 身体健康！打个头 炸一泡。把霉运炸掉！",
           "source_rating": 5,
           "source_row": 80,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-027"
         },
         {
           "id": "v4-S-028",
-          "question": "苏弟与施姐初次线下见面，现场展示的歌曲是哪首？",
+          "question": "苏弟与施姐初次线下见面，哪首歌被苏哥唱出了名场面？",
           "options": {
-            "A": "听妈妈的话",
-            "B": "爸爸妈妈",
-            "C": "亲爱的那不是爱情",
-            "D": "父亲"
+            "A": "爸爸妈妈",
+            "B": "亲爱的那不是爱情",
+            "C": "父亲",
+            "D": "听妈妈的话"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "爸爸妈妈",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1cRez6BEXs/",
           "source_title": "【苏弟】现场给施姐献唱《爸爸妈妈》老羊恨不得找个缝钻进去",
           "source_rating": 5,
           "source_row": 81,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-028"
         },
         {
           "id": "v4-S-029",
           "question": "施姐被围在中间跳舞那一幕，除了苏弟，另外两个围着她跳舞的人是谁？",
           "options": {
-            "A": "图一一、乔乔",
-            "B": "迷你、凯文",
-            "C": "锅盖、十一",
-            "D": "雪芙、超越"
+            "A": "迷你、凯文",
+            "B": "雪芙、超越",
+            "C": "图一一、乔乔",
+            "D": "锅盖、十一"
           },
-          "answer": "C",
+          "answer": "D",
           "answer_text": "锅盖、十一",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1Lbez6xECa/",
           "source_title": "【施姐】施姐被苏弟、锅盖、十一三人围在中间跳舞，头又要插在水泥地里面了",
           "source_rating": 5,
           "source_row": 82,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-029"
         },
         {
           "id": "v4-S-030",
-          "question": "苏弟女装给哪支无畏契约队伍应援时，“Kami妹妹”造型登场？",
+          "question": "“Kami妹妹”初登场时，苏弟女装是为了给哪支瓦队应援？",
           "options": {
-            "A": "TE",
-            "B": "BLG",
-            "C": "EDG",
-            "D": "FPX"
+            "A": "BLG",
+            "B": "TE",
+            "C": "FPX",
+            "D": "EDG"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "BLG",
           "topic": "角色扮演",
           "source_url": "https://www.bilibili.com/video/BV14M4y1x7PY/",
           "source_title": "【苏弟】苏弟女装应援BLG，kami妹妹上线",
           "source_rating": 5,
           "source_row": 88,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-030"
         },
         {
           "id": "v4-S-031",
-          "question": "“go学长”苏弟进化史切片主要展示哪个电竞资料网站的选手照片？",
+          "question": "想考古“go学长”苏哥的职业选手照片，老粉常翻哪个电竞资料网站？",
           "options": {
-            "A": "VLR.gg",
+            "A": "Liquipedia",
             "B": "HLTV",
-            "C": "Liquipedia",
+            "C": "VLR.gg",
             "D": "5EPlay"
           },
           "answer": "B",
@@ -1444,123 +2704,137 @@
           "source_title": "“go学长”karsa苏弟的进化史（2016-2021）",
           "source_rating": 5,
           "source_row": 89,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-031"
         },
         {
           "id": "v4-S-032",
-          "question": "斗鱼时期苏弟那段“骚舞2.0”切片，发生在他担任什么角色的场合？",
+          "question": "斗鱼时期牛人“骚舞2.0”的婚礼名场面，当时苏哥在婚礼上担任什么角色？",
           "options": {
-            "A": "电竞颁奖嘉宾",
-            "B": "毕业晚会主持",
-            "C": "婚礼伴郎",
-            "D": "周年主持"
+            "A": "毕业晚会主持",
+            "B": "婚礼伴郎",
+            "C": "周年主持",
+            "D": "电竞颁奖嘉宾"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "婚礼伴郎",
           "topic": "舞台整活",
           "source_url": "https://www.bilibili.com/video/BV1Mg4y177bZ/",
           "source_title": "苏弟《骚舞2.0》 热舞？？？发酒疯！！！！",
           "source_rating": 5,
           "source_row": 93,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-032"
         },
         {
           "id": "v4-S-033",
-          "question": "苏弟搬家前最后一播用歌曲告别出租屋，那段回忆录对应的是哪座城市？",
+          "question": "牛人深情唱歌告别以前的出租屋，那间房位于哪座城市？",
           "options": {
-            "A": "钦州",
-            "B": "北海",
+            "A": "北海",
+            "B": "防城港",
             "C": "南宁",
-            "D": "防城港"
+            "D": "钦州"
           },
-          "answer": "D",
+          "answer": "B",
           "answer_text": "防城港",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1jp421f73F/",
           "source_title": "【防城港回忆录】苏弟搬家前最后一播 深情演唱《只是太爱你》告别出租屋！",
           "source_rating": 5,
           "source_row": 94,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-033"
         },
         {
           "id": "v4-S-034",
-          "question": "苏弟回顾到虎牙这段经历时，特别感谢哪位主播当初支持他转瓦？",
+          "question": "苏哥回顾转瓦经历时，说当时唯一支持他的主播是谁？",
           "options": {
             "A": "水晶哥",
-            "B": "YJJ炮神",
-            "C": "冬瓜强",
+            "B": "冬瓜强",
+            "C": "YJJ炮神",
             "D": "节奏"
           },
-          "answer": "B",
+          "answer": "C",
           "answer_text": "YJJ炮神",
           "topic": "职业故事",
           "source_url": "https://www.bilibili.com/video/BV1TC411p7Ps/",
           "source_title": "苏弟深情讲来虎牙一年的经历！蛋是帮的我最多的！ 炮神是唯一支持我转瓦的！k神真的大大的好！",
           "source_rating": 5,
           "source_row": 98,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-034"
         },
         {
           "id": "v4-S-035",
-          "question": "“借你俩去带货”式双人相声剪辑，苏弟的另一位搭档是？",
+          "question": "苏哥和谁的双人相声被水友评价“可以去带货了”？",
           "options": {
-            "A": "康康",
-            "B": "XCC",
-            "C": "老手",
-            "D": "迷你"
+            "A": "迷你",
+            "B": "老手",
+            "C": "XCC",
+            "D": "康康"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "老手",
           "topic": "主播联动",
           "source_url": "https://www.bilibili.com/video/BV12DJRzvExH/",
           "source_title": "苏弟留一手双人相声；“两个人可以去带货了”",
           "source_rating": 5,
           "source_row": 105,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-035"
         },
         {
           "id": "v4-S-036",
-          "question": "“谁家小孩”切片里苏弟说饿了，想吃的东西是什么？",
+          "question": "“谁家小孩？苏哥我饿了”，牛人想吃什么？",
           "options": {
-            "A": "意面",
-            "B": "披萨",
-            "C": "汉堡",
-            "D": "炸鸡"
+            "A": "汉堡",
+            "B": "意面",
+            "C": "炸鸡",
+            "D": "披萨"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "披萨",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1fGkozUEvT/",
           "source_title": "谁家小孩？",
           "source_rating": 5,
           "source_row": 106,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-036"
         },
         {
           "id": "v4-S-037",
-          "question": "牛人街头模仿韩语MV、被调侃在世权志龙的那次，演绎了哪首歌？",
+          "question": "牛人街头化身“在世权志龙”，模仿的是哪首MV？",
           "options": {
-            "A": "Blue",
-            "B": "Haru Haru",
-            "C": "Crooked",
-            "D": "Loser"
+            "A": "Haru Haru",
+            "B": "Crooked",
+            "C": "Loser",
+            "D": "Blue"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "Haru Haru",
           "topic": "户外整活",
           "source_url": "https://www.bilibili.com/video/BV1UWpm6rED9/",
           "source_title": "苏弟街头演绎《Haru Haru》MV，大秀韩语：西八！简直是在世权志龙！",
           "source_rating": 5,
           "source_row": 107,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-037"
         },
         {
           "id": "v4-S-038",
-          "question": "“神话排位在线叫妈”的经典牛人反应，水友把这一梗与哪款游戏关联？",
+          "question": "牛人“在线叫妈妈”的神话排位名场面出自哪个游戏？",
           "options": {
-            "A": "PUBG",
+            "A": "三角洲行动",
             "B": "CS2",
-            "C": "三角洲行动",
+            "C": "PUBG",
             "D": "无畏契约"
           },
           "answer": "D",
@@ -1570,16 +2844,18 @@
           "source_title": "Karsaj苏弟 神话排位 在线叫妈！！！！",
           "source_rating": 5,
           "source_row": 108,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-038"
         },
         {
           "id": "v4-S-039",
-          "question": "苏弟和阿乐的爆笑唱跳切片中，弹幕记住的“广西—广东”家电组合是什么？",
+          "question": "苏弟和阿乐的斗鱼唱跳名场面中，水友记住了哪组家电搭配？",
           "options": {
             "A": "广西空调、广东冰箱",
-            "B": "广西冰箱、广东空调",
-            "C": "广西电视、广东风扇",
-            "D": "广西洗衣机、广东电饭煲"
+            "B": "广西电视、广东风扇",
+            "C": "广西洗衣机、广东电饭煲",
+            "D": "广西冰箱、广东空调"
           },
           "answer": "A",
           "answer_text": "广西空调、广东冰箱",
@@ -1588,18 +2864,20 @@
           "source_title": "【苏弟】没喝多！！！给大伙才艺展示！唱跳主播证明自己！！！",
           "source_rating": 5,
           "source_row": 109,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-039"
         },
         {
           "id": "v4-S-040",
-          "question": "苏弟那段已经被水友反复模仿的足球应援舞蹈，大家叫它什么？",
+          "question": "提到苏弟的足球应援舞，牛牛粉丝最容易想到哪一支？",
           "options": {
             "A": "皇马热身舞",
-            "B": "马竞战舞",
-            "C": "曼城冠军舞",
-            "D": "巴萨庆祝舞"
+            "B": "曼城冠军舞",
+            "C": "巴萨庆祝舞",
+            "D": "马竞战舞"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "马竞战舞",
           "topic": "舞台整活",
           "source_url": "https://www.bilibili.com/video/BV1KKpG6MEJW/",
@@ -1607,126 +2885,140 @@
           "source_rating": 5,
           "source_row": 111,
           "verification_status": "公开切片与虎牙相关节目索引交叉核对；原链接未播放核验",
-          "corroborating_url": "https://www.bilibili.com/video/BV1CNYb6MEDT/"
+          "corroborating_url": "https://www.bilibili.com/video/BV1CNYb6MEDT/",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-040"
         },
         {
           "id": "v4-S-041",
           "question": "解说杯夺冠后，苏哥与老板娘相关的回忆向MV采用哪首歌？",
           "options": {
-            "A": "爱很简单",
+            "A": "唯一",
             "B": "小幸运",
-            "C": "靠近",
-            "D": "唯一"
+            "C": "爱很简单",
+            "D": "靠近"
           },
-          "answer": "C",
+          "answer": "D",
           "answer_text": "靠近",
           "topic": "联动名场面",
           "source_url": "https://www.bilibili.com/video/BV1eEUqzvEm8/",
           "source_title": "苏哥和老板娘的mv《靠近》“世界都在变，唯独你傻傻的在我身边”",
           "source_rating": 5,
           "source_row": 113,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-041"
         },
         {
           "id": "v4-S-042",
-          "question": "除了足球应援舞，苏弟给维嘉展示过的另一段电竞舞蹈是什么？",
+          "question": "除了马竞战舞，苏哥还给维嘉展示过哪种电竞舞蹈？",
           "options": {
-            "A": "VCT冠军舞",
-            "B": "MSI开幕舞",
-            "C": "LEC颁奖舞",
-            "D": "EMEA开幕舞"
+            "A": "EMEA开幕舞",
+            "B": "LEC颁奖舞",
+            "C": "MSI开幕舞",
+            "D": "VCT冠军舞"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "EMEA开幕舞",
           "topic": "舞台整活",
           "source_url": "https://www.bilibili.com/video/BV1tgpz6EEQH/",
           "source_title": "苏弟给维嘉展示两段舞蹈《马竞战舞》和EMEA开幕舞",
           "source_rating": 5,
           "source_row": 121,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-042"
         },
         {
           "id": "v4-S-043",
           "question": "苏弟领唱、锅盖参与，司机听完才反应过来是苏神的那次歌曲是什么？",
           "options": {
-            "A": "刚刚好",
-            "B": "天外来物",
+            "A": "意外",
+            "B": "刚刚好",
             "C": "演员",
-            "D": "意外"
+            "D": "天外来物"
           },
-          "answer": "B",
+          "answer": "D",
           "answer_text": "天外来物",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1emeB6WEzj/",
           "source_title": "苏弟领衔锅盖唱《天外来物》唱似施姐！铁O司机听完歌才发现惊呼苏神！",
           "source_rating": 5,
           "source_row": 126,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-043"
         },
         {
           "id": "v4-S-044",
           "question": "康康和苏弟双排对话外国玩家时，康康拿什么证明自己的赛场荣誉？",
           "options": {
-            "A": "冠军赛击杀卡面",
-            "B": "狂徒上的冠军挂坠",
-            "C": "特工契约称号",
+            "A": "特工契约称号",
+            "B": "冠军赛击杀卡面",
+            "C": "狂徒上的冠军挂坠",
             "D": "幻影上的选手签名"
           },
-          "answer": "B",
+          "answer": "C",
           "answer_text": "狂徒上的冠军挂坠",
           "topic": "赛场整活",
           "source_url": "https://www.bilibili.com/video/BV1WxGC6tEFy/",
           "source_title": "康康苏弟双排被老外压力后康神当场怒喷：看清我狂徒的冠军挂坠 再来教我玩游戏！",
           "source_rating": 5,
           "source_row": 134,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-044"
         },
         {
           "id": "v4-S-045",
           "question": "苏弟用“决定一”做整活宣布把天赋带到别处，模仿的NBA球员是？",
           "options": {
-            "A": "勒布朗·詹姆斯",
-            "B": "凯文·杜兰特",
-            "C": "德里克·罗斯",
-            "D": "斯蒂芬·库里"
+            "A": "德里克·罗斯",
+            "B": "斯蒂芬·库里",
+            "C": "勒布朗·詹姆斯",
+            "D": "凯文·杜兰特"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "勒布朗·詹姆斯",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1S3SjBXEXM/",
           "source_title": "苏弟回归！化身詹姆苏！发表决定一 离开EDG！将天赋带到龟南游戏",
           "source_rating": 5,
           "source_row": 135,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-045"
         },
         {
           "id": "v4-S-046",
-          "question": "苏润发的赌神Cos为了还原角色，一边洗牌一边吃什么？",
+          "question": "牛人化身“苏润发”模仿赌神，洗牌时拿什么吃？",
           "options": {
-            "A": "饼干",
-            "B": "瓜子",
-            "C": "巧克力",
-            "D": "薄荷糖"
+            "A": "瓜子",
+            "B": "巧克力",
+            "C": "薄荷糖",
+            "D": "饼干"
           },
-          "answer": "C",
+          "answer": "B",
           "answer_text": "巧克力",
           "topic": "角色扮演",
           "source_url": "https://www.bilibili.com/video/BV1jQr5BuEgu/",
           "source_title": "苏弟COS周润发赌神整活洗牌吃巧克力 弹幕来了句服务员来两瓶雪碧",
           "source_rating": 5,
           "source_row": 137,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-046"
         },
         {
           "id": "v4-S-047",
-          "question": "“三年之后又三年”“对不起，我是差人”的牛朝伟，Cos的是哪部电影？",
+          "question": "“三年之后又三年”“对不起，我是差人”，牛朝伟在模仿什么电影？",
           "options": {
-            "A": "寒战",
-            "B": "无间道",
+            "A": "无间道",
+            "B": "暗战",
             "C": "伤城",
-            "D": "暗战"
+            "D": "寒战"
           },
-          "answer": "B",
+          "answer": "A",
           "answer_text": "无间道",
           "topic": "角色扮演",
           "source_url": "https://www.bilibili.com/video/BV1fSzLBrE9Z/",
@@ -1734,88 +3026,98 @@
           "source_rating": 5,
           "source_row": 138,
           "verification_status": "原B站视频标题或索引可见，切片表看点交叉核对；未播放核验",
-          "indexed_views_snapshot": "7万"
+          "indexed_views_snapshot": "7万",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-047"
         },
         {
           "id": "v4-S-048",
-          "question": "苏浩南喊“铜锣湾只有一个浩南”，致敬的是哪个电影系列？",
+          "question": "“铜锣湾只有一个浩南”，苏浩南致敬哪个电影系列？",
           "options": {
-            "A": "古惑仔",
+            "A": "英雄本色",
             "B": "旺角卡门",
-            "C": "英雄本色",
-            "D": "赌神"
+            "C": "赌神",
+            "D": "古惑仔"
           },
-          "answer": "A",
+          "answer": "D",
           "answer_text": "古惑仔",
           "topic": "角色扮演",
           "source_url": "https://www.bilibili.com/video/BV1kVrpBTE4M/",
           "source_title": "还有活！继赌神后苏弟COS陈浩南！铜锣湾只有一个浩南 就是我苏浩南！",
           "source_rating": 5,
           "source_row": 139,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-048"
         },
         {
           "id": "v4-S-049",
-          "question": "苏弟查房撞到对方正进行“捏软柿子”节目，送出灯牌的主播是谁？",
+          "question": "苏哥查房时正好撞见哪个主播在玩“捏软柿子”，于是送出了灯牌？",
           "options": {
-            "A": "雪芙",
+            "A": "一只羊",
             "B": "锅盖",
-            "C": "一只羊",
+            "C": "雪芙",
             "D": "图一一"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "雪芙",
           "topic": "联动名场面",
           "source_url": "https://www.bilibili.com/video/BV1sMna6SEy2/",
           "source_title": "苏弟查房雪芙 刚好看到雪芙在捏软柿子 苏弟送出灯牌:😀😀😀😀😀😀 又被崩老头了",
           "source_rating": 5,
           "source_row": 150,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-049"
         },
         {
           "id": "v4-S-050",
-          "question": "切片集收录图一一与苏哥的甜歌联动，选用哪首男女合唱曲？",
+          "question": "“苏哥你好腻害呀”图一一和牛人的甜歌联动，唱的是哪首歌？",
           "options": {
-            "A": "有点甜",
-            "B": "素颜",
+            "A": "小酒窝",
+            "B": "有点甜",
             "C": "简单爱",
-            "D": "小酒窝"
+            "D": "素颜"
           },
-          "answer": "A",
+          "answer": "B",
           "answer_text": "有点甜",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1qiHG6XENM/",
           "source_title": "图一一《有点甜》",
           "source_rating": 5,
           "source_row": 151,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-050"
         },
         {
           "id": "v4-S-051",
           "question": "苏弟与童锦程合唱、童锦程被唱功惊到的一个经典版本是哪首林宥嘉歌曲？",
           "options": {
-            "A": "兜圈",
-            "B": "成全",
-            "C": "浪费",
-            "D": "说谎"
+            "A": "浪费",
+            "B": "兜圈",
+            "C": "说谎",
+            "D": "成全"
           },
-          "answer": "D",
+          "answer": "C",
           "answer_text": "说谎",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1zQJd6CE25/",
           "source_title": "苏弟和童锦程合唱《说谎》 ，牛人唱功惊呆童锦程",
           "source_rating": 5,
           "source_row": 152,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-051"
         },
         {
           "id": "v4-S-052",
-          "question": "牛人围观雪芙唱歌后反复说“你就不会”，他吐槽她不会唱哪类歌？",
+          "question": "牛人“你就不会”的经典吐槽中，雪芙正在唱哪一类歌？",
           "options": {
             "A": "粤语歌",
-            "B": "日语歌",
-            "C": "韩语歌",
-            "D": "英语歌"
+            "B": "韩语歌",
+            "C": "英语歌",
+            "D": "日语歌"
           },
           "answer": "A",
           "answer_text": "粤语歌",
@@ -1824,34 +3126,38 @@
           "source_title": "【苏弟】牛人ob雪芙，雪芙在唱粤语歌，牛人说雪芙根本不会唱，把雪芙惹生气了！！！",
           "source_rating": 5,
           "source_row": 156,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-052"
         },
         {
           "id": "v4-S-053",
-          "question": "童锦程运镜特写的“全力苏”唱歌片段，除了对唱《葡萄成熟时》，牛人还展示了哪首？",
+          "question": "童锦程运镜拍“全力苏”唱歌，除了《葡萄成熟时》，牛人还唱了哪首歌？",
           "options": {
-            "A": "富士山下",
-            "B": "单车",
-            "C": "十年",
-            "D": "陀飞轮"
+            "A": "陀飞轮",
+            "B": "十年",
+            "C": "富士山下",
+            "D": "单车"
           },
-          "answer": "D",
+          "answer": "A",
           "answer_text": "陀飞轮",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1qkJf67Eex/",
           "source_title": "苏弟与童锦程对唱《葡萄成熟时》，牛人嘴角根本压不住！后献唱三板斧之《陀飞轮》，感觉把苏弟手绑起来他就不会唱了!童哥运镜神之特写！",
           "source_rating": 5,
           "source_row": 159,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-053"
         },
         {
           "id": "v4-S-054",
-          "question": "牛人“没有技巧，全是感情”演唱的方大同英文名曲，收录切片是哪一首？",
+          "question": "牛人唱方大同歌曲时“情感注入，你们就学吧”，该曲是哪首英文名歌曲？",
           "options": {
-            "A": "Singalongsong",
+            "A": "Nothing's Gonna Change My Love For You",
             "B": "Wonderful Tonight",
             "C": "LOVE Song",
-            "D": "Nothing's Gonna Change My Love For You"
+            "D": "Singalongsong"
           },
           "answer": "C",
           "answer_text": "LOVE Song",
@@ -1860,69 +3166,77 @@
           "source_title": "苏弟唱方大同的《LOVE Song》没有技巧 全是感情 诗人握持",
           "source_rating": 5,
           "source_row": 160,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-054"
         },
         {
           "id": "v4-S-055",
           "question": "苏弟三次递话筒给一只羊，逗她开心时演唱的歌是什么？",
           "options": {
-            "A": "雨爱",
+            "A": "下雨了",
             "B": "晴天",
-            "C": "下雨了",
-            "D": "雨一直下"
+            "C": "雨一直下",
+            "D": "雨爱"
           },
-          "answer": "C",
+          "answer": "A",
           "answer_text": "下雨了",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV11t1AzSEqw/",
           "source_title": "【苏弟】三递话筒给一只羊，唱《下雨了》把一只羊整懵逼了！",
           "source_rating": 5,
           "source_row": 161,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-055"
         },
         {
           "id": "v4-S-056",
-          "question": "苏弟COS火男出镜，哪位户外联动嘉宾的嫌弃表情成了切片看点？",
+          "question": "牛人Cos火男后，哪个户外嘉宾的嫌弃表情被水友反复剪辑？",
           "options": {
             "A": "雪芙",
             "B": "图一一",
-            "C": "锅盖",
-            "D": "乔乔乔大王"
+            "C": "乔乔乔大王",
+            "D": "锅盖"
           },
-          "answer": "D",
+          "answer": "C",
           "answer_text": "乔乔乔大王",
           "topic": "角色扮演",
           "source_url": "https://www.bilibili.com/video/BV1w38v6mEe9/",
           "source_title": "苏弟cos火男吓傻乔乔乔大王：猛虎王嫌弃脸，这牛人魔了！",
           "source_rating": 5,
           "source_row": 163,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-056"
         },
         {
           "id": "v4-S-057",
           "question": "牛人玩到桌子猛晃、弹幕误以为地震的节目效果，发生在哪个游戏系列？",
           "options": {
-            "A": "战地",
-            "B": "三角洲行动",
-            "C": "使命召唤",
-            "D": "绝地求生"
+            "A": "使命召唤",
+            "B": "绝地求生",
+            "C": "战地",
+            "D": "三角洲行动"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "战地",
           "topic": "游戏整活",
           "source_url": "https://www.bilibili.com/video/BV1G5VZzKE8A/",
           "source_title": "狼兵苏弟玩战地仰天狂笑面部狰狞：这才是真实的战场！一炮把网线轰断！战况激烈到人桌猛晃 弹幕以为地震了全在刷苏弟牺牲了",
           "source_rating": 5,
           "source_row": 167,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-057"
         },
         {
           "id": "v4-S-058",
-          "question": "苏弟反复看一段快嘴指挥录像，研究的是EDG哪名选手的沟通？",
+          "question": "牛人曾反复研究哪位EDG选手的快嘴指挥？",
           "options": {
-            "A": "CHICHOO",
-            "B": "S1Mon",
-            "C": "Smoggy",
+            "A": "S1Mon",
+            "B": "Smoggy",
+            "C": "CHICHOO",
             "D": "nobody"
           },
           "answer": "D",
@@ -1932,63 +3246,919 @@
           "source_title": "苏弟反复观看nobody快嘴指挥",
           "source_rating": 4,
           "source_row": 20,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-058"
         },
         {
           "id": "v4-S-059",
           "question": "三小只相关切片里苏弟和荔枝神同步观看选手翻盘，那位选手是谁？",
           "options": {
-            "A": "Sopp",
-            "B": "f0rsakeN",
-            "C": "Something",
-            "D": "Boo"
+            "A": "f0rsakeN",
+            "B": "Boo",
+            "C": "Sopp",
+            "D": "Something"
           },
-          "answer": "A",
+          "answer": "C",
           "answer_text": "Sopp",
           "topic": "赛场观察",
           "source_url": "https://www.bilibili.com/video/BV1WnaY6SEXz/",
           "source_title": "荔枝苏弟神同步看Sopp翻盘",
           "source_rating": 4,
           "source_row": 40,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-059"
         },
         {
           "id": "v4-S-060",
           "question": "苏弟给LYSOAR赛前应援、还加了段Rap，演唱的主曲目是什么？",
           "options": {
-            "A": "我的好兄弟",
-            "B": "朋友",
-            "C": "再见亦是朋友",
-            "D": "兄弟抱一下"
+            "A": "朋友",
+            "B": "我的好兄弟",
+            "C": "兄弟抱一下",
+            "D": "再见亦是朋友"
           },
-          "answer": "D",
+          "answer": "C",
           "answer_text": "兄弟抱一下",
           "topic": "才艺名场面",
           "source_url": "https://www.bilibili.com/video/BV1gDMnzEEm3/",
           "source_title": "苏弟赛前演唱“兄弟抱一下”应援lysoar：卡萨你还记得那晚与你对唱的老手吗? rap尬住全场",
           "source_rating": 4,
           "source_row": 76,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-060"
         },
         {
           "id": "v4-S-061",
-          "question": "牛人开始和AI进行抽象交流、把它当作连麦对象的切片里，那款AI叫啥？",
+          "question": "苏弟连AI都要整活，曾与哪款AI助手进行抽象交流？",
           "options": {
             "A": "通义",
-            "B": "DeepSeek",
-            "C": "文心一言",
-            "D": "豆包"
+            "B": "豆包",
+            "C": "DeepSeek",
+            "D": "文心一言"
           },
-          "answer": "D",
+          "answer": "B",
           "answer_text": "豆包",
           "topic": "直播梗",
           "source_url": "https://www.bilibili.com/video/BV1rEdNYhEot/",
           "source_title": "苏弟龟男人格彻底爆发，竟然开始龟AI“豆包”！高冷“豆包”面对苏弟多次示爱，选择无动于衷！瓦学弟的脸面荡然无存！",
           "source_rating": 4,
           "source_row": 129,
-          "verification_status": "切片集标题与看点文字校对；原片未能播放核验"
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-061"
+        },
+        {
+          "id": "v4-S-062",
+          "question": "蛋苏NBA游戏“45度斩猩台”时，苏哥选的是哪个球星？",
+          "options": {
+            "A": "伦纳德",
+            "B": "安东尼",
+            "C": "詹姆斯",
+            "D": "科比"
+          },
+          "answer": "C",
+          "answer_text": "詹姆斯",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1XE421c77H/",
+          "source_title": "g",
+          "source_rating": 5,
+          "source_row": 15,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-062"
+        },
+        {
+          "id": "v4-S-063",
+          "question": "荔枝被牛人碎碎念整崩溃后，一度喊谁快回来救她？",
+          "options": {
+            "A": "YamZzi",
+            "B": "Kita",
+            "C": "安安",
+            "D": "祖祖"
+          },
+          "answer": "A",
+          "answer_text": "YamZzi",
+          "topic": "三小只",
+          "source_url": "https://www.bilibili.com/video/BV1xc3JzCExB/",
+          "source_title": "荔枝崩溃：丫丫什么时候回来？牛人他疯了",
+          "source_rating": 5,
+          "source_row": 31,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-063"
+        },
+        {
+          "id": "v4-S-066",
+          "question": "牛人直播低谷期吐槽“吵架比弹幕人还多”，吵架发生在哪里？",
+          "options": {
+            "A": "守护群",
+            "B": "微博超话",
+            "C": "游戏公屏",
+            "D": "赛事直播间"
+          },
+          "answer": "A",
+          "answer_text": "守护群",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1LR1DzqEDt/",
+          "source_title": "苏弟难绷水友吵架比弹幕人还多 超级无敌生气暴怒",
+          "source_rating": 5,
+          "source_row": 51,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-066"
+        },
+        {
+          "id": "v4-S-067",
+          "question": "苏弟讲职业来时路时，哪位职业选手在连麦中一直追问？",
+          "options": {
+            "A": "Smoggy",
+            "B": "LYSOAR",
+            "C": "nobody",
+            "D": "S1Mon"
+          },
+          "answer": "B",
+          "answer_text": "LYSOAR",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1ZFtZz1E54/",
+          "source_title": "苏弟回想职业路；忆往昔职业坎坷；追梦少年终妥协",
+          "source_rating": 5,
+          "source_row": 52,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-067"
+        },
+        {
+          "id": "v4-S-068",
+          "question": "牛牛传媒西湖团建兑现徒步惩罚后，回到起点给蛋神展示了哪类才艺？",
+          "options": {
+            "A": "魔术",
+            "B": "篮球挑战",
+            "C": "街头说唱",
+            "D": "女团舞"
+          },
+          "answer": "D",
+          "answer_text": "女团舞",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1V5kzzsExn/",
+          "source_title": "蛋神我们做到了! 苏弟鲤鱼炫凯文完成徒步西湖一圈惩罚 回到最初的起点给蛋神表演女团舞",
+          "source_rating": 4,
+          "source_row": 54,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-068"
+        },
+        {
+          "id": "v4-S-069",
+          "question": "牛人上海户外组织吃鸡银河战舰，谁在自我介绍时想看苏哥击靶？",
+          "options": {
+            "A": "十一",
+            "B": "双双",
+            "C": "小妍",
+            "D": "锅盖"
+          },
+          "answer": "D",
+          "answer_text": "锅盖",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1vqyazVE8t/",
+          "source_title": "【苏弟】牛人吃鸡户外组成银河战舰，队伍里有十一锅盖等熟人，牛人让她们自我介绍，锅盖直接爆了！",
+          "source_rating": 5,
+          "source_row": 56,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-069"
+        },
+        {
+          "id": "v4-S-072",
+          "question": "牛人斗鱼时期在谁的婚礼上表演过“骚舞2.0”？",
+          "options": {
+            "A": "老九",
+            "B": "水晶哥",
+            "C": "节奏",
+            "D": "冬瓜强"
+          },
+          "answer": "D",
+          "answer_text": "冬瓜强",
+          "topic": "舞台整活",
+          "source_url": "https://www.bilibili.com/video/BV1Mg4y177bZ/",
+          "source_title": "苏弟《骚舞2.0》 热舞？？？发酒疯！！！！",
+          "source_rating": 5,
+          "source_row": 93,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-072"
+        },
+        {
+          "id": "v4-S-073",
+          "question": "在回顾来虎牙的经历时，苏哥公开表示哪位主播帮他最多？",
+          "options": {
+            "A": "YJJ炮神",
+            "B": "节奏",
+            "C": "DANK1NG",
+            "D": "水晶哥"
+          },
+          "answer": "C",
+          "answer_text": "DANK1NG",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1TC411p7Ps/",
+          "source_title": "苏弟深情讲来虎牙一年的经历！蛋是帮的我最多的！ 炮神是唯一支持我转瓦的！k神真的大大的好！",
+          "source_rating": 5,
+          "source_row": 98,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-073"
+        },
+        {
+          "id": "v4-S-074",
+          "question": "牛人经典抽象歌曲梗“约过____”，空白是什么？",
+          "options": {
+            "A": "五伯",
+            "B": "二叔",
+            "C": "三舅",
+            "D": "四哥"
+          },
+          "answer": "C",
+          "answer_text": "三舅",
+          "topic": "才艺名场面",
+          "source_url": "https://www.bilibili.com/video/BV1yD4y1N7SQ/",
+          "source_title": "一首《约过三舅》献给大家！",
+          "source_rating": 5,
+          "source_row": 123,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-074"
+        },
+        {
+          "id": "v4-S-075",
+          "question": "牛人玩互动影游被弹幕坑了，弹幕的经典指令是什么？",
+          "options": {
+            "A": "往回走",
+            "B": "让他跑",
+            "C": "先别动",
+            "D": "让他射"
+          },
+          "answer": "D",
+          "answer_text": "让他射",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1RKUdBiEhp/",
+          "source_title": "弹幕：让他射 结果苏弟被连射死两次 怒吼“哪个b说让他射的，拖出来斩了！”",
+          "source_rating": 5,
+          "source_row": 140,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-075"
+        },
+        {
+          "id": "v4-S-076",
+          "question": "牛棚常说的“自动爆米”夸奖话术是哪句？",
+          "options": {
+            "A": "你好勇敢",
+            "B": "你好会唱",
+            "C": "你好认真",
+            "D": "你好腻害"
+          },
+          "answer": "D",
+          "answer_text": "你好腻害",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1BRHV6bEuD/",
+          "source_title": "苏弟ob雪芙锅盖星星大王超越听见你好腻害自动爆米精简版",
+          "source_rating": 5,
+          "source_row": 153,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-076"
+        },
+        {
+          "id": "v4-S-077",
+          "question": "“一个敢教一个敢学”的马竞战舞教学联动中，跟牛人一起跳的嘉宾是谁？",
+          "options": {
+            "A": "锅盖",
+            "B": "图一一",
+            "C": "雪芙",
+            "D": "乔乔乔大王"
+          },
+          "answer": "C",
+          "answer_text": "雪芙",
+          "topic": "舞台整活",
+          "source_url": "https://www.bilibili.com/video/BV1bjJo64EJG/",
+          "source_title": "苏弟和雪芙跳《马竞战舞》",
+          "source_rating": 5,
+          "source_row": 154,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-077"
+        },
+        {
+          "id": "v4-S-079",
+          "question": "牛人玩《战地》时的“龟田麒芳”名场面，他全程反复喊哪个字？",
+          "options": {
+            "A": "舅",
+            "B": "爸",
+            "C": "哥",
+            "D": "叔"
+          },
+          "answer": "A",
+          "answer_text": "舅",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1SjVyz4EMo/",
+          "source_title": "弟玩战地成龟田麒芳：开局铁人三项 化身防城港第一狙击手 全程在喊“舅！舅！舅！”",
+          "source_rating": 5,
+          "source_row": 168,
+          "verification_status": "切片集标题与看点文字校对；原片未能播放核验",
+          "source_type": "provided_clip_list",
+          "fact_id": "v4-S-079"
+        },
+        {
+          "id": "v4-S-080",
+          "question": "苏哥和YamZzi双排时拿着大狙整活，要求丫丫怎么称呼他？",
+          "options": {
+            "A": "欧巴",
+            "B": "忙内",
+            "C": "努那",
+            "D": "阿加西"
+          },
+          "answer": "A",
+          "answer_text": "欧巴",
+          "topic": "联动名场面",
+          "source_url": "https://www.bilibili.com/video/BV1xe411i7A3/",
+          "source_title": "【双视角】苏弟yamzzi双排，苏弟携大狙以胁yamzzi喊欧巴，XCC当面拷打苏弟：为什么yamzzi是你mama-长生剑客续长生-长生剑客续长生",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-080"
+        },
+        {
+          "id": "v4-S-081",
+          "question": "蛋苏看天禄瓦队员erv的关键翻盘名场面时，被剪辑突出的是哪把手枪？",
+          "options": {
+            "A": "制式",
+            "B": "正义",
+            "C": "狂弑",
+            "D": "鬼魅"
+          },
+          "answer": "B",
+          "answer_text": "正义",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1jRRyBdEcL/",
+          "source_title": "〖wtcsgo〗DANK1NG和苏弟看tyloo瓦erv正义六枪五个头翻盘，今年绝对的最佳名场面",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-081"
+        },
+        {
+          "id": "v4-S-082",
+          "question": "“孩子偷偷玩瓦”源于苏弟在哪个服务器野排时偶遇蛋总？",
+          "options": {
+            "A": "国服",
+            "B": "新加坡服",
+            "C": "日服",
+            "D": "港服"
+          },
+          "answer": "D",
+          "answer_text": "港服",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1DN4y1D7WN/",
+          "source_title": "苏弟港服野排偶遇dank1ng！孩子偷偷玩瓦一开麦就绷不住了！苏蛋组合闹麻",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-082"
+        },
+        {
+          "id": "v4-S-083",
+          "question": "苏弟结束一线CS选手生涯后，曾在TYLOO-CS分部担任哪种幕后职务？",
+          "options": {
+            "A": "赛事分析师",
+            "B": "教练",
+            "C": "俱乐部经理",
+            "D": "领队"
+          },
+          "answer": "B",
+          "answer_text": "教练",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV13CPxz9EUe/",
+          "source_title": "kita加入了EGG的女队，DANK1NG知道苏弟要当教练回忆起了被苏弟毁掉职业生涯的记忆",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-083",
+          "additional_evidence": "https://m.dongqiudi.com/article/4794609.html"
+        },
+        {
+          "id": "v4-S-084",
+          "question": "蛋苏户外“你吃过大骚鱿鱼吗”的名场面，是在测试哪类软件？",
+          "options": {
+            "A": "同声传译",
+            "B": "拍照识物",
+            "C": "实时变声",
+            "D": "导航播报"
+          },
+          "answer": "A",
+          "answer_text": "同声传译",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1Py41187QA/",
+          "source_title": "你吃过大骚鱿鱼吗 仿生人测试同传翻译软件 苏弟DANKING户外合体",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-084"
+        },
+        {
+          "id": "v4-S-085",
+          "question": "老粉考古，早期苏弟ID叫Karsa时，粉丝曾怎样称呼蛋苏组合？",
+          "options": {
+            "A": "牛狼",
+            "B": "天禄双狙",
+            "C": "卡蛋",
+            "D": "苏康"
+          },
+          "answer": "C",
+          "answer_text": "卡蛋",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1Gj411h7Rw/",
+          "source_title": "2023-09-28 电竞吴尊 Karsamzing苏弟 和danking  卡蛋组合连麦解说前的闲聊time",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-085"
+        },
+        {
+          "id": "v4-S-086",
+          "question": "苏弟与节奏二路解说曾请来“大西瓜”，他是哪位FNC选手？",
+          "options": {
+            "A": "Alfajer",
+            "B": "Chronicle",
+            "C": "Boaster",
+            "D": "Derke"
+          },
+          "answer": "C",
+          "answer_text": "Boaster",
+          "topic": "主播联动",
+          "source_url": "https://www.bilibili.com/video/BV1of421D7eQ/",
+          "source_title": "FNC.boaster大西瓜做客仿生人苏弟和节奏二路解说 大B谈到希望G2赢TH 因为要冠军积分去首尔 大B说他的中文明年会更好_VALORANT",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-086"
+        },
+        {
+          "id": "v4-S-087",
+          "question": "苏弟激情开唱，被水友调侃“下次不要再唱了”，当时唱的是哪类比赛主题曲？",
+          "options": {
+            "A": "英雄联盟MSI主题曲",
+            "B": "CS Major主题曲",
+            "C": "无畏契约世界赛主题曲",
+            "D": "中超主题歌"
+          },
+          "answer": "C",
+          "answer_text": "无畏契约世界赛主题曲",
+          "topic": "才艺名场面",
+          "source_url": "https://www.bilibili.com/video/BV18P41147ML/",
+          "source_title": "苏弟开唱无畏契约世界赛主题曲，超燃超激情，下次不要再唱了！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-087"
+        },
+        {
+          "id": "v4-S-088",
+          "question": "蛋苏瓦SOLO里蛋绕背想刀苏哥反遭击杀，水友说蛋错失了什么？",
+          "options": {
+            "A": "能量球",
+            "B": "王冠",
+            "C": "魔法书",
+            "D": "宝箱"
+          },
+          "answer": "C",
+          "answer_text": "魔法书",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1Km4y1s7YT/",
+          "source_title": "苏神和DANKING瓦SOLO猛电孩子 铁蛋绕背想刀遭反杀错失魔法书！_VALORANT",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-088"
+        },
+        {
+          "id": "v4-S-089",
+          "question": "牛人在EDG赛后采访现场突然唱出哪句，逗乐了选手？",
+          "options": {
+            "A": "我太强咯",
+            "B": "我太帅咯",
+            "C": "我真的会了",
+            "D": "我不想输了"
+          },
+          "answer": "B",
+          "answer_text": "我太帅咯",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1kViFeDEA1/",
+          "source_title": "仿生人苏弟采访逗笑新型仿生人S1mon EDG 2:0 FUT后赛后采访 苏弟提问视角 直接开唱 我太帅咯 被康康直言有点丢人了 苏哥",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-089"
+        },
+        {
+          "id": "v4-S-091",
+          "question": "“国服第一保安”说的是苏哥哪位无畏契约特工的Cos？",
+          "options": {
+            "A": "零",
+            "B": "铁臂",
+            "C": "奇乐",
+            "D": "炼狱"
+          },
+          "answer": "A",
+          "answer_text": "零",
+          "topic": "角色扮演",
+          "source_url": "https://www.bilibili.com/video/BV1nF411o7sA/",
+          "source_title": "【苏弟】国服第一保安 COS瑟符 零！！！一摸一样 不是本人我吃！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-091"
+        },
+        {
+          "id": "v4-S-092",
+          "question": "老粉常用“电竞某男神”形容苏哥的颜值，这位男艺人是谁？",
+          "options": {
+            "A": "彭于晏",
+            "B": "吴尊",
+            "C": "吴彦祖",
+            "D": "陈冠希"
+          },
+          "answer": "B",
+          "answer_text": "吴尊",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1JD421u7dg/",
+          "source_title": "电竞吴尊苏弟Karsa在CSGO时期的高光时刻",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-092"
+        },
+        {
+          "id": "v4-S-096",
+          "question": "“苏哥他们骂你！”牛人那句自嘲回应把自己比作什么动物？",
+          "options": {
+            "A": "狼",
+            "B": "猫",
+            "C": "狗",
+            "D": "牛"
+          },
+          "answer": "C",
+          "answer_text": "狗",
+          "topic": "直播梗",
+          "source_url": "https://www.bilibili.com/video/BV1wnmnBjEFK/",
+          "source_title": "牛人神了！大东彦：苏哥他们骂你！苏弟：我就当他们在骂条狗！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-096"
+        },
+        {
+          "id": "v4-S-097",
+          "question": "牛人看monyet敬礼时调侃，哪位选手偷走了自己的人生？",
+          "options": {
+            "A": "buzz",
+            "B": "stax",
+            "C": "Munchkin",
+            "D": "meteor"
+          },
+          "answer": "D",
+          "answer_text": "meteor",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1cCd6YwEw4/",
+          "source_title": "monyet四杀t1敬礼名场面！苏弟直呼meteor偷走了他的人生！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-097"
+        },
+        {
+          "id": "v4-S-098",
+          "question": "苏弟解说forsaken时一本正经说“我拿的不是鼠标，是____”。",
+          "options": {
+            "A": "榴莲",
+            "B": "香蕉",
+            "C": "菠萝",
+            "D": "西瓜"
+          },
+          "answer": "B",
+          "answer_text": "香蕉",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1nJwaz2EBb/",
+          "source_title": "众主播看forsaken神准戍卫，杀完还开始带货了！夜莲没听懂，苏弟：我拿的不是鼠标是香蕉。PRX vs NRG",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-098"
+        },
+        {
+          "id": "v4-S-099",
+          "question": "蛋苏一起打无畏契约水友赛并接受现场采访的线下展会是哪一个？",
+          "options": {
+            "A": "电竞上海节",
+            "B": "ChinaJoy",
+            "C": "英雄联盟嘉年华",
+            "D": "WePlay"
+          },
+          "answer": "B",
+          "answer_text": "ChinaJoy",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1Gb421J7Ci/",
+          "source_title": "chinajoy瓦罗兰特展区danking 苏弟水友赛第一场后采访_VALORANT",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-099"
+        },
+        {
+          "id": "v4-S-100",
+          "question": "牛人解说比赛误进语音频道，产生熟人问候名场面的对象是谁？",
+          "options": {
+            "A": "康康",
+            "B": "老手",
+            "C": "节奏",
+            "D": "荔枝"
+          },
+          "answer": "A",
+          "answer_text": "康康",
+          "topic": "赛场整活",
+          "source_url": "https://www.bilibili.com/video/BV1QBDPYcEnN/",
+          "source_title": "苏弟解说比赛错进kk频道，两人甜蜜问候",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-100"
+        },
+        {
+          "id": "v4-S-101",
+          "question": "牛人参观EDG基地时，偷偷把康康的电脑壁纸换成了什么？",
+          "options": {
+            "A": "蛋骑马",
+            "B": "牛跳舞",
+            "C": "康康夺冠",
+            "D": "天禄队标"
+          },
+          "answer": "A",
+          "answer_text": "蛋骑马",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1EBs4eFEhN/",
+          "source_title": "苏弟参观EDG俱乐部直播回放｜展示康康电脑和瓦设置&把康康电脑壁纸换成蛋骑马&蛋和东哥钊哥康康青训二队单挑&询问EDG回馈礼包都是哪些皮肤&蛋苏摸张理理",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-101"
+        },
+        {
+          "id": "v4-S-102",
+          "question": "蛋总深夜偷跑，苏哥怕队友偷偷毕业赶紧上线打“毁灭者”。这是什么游戏？",
+          "options": {
+            "A": "饥荒联机版",
+            "B": "我的世界",
+            "C": "星露谷物语",
+            "D": "泰拉瑞亚"
+          },
+          "answer": "D",
+          "answer_text": "泰拉瑞亚",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV16SsozkE1E/",
+          "source_title": "DANK1NG深夜重新开播偷跑被苏弟发现，牛人立马上线生怕哥几个毕业了，四人小队一起打毁灭者",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-102"
+        },
+        {
+          "id": "v4-S-103",
+          "question": "牛人户外参加抓动物活动，被粉丝围住合影。活动主要抓哪两种动物？",
+          "options": {
+            "A": "牛、鹅",
+            "B": "猪、鸡",
+            "C": "羊、鸭",
+            "D": "兔、鸽"
+          },
+          "answer": "B",
+          "answer_text": "猪、鸡",
+          "topic": "户外整活",
+          "source_url": "https://www.bilibili.com/video/BV1aj9ZYdEDw/",
+          "source_title": "DANKING搞笑名场面！！！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或合集分段索引核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-103"
+        },
+        {
+          "id": "v4-S-104",
+          "question": "Karsamzing苏弟的本名是哪一个？",
+          "options": {
+            "A": "吕郑豪",
+            "B": "郑永康",
+            "C": "苏麒芳",
+            "D": "王浩哲"
+          },
+          "answer": "C",
+          "answer_text": "苏麒芳",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV17u411V7eG/",
+          "source_title": "十年职业无人知 一朝转瓦天下知 回顾苏弟十年职业生涯",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-104",
+          "additional_evidence": "https://m.dongqiudi.com/article/4794609.html"
+        },
+        {
+          "id": "v4-S-105",
+          "question": "牛牛大学里，🥚与🐮分别代表哪两位主播？",
+          "options": {
+            "A": "DANK1NG、XCC",
+            "B": "DANK1NG、苏弟",
+            "C": "苏弟、DANK1NG",
+            "D": "XCC、苏弟"
+          },
+          "answer": "B",
+          "answer_text": "DANK1NG、苏弟",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV12W421w7v4/",
+          "source_title": "苏弟军训DANK1NG（双人关联切片）",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-105",
+          "additional_evidence": "用户提供《牛牛传媒考题(9).docx》表情题示例及本次明确的蛋牛称呼"
+        },
+        {
+          "id": "v4-S-106",
+          "question": "以下哪个称呼通常指苏弟的粉丝社群？",
+          "options": {
+            "A": "蛋煲",
+            "B": "牛棚",
+            "C": "798大舞台",
+            "D": "天禄青训"
+          },
+          "answer": "B",
+          "answer_text": "牛棚",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1rmJd6jE26/",
+          "source_title": "三阶段全力苏献唱《慢慢》；标题明确提及牛棚",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-106",
+          "additional_evidence": "https://niu123.net/calf-note"
+        },
+        {
+          "id": "v4-S-107",
+          "question": "苏弟直播展示过一批自己的CS金色收藏品，具体是什么？",
+          "options": {
+            "A": "比赛奖牌",
+            "B": "纪念箱",
+            "C": "职业队服",
+            "D": "选手签名贴纸"
+          },
+          "answer": "D",
+          "answer_text": "选手签名贴纸",
+          "topic": "职业故事",
+          "source_url": "https://www.bilibili.com/video/BV1sqzNYhEZX/",
+          "source_title": "苏弟展示卡萨金贴 苏弟：囤了这么多贴纸只为了这波涨",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-107",
+          "additional_evidence": "https://m.dongqiudi.com/article/4794609.html"
+        },
+        {
+          "id": "v4-S-108",
+          "question": "苏哥虎牙首播给蛋总送礼时开玩笑，等蛋总出什么再送？",
+          "options": {
+            "A": "个人皮肤",
+            "B": "新队服",
+            "C": "新头像框",
+            "D": "选手贴纸"
+          },
+          "answer": "D",
+          "answer_text": "选手贴纸",
+          "topic": "兄弟联动",
+          "source_url": "https://www.bilibili.com/video/BV1RV4y1h77Z/",
+          "source_title": "苏弟首播抠出1000给蛋总送礼反被威胁送5000，苏弟：等你出贴纸送1W！",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-108"
+        },
+        {
+          "id": "v4-S-109",
+          "question": "蛋总、荔枝、康康和苏弟四排吃鸡，苏哥在聊天时惦记康康家里的哪种食物？",
+          "options": {
+            "A": "烧鸟",
+            "B": "香肠",
+            "C": "烤鸭",
+            "D": "腊肉"
+          },
+          "answer": "D",
+          "answer_text": "腊肉",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1Ae411C7Bi/",
+          "source_title": "DAN1KNG荔枝.zmjjkk苏弟四排PUBG吃鸡，蛋被水友叫蛋÷，苏弟想吃康康家腊肉",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-109"
+        },
+        {
+          "id": "v4-S-110",
+          "question": "苏哥曾到蛋总家体验哪款游戏，并惊喜发现那里的玩家也叫自己苏神？",
+          "options": {
+            "A": "穿越火线",
+            "B": "PUBG",
+            "C": "CS2",
+            "D": "三角洲行动"
+          },
+          "answer": "C",
+          "answer_text": "CS2",
+          "topic": "游戏整活",
+          "source_url": "https://www.bilibili.com/video/BV1eZ421a79c/",
+          "source_title": "苏弟到蛋家体验CS2。原来CS玩家也叫我苏神。",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "公开切片标题或索引与补充文字来源核对；原片未能播放核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-110"
+        },
+        {
+          "id": "v4-S-111",
+          "question": "苏哥接受采访时提到自己最喜欢哪个粉丝称呼，理由是听起来很霸气？",
+          "options": {
+            "A": "牛叔",
+            "B": "苏神",
+            "C": "瓦区吴尊",
+            "D": "苏弟"
+          },
+          "answer": "B",
+          "answer_text": "苏神",
+          "topic": "粉丝文化",
+          "source_url": "https://www.bilibili.com/video/BV1eZ421a79c/",
+          "source_title": "苏弟到蛋家体验CS2。原来CS玩家也叫我苏神。",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-111",
+          "additional_evidence": "https://m.thepaper.cn/baijiahao_24525403"
+        },
+        {
+          "id": "v4-S-112",
+          "question": "苏弟曾与其他合作主播一起获得无畏契约电竞官方颁发的哪项称号？",
+          "options": {
+            "A": "年度最佳选手",
+            "B": "年度冠军教练",
+            "C": "年度赛事合作主播",
+            "D": "年度最佳新人"
+          },
+          "answer": "C",
+          "answer_text": "年度赛事合作主播",
+          "topic": "赛事回忆",
+          "source_url": "https://www.bilibili.com/video/BV17u411V7eG/",
+          "source_title": "回顾苏弟十年职业生涯（背景切片）",
+          "source_rating": null,
+          "source_row": null,
+          "verification_status": "切片索引及所列补充来源文字核对；原片未逐帧核验",
+          "source_type": "public_index",
+          "fact_id": "v4-S-112",
+          "additional_evidence": "https://m.dongqiudi.com/article/4794609.html"
         }
       ]
     }
-  ]
+  ],
+  "review_note": "逐题人工检查题干、选项及已取得的文字证据；同一切片仅保留不同知识点，选项为同类候选，并检查题干不直接出现正确答案。"
 }
