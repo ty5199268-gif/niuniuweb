@@ -863,3 +863,40 @@ body.exam-page { display:flex; flex-direction:column; min-height:100vh; min-heig
 @media(max-height:550px){.betel-actor{width:min(74vw,90vh);bottom:-12%}}
 @media(max-width:600px) and (min-height:551px){.betel-actor{bottom:8%;width:min(100vw,82vh)}}
 @media(prefers-reduced-motion:reduce){.betel-lens-glint,.betel-projectile:after{display:none}}
+
+/* Keep the light answer desk independent of the dark outdoor stage. */
+#examPlay #activeQuestion {
+  color: #20352b;
+  color-scheme: light;
+}
+#examPlay #questionText {
+  color: #16291f;
+  font-size: clamp(21px, 2.6vw, 25px);
+  font-weight: 750;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#examPlay #questionOptions .question-option {
+  color: #20352b;
+  border-color: #b8c7bc;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#examPlay #questionOptions .question-option > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#examPlay #questionOptions .question-option:hover,
+#examPlay #questionOptions .question-option.selected {
+  color: #16291f;
+  border-color: var(--current-team);
+}
+#examPlay #questionOptions .question-option:focus-visible {
+  outline: 3px solid var(--current-team);
+  outline-offset: 2px;
+}
+#examPlay #progressText {
+  color: #dce8dd;
+  font-weight: 600;
+}
