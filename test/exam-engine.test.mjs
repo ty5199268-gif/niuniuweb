@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {validateBank,draw,grade,prerequisites,LEVELS,PEOPLE} from '../exam-engine.mjs';
+import {validateBank,draw,grade,prerequisites,LEVELS,PEOPLE,chooseOutfit} from '../exam-engine.mjs';
 const bank=JSON.parse(fs.readFileSync(new URL('../exam-bank.json',import.meta.url)));
 const pool=validateBank(bank);
 test('new source-linked two-core bank only',()=>{assert.equal(pool.length,60);assert.deepEqual(PEOPLE.map(p=>pool.filter(q=>q.person===p).length),[30,30]);assert.ok(pool.every(q=>!q.question.includes('鲤鱼炫')&&q.source_url));});
@@ -17,4 +17,13 @@ test('居民类型来自实际答题表现：满分、专线、主题与样本�
  const bull=grade([...make(PEOPLE[0],'直播梗',[false,false,false,true,false]),...make(PEOPLE[1],'直播梗',[true,true,true,true,true])],'c');
  assert.equal(bull.fan_profile.side,'bull');assert.match(bull.personality,/牛人/);assert.match(bull.fan_profile.axes[3].evidence,/样本不足/);
  assert.equal(egg.personality,grade([...make(PEOPLE[0],'赛场整活',[true,true,true,true,true]),...make(PEOPLE[1],'直播梗',[false,false,false,false,false])],'different-id').personality);
+});
+
+test('原创装扮只采用明确游戏线索，不读取干扰选项',()=>{
+ assert.equal(chooseOutfit([{topic:'无畏契约',is_correct:true}]).id,'valorant');
+ assert.equal(chooseOutfit([{topic:'三角洲',is_correct:true}]).id,'delta');
+ assert.equal(chooseOutfit([{topic:'CS2',is_correct:true}]).id,'cs');
+ assert.equal(chooseOutfit([{topic:'名场面',options:{A:'无畏契约'},is_correct:true}]).id,'original');
+ assert.equal(chooseOutfit([{topic:'无畏契约与CS2',is_correct:true}]).id,'original');
+ assert.equal(chooseOutfit([{topic:'无畏契约',is_correct:false},{topic:'CS2',is_correct:true}]).id,'cs');
 });

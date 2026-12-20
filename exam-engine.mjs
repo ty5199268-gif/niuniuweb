@@ -51,6 +51,24 @@ const TYPE_TITLES=Object.freeze({
  PGRS:['专线赛事见习生','有偏爱的答题强项，循着竞技切片继续补档。'],
  PGRV:['残局频道实习考子','先记住最熟悉的一条线，错题是你的训练场。']
 });
+// Cosmetic inspiration only: classify explicit game mentions, not guesses from distractors.
+const OUTFITS=Object.freeze([
+ {id:'valorant',name:'绯光训练服',inspiration:'无畏契约',pattern:/无畏契约|valorant|瓦罗兰特|打瓦|瓦区|瓦选手|瓦的|玩瓦/i},
+ {id:'delta',name:'苔绿行动服',inspiration:'三角洲行动',pattern:/三角洲|delta\s*force|烽火地带/i},
+ {id:'cs',name:'深蓝解说服',inspiration:'CS',pattern:/反恐精英|counter[-\s]?strike|(?:^|[^a-z\d])cs(?:2|:go|go)?(?![a-z\d])/i}
+]);
+export function chooseOutfit(review){
+ const buckets=OUTFITS.map(x=>({...x,total:0,correct:0}));
+ for(const q of review){
+  const text=[q.topic,q.question,q.correct_text].filter(Boolean).join(' ');
+  const matches=buckets.filter(x=>x.pattern.test(text));
+  if(matches.length!==1)continue; // cross-game clips are not a clear signal
+  matches[0].total++;if(q.is_correct)matches[0].correct++;
+ }
+ const picked=buckets.filter(x=>x.total>0).sort((a,b)=>b.correct-a.correct||b.total-a.total||a.id.localeCompare(b.id))[0];
+ if(!picked)return{id:'original',name:'星图居民服',inspiration:'蛋牛原创',evidence:'本场无明确单一游戏线索，使用原创日常装扮。'};
+ return {id:picked.id,name:picked.name,inspiration:picked.inspiration,evidence:'本场关联题 '+picked.correct+'/'+picked.total+' 答对，装扮仅供娱乐。'};
+}
 export function buildFanProfile({stats,topics,review,passed,perfect,score,d,s}){
  const gap=Math.abs(d-s),side=gap>=25?(d>s?'egg':'bull'):'dual',dual=side==='dual';
  const isGame=q=>/赛场|赛事|竞技|职业|操作|战术|比赛|游戏知识/i.test(String(q.topic||''));
@@ -64,7 +82,7 @@ export function buildFanProfile({stats,topics,review,passed,perfect,score,d,s}){
  const sideName=side==='egg'?'铁蛋':side==='bull'?'牛人':'蛋牛';
  const motif=side==='egg'?(gaming?'赛场耳机':'紫色舞步 · 榔子梗印章'):side==='bull'?(gaming?'解说耳机':'牛角 · 冷静牛'):gaming?'双线解说耳机':'蛋壳 · 牛角';
  const title=perfect?'蛋牛宇宙满分结晶':(dual?variant[0]:sideName+'·'+variant[0].replace('专线',''));
- return {code,title,copy:perfect?'所有题目全部答对，蛋牛双线全收集。':variant[1],side,motif,collection:perfect?'满分限定':'居民图鉴',
+ return {code,title,outfit:chooseOutfit(review),copy:perfect?'所有题目全部答对，蛋牛双线全收集。':variant[1],side,motif,collection:perfect?'满分限定':'居民图鉴',
  axes:[
   {key:'focus',label:'频道分布',value:dual?'D · 双栖':'P · 专线',evidence:'铁蛋 '+d+'%，牛人 '+s+'%，相差 '+gap+' 个百分点'},
   {key:'theme',label:'记忆偏向',value:gaming?'G · 赛场':'M · 名场面',evidence:'赛场 '+(gRate===null?'本场未覆盖':gRate+'%')+' / 名场面 '+(mRate===null?'本场未覆盖':mRate+'%')+(gRate===mRate?'（同分按名场面）':'')},
