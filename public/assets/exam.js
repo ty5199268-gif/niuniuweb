@@ -39,8 +39,23 @@ function arenaProgress(q){
 }
 function jumpWhere(predicate){if(!attempt||busy)return;const qs=attempt.questions;for(let step=1;step<=qs.length;step++){const next=(index+step)%qs.length;if(predicate(qs[next])){move(next);$('questionText').focus({preventScroll:true});return}}notify('没有符合条件的题目了')}
 function toggleMark(){cancelAdvance();if(!attempt||busy)return;const id=attempt.questions[index].id;if(marked.has(id)){marked.delete(id);notify('已取消存疑标记')}else{marked.add(id);notify('已暂存，交卷前可以再检查')}save();renderQuestion();$('markQuestion').focus({preventScroll:true})}
-function renderFuse(n,total){const pct=100*n/total;$('progressBar').style.width=pct+'%';$('fuseSpark').style.left=pct+'%';$('fuseProgress').dataset.phase=n===total?'ready':n?'burning':'waiting';$('fuseStatus').textContent=n===total?'引线已到牛粪 · 交卷后爆开':n?'引线燃烧中 · '+n+'/'+total+' 题':'苏弟就位 · 答题点亮引线'}
-async function revealFuse(epoch){$('fuseProgress').scrollIntoView?.({block:'center',behavior:'instant'});$('fuseProgress').dataset.phase='burst';$('fuseStatus').textContent='牛粪炸开！正在揭晓认证报告';if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,850));return epoch===authEpoch}
+function renderFuse(n,total){
+ const fraction=Math.max(0,Math.min(1,n/total)),pct=100*fraction,angle=180*fraction;
+ const ring=$('fuseRing');ring.setAttribute('aria-valuenow',String(Math.round(pct)));
+ $('ringCount').textContent=n+' / '+total;
+ $('progressBar').style.setProperty('--burn-angle',angle+'deg');
+ $('fuseSpark').style.transform='rotate('+(180+angle)+'deg) translateX(var(--ring-radius)) rotate('+(-180-angle)+'deg)';
+ $('fuseRunner').style.transform='rotate('+(180-angle)+'deg) translateX(var(--runner-radius)) rotate('+(-180+angle)+'deg)';
+ $('fuseProgress').dataset.phase=n===total?'ready':n?'burning':'waiting';
+ $('fuseStatus').textContent=n===total?'苏弟与火星抵达牛粪 · 交卷触发节目效果':n?'火星与苏弟反向绕圈中 · '+n+'/'+total+' 题':'苏弟就位 · 答题点亮引线';
+}
+async function revealFuse(epoch){
+ $('fuseProgress').scrollIntoView?.({block:'center',behavior:'instant'});
+ $('fuseProgress').dataset.phase='burst';$('examArena').dataset.reveal='true';
+ $('fuseStatus').textContent='牛粪炸开！正在揭晓认证报告';
+ if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,1850));
+ $('examArena').dataset.reveal='false';return epoch===authEpoch
+}
 function renderQuestion(){if(!attempt)return;const q=attempt.questions[index],total=attempt.questions.length,selected=answers[q.id],n=attempt.questions.filter(x=>keys.includes(answers[x.id])).length,pc=Math.round(n/total*100);
  $('progressText').textContent='第 '+(index+1)+' / '+total+' 题';$('progressPercent').textContent=pc+'% 已完成';renderFuse(n,total);$('questionPerson').textContent=(q.person==='DANK1NG'?'🥚 铁蛋':'🐮 牛人')+' · '+(q.topic||'名场面');$('questionPerson').className=q.person==='DANK1NG'?'egg-label':'bull-label';$('questionIndex').textContent='第 '+(index+1)+' 题';$('questionText').textContent=q.question;
  $('questionOptions').innerHTML=keys.map(k=>'<button type="button" class="question-option '+(selected===k?'selected':'')+'" data-answer="'+k+'" aria-pressed="'+(selected===k)+'"><span class="option-key">'+k+'</span><span>'+esc(q.options[k])+'</span></button>').join('');
@@ -62,6 +77,7 @@ function choose(k){cancelAdvance();if(!attempt||busy||!keys.includes(k))return;
  save();renderQuestion();
  const chosen=$('questionOptions').querySelector('[data-answer="'+k+'"]');chosen?.focus({preventScroll:true});
  if(first){
+  motion($('fuseRunner').querySelector('.runner-token'),[{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:350,easing:'ease-out'});
   motion($(q.person==='DANK1NG'?'eggTeam':'bullTeam'),[{transform:'scale(1)'},{transform:'scale(1.018)'},{transform:'scale(1)'}],{duration:360,easing:'ease-out'});
   if(attempt.questions.every(answered))motion($('examArena'),[{filter:'brightness(1)'},{filter:'brightness(1.15)'},{filter:'brightness(1)'}],{duration:550,easing:'ease-out'});
  }
@@ -105,40 +121,91 @@ function fanDebrief(r){renderFanType(r);
  $('clipRecap').hidden=clips.length===0;
  $('clipRecapList').innerHTML=clips.map(q=>'<a class="clip-recap-item" href="'+esc(q.source_url)+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span><div><strong>'+esc(q.question)+'</strong><small>'+esc(q.person==='DANK1NG'?'铁蛋频道':'牛人频道')+' · '+esc(q.topic||'经典切片')+'</small></div><b>补档 ↗</b></a>').join('');
 }
-function renderResult(r,auto){if(!r)return;result=r;wrongOnly=false;show('result');$('resultScore').innerHTML=Number(r.score)+'<span>%</span>';$('resultFeedback').textContent=r.feedback;$('resultSub').textContent=(r.passed?'认证通过 · '+r.level_label:'本次未通过认证')+(r.reward_note?' · '+r.reward_note:'');$('resultPersonality').textContent=r.personality;$('personalityCopy').textContent=r.personality_copy;$('resultCertificate').textContent=r.certificate||'暂未获得证件';$('resultCorrect').textContent=r.correct_count;$('resultWrong').textContent=r.wrong_count;$('resultReward').textContent='+'+r.reward;$('resultMedal').textContent=r.perfect?'★':r.passed?'证':'牛';$('resultHero').classList.toggle('perfect',!!r.perfect);$('personStats').innerHTML=(r.person_stats||[]).map(p=>bar(p,p.person==='DANK1NG'?'🥚 铁蛋熟悉度':'🐮 牛人熟悉度')).join('');$('topicStats').innerHTML=(r.topic_stats||[]).map(p=>bar(p,p.topic)).join('');const next=levels[levels.indexOf(r.level)+1];$('nextLevel').hidden=!r.passed||!next;$('nextLevel').dataset.next=next||'';fanDebrief(r);renderReview();$('resultFeedback').focus({preventScroll:true});if(auto)openPortrait()}
-function openPortrait(){if(!result)return;$('portraitTitle').textContent=result.personality;$('portraitCopy').textContent=result.personality_copy;$('portraitScore').textContent=result.score+'% · '+result.feedback;$('portraitArt').className='portrait-art '+(result.portrait||'dual');const p=result.fan_profile;$('portraitArt').dataset.outfit=validOutfit(p?.outfit?.id);$('portraitArt').dataset.theme=p?.code?.[1]==='G'?'game':'meme';$('portraitArt').dataset.rank=p?.code?.[2]==='H'?'high':'practice';$('portraitType').textContent=p?p.code+' · '+p.collection:'本场娱乐画像';$('portraitMotif').hidden=!p;$('portraitMotif').textContent=p?p.motif:'';$('portraitOutfit').hidden=!p?.outfit;$('portraitOutfit').textContent=p?.outfit?p.outfit.name+' · '+p.outfit.inspiration:'';const d=$('portraitDialog');if(!d.open)d.showModal()}
+function renderResult(r,auto){if(!r)return;result=r;wrongOnly=false;show('result');$('resultScore').innerHTML=Number(r.score)+'<span>%</span>';$('resultFeedback').textContent=r.feedback;$('resultSub').textContent=(r.passed?'认证通过 · '+r.level_label:'本次未通过认证')+(r.reward_note?' · '+r.reward_note:'');$('resultPersonality').textContent=r.personality;$('personalityCopy').textContent=r.personality_copy;$('resultCertificate').textContent=r.certificate||'暂未获得证件';$('resultCorrect').textContent=r.correct_count;$('resultWrong').textContent=r.wrong_count;$('resultReward').textContent='+'+r.reward;$('resultMedal').textContent=r.perfect?'★':r.passed?'证':'牛';$('resultHero').classList.toggle('perfect',!!r.perfect);$('personStats').innerHTML=(r.person_stats||[]).map(p=>bar(p,p.person==='DANK1NG'?'🥚 铁蛋熟悉度':'🐮 牛人熟悉度')).join('');$('topicStats').innerHTML=(r.topic_stats||[]).map(p=>bar(p,p.topic)).join('');const next=levels[levels.indexOf(r.level)+1];$('nextLevel').hidden=!r.passed||!next;$('nextLevel').dataset.next=next||'';fanDebrief(r);renderReview();updatePortraitImage(r);$('resultFeedback').focus({preventScroll:true});if(auto)openPortrait()}
+function openPortrait(){if(!result)return;$('portraitTitle').textContent=result.fan_profile?.title||result.personality;$('portraitCopy').textContent=result.personality_copy;$('portraitScore').textContent=result.score+'% · '+result.feedback;$('portraitArt').className='portrait-art '+(result.portrait||'dual');const p=result.fan_profile;$('portraitArt').dataset.outfit=validOutfit(p?.outfit?.id);$('portraitArt').dataset.theme=p?.code?.[1]==='G'?'game':'meme';$('portraitArt').dataset.rank=p?.code?.[2]==='H'?'high':'practice';$('portraitType').textContent=p?p.code+' · '+p.collection:'本场娱乐画像';$('portraitMotif').hidden=!p;$('portraitMotif').textContent=p?p.motif:'';$('portraitOutfit').hidden=!p?.outfit;$('portraitOutfit').textContent=p?.outfit?p.outfit.name+' · '+p.outfit.inspiration:'';const d=$('portraitDialog');if(!d.open)d.showModal()}
 function shareText(){return '我的牛牛宇宙娱乐画像：'+(result.fan_profile?result.fan_profile.code+' · ':'')+result.personality+'｜'+result.score+'%｜'+result.feedback+'\n'+result.personality_copy+'\n'+location.origin+'/exam'}
+/* The result artwork is generated from the actual grade, and identical on-page and downloaded. */
+const ART_STYLES={
+ DMHS:['#305a4c','#e8c783','双屏','双频道耳机'],DMHV:['#634c76','#f4b69b','爆梗','节目麦克风'],
+ DMRS:['#4e7667','#bfdcc3','补档','回放手册'],DMRV:['#665b79','#ddbef6','考古','探梗镜'],
+ DGHS:['#364f6a','#acdfe4','解说','双解说耳机'],DGHV:['#394b70','#e8c278','残局','战术记录板'],
+ DGRS:['#375d59','#a7d9b8','见习','记录手册'],DGRV:['#625d48','#ead59d','探索','赛场罗盘'],
+ PMHS:['#634865','#f1d9a3','典藏','名场面场记'],PMHV:['#785150','#ffd1a5','整活','户外麦克风'],
+ PMRS:['#4b6e59','#c8d9a4','巡游','补档地图'],PMRV:['#63516e','#d6b7ee','梗雷达','探梗镜'],
+ PGHS:['#355c66','#c5e5ed','解说','赛场耳机'],PGHV:['#4e5c78','#e5caa4','回放','回放场记'],
+ PGRS:['#4e684f','#c7dba3','见习','赛场记录板'],PGRV:['#5f5b76','#c7b9e8','实习','训练罗盘']
+};
+let portraitData='',portraitCanvas=null;
+function buildPortraitArtwork(r){
+ const p=r.fan_profile;if(!p||!ART_STYLES[p.code]||!document.createElement)return null;
+ const c=document.createElement('canvas');c.width=760;c.height=900;const x=c.getContext?.('2d');if(!x)return null;
+ const [base,gold,tag,prop]=ART_STYLES[p.code],egg=p.side==='egg',bull=p.side==='bull',game=p.code[1]==='G',passed=p.code[2]==='H',steady=p.code[3]==='S',outfit=validOutfit(p.outfit?.id);
+ const oval=(cx,cy,rx,ry,fill)=>{x.fillStyle=fill;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.fill()};
+ const poly=(pts,col)=>{x.fillStyle=col;x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()};
+ const rect=(a,b,w,h,radius,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(a,b,w,h,radius);x.fill()};
+ const line=(pts,col,width=5)=>{x.strokeStyle=col;x.lineWidth=width;x.lineCap='round';x.lineJoin='round';x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()};
+ const text=(str,a,b,size,col,weight=600,max=680)=>{x.fillStyle=col;const font=px=>(weight>=600?'700':'400')+' '+px+'px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif';x.font=font(size);const width=x.measureText(str)?.width||0;if(width>max)x.font=font(Math.floor(size*max/width));x.textAlign='center';x.fillText(str,a,b)};
+ const grad=x.createLinearGradient(0,0,760,900);grad.addColorStop(0,base);grad.addColorStop(1,'#182b29');x.fillStyle=grad;x.fillRect(0,0,760,900);
+ // Distinct poster framing and orbit style mark the fan archetype.
+ x.strokeStyle=gold+'90';x.lineWidth=2;x.strokeRect(26,26,708,848);
+ x.strokeStyle=gold+'50';x.lineWidth=2;for(let i=0;i<3;i++){x.beginPath();x.ellipse(380,330,180+i*30,175+i*24,(steady?0:Math.PI/7),0,Math.PI*2);x.stroke()}
+ if(!steady){for(let i=0;i<8;i++)oval(380+Math.cos(i*Math.PI/4)*249,330+Math.sin(i*Math.PI/4)*207,4,4,gold)}
+ text('牛牛宇宙 · 蛋牛联考',380,70,24,'#edf0e5',600);text(p.code+'  '+tag+'型',380,123,36,gold,800);
+ oval(380,537,181,21,'#0f252580');
+ // Full body mascot, fan direction controls horns/egg silhouette; game and rank control costume.
+ const uniform=outfit==='valorant'?'#693d51':outfit==='delta'?'#4e6651':outfit==='cs'?'#38546b':game?'#415774':'#536f5b';
+ const trim=outfit==='valorant'?'#f38383':outfit==='delta'?'#b3c39b':outfit==='cs'?'#99bdd1':gold;
+ rect(288,474,65,62,25,'#273c3b');rect(408,474,65,62,25,'#273c3b');rect(277,509,90,31,14,'#b6beab');rect(395,509,90,31,14,'#b6beab');
+ // Arms, jacket, collar, pockets.
+ line([[286,391],[239,430],[252,469]],uniform,49);line([[475,391],[522,426],[517,467]],uniform,49);
+ oval(251,470,24,24,egg?'#eccc84':'#9cc6a1');oval(517,467,24,24,egg?'#eccc84':'#9cc6a1');
+ rect(277,356,206,154,43,uniform);
+ poly([[283,376],[380,416],[477,376],[463,415],[380,459],[297,415]],trim);
+ rect(369,421,20,84,6,'#263b3c');rect(304,454,43,28,5,trim);rect(414,454,43,28,5,trim);
+ if(outfit==='delta'){line([[300,376],[451,490]],'#354a38',18);rect(432,444,24,34,5,'#c0ceb0')}
+ if(outfit==='valorant')poly([[400,420],[451,395],[438,426],[400,445]],'#f38383');
+ if(passed){oval(444,383,20,20,gold);text('★',444,390,24,'#4d442d',800)}
+ else{rect(420,370,44,25,6,'#e4e8da');text('练习',442,388,13,'#3a5249',700)}
+ // Head and expression, original egg/cow/hybrid shapes.
+ if(!egg){for(const sign of [-1,1]){x.fillStyle='#e5c58e';x.beginPath();x.moveTo(380+sign*80,237);x.quadraticCurveTo(380+sign*143,145,380+sign*145,207);x.quadraticCurveTo(380+sign*120,266,380+sign*78,252);x.fill();oval(380+sign*105,285,33,21,'#82ad90')}}
+ const head=x.createLinearGradient(280,213,480,391);head.addColorStop(0,egg?'#fff2d1':bull?'#c5e4bb':'#eee5bb');head.addColorStop(1,egg?'#d6a362':bull?'#80b298':'#b1c5a0');
+ oval(380,284,egg?97:105,egg?111:92,head);
+ if(egg){line([[343,212],[362,197],[375,209]],'#fff1cc',6)}
+ if(!bull&&!egg){poly([[347,203],[362,220],[374,206],[389,226],[404,207],[420,216],[432,204],[416,183],[360,181]],'#f5dfae')}
+ oval(342,275,11,15,'#293332');oval(418,275,11,15,'#293332');oval(339,270,3,4,'#fff9ef');oval(415,270,3,4,'#fff9ef');
+ if(!egg){oval(380,324,57,31,'#d7e3ca');oval(359,320,6,7,'#637c68');oval(401,320,6,7,'#637c68')}
+ else{line([[359,320],[369,331],[390,331],[401,320]],'#785a50',5)}
+ if(game){x.strokeStyle=outfit==='cs'?'#8faebf':'#3a4b59';x.lineWidth=13;x.beginPath();x.arc(380,283,109,Math.PI,Math.PI*2);x.stroke();rect(263,257,28,65,11,'#304854');rect(469,257,28,65,11,'#304854');line([[484,310],[461,333],[431,338]],'#2c414e',7);oval(429,338,8,6,trim)}
+ else if(steady){rect(312,257,60,37,11,'#53685f');rect(388,257,60,37,11,'#53685f');rect(316,261,52,29,8,'#dfe7d2ad');rect(392,261,52,29,8,'#dfe7d2ad');line([[372,270],[388,270]],'#53685f',4)}
+ else{text('✦',461,222,38,gold,800);}
+ // Prop is tied to the specific type, not a random decorative image.
+ if(/耳机/.test(prop)){rect(191,429,36,66,9,'#354a50');line([[210,434],[211,401]],gold,7);oval(211,399,12,12,gold)}
+ else if(/麦克风/.test(prop)){line([[232,461],[200,405]],'#283d3b',13);oval(196,397,19,24,gold);line([[185,393],[207,393]],'#42524b',3)}
+ else if(/镜|罗盘/.test(prop)){line([[225,462],[191,420]],gold,12);oval(181,408,32,32,gold);oval(181,408,25,25,'#cfebe1');line([[181,390],[194,417],[181,408],[168,426]],'#4c6961',3)}
+ else{rect(176,408,87,66,7,'#e1dfc9');rect(181,415,77,12,3,gold);line([[189,441],[246,441]],'#547067',4);line([[189,453],[232,453]],'#547067',4);if(/场记/.test(prop)){poly([[177,409],[258,392],[261,404],[180,421]],'#293d38');for(let k=0;k<4;k++)line([[185+k*18,408-k*3],[195+k*18,402-k*3]],'#f3ead7',3)}}
+ text(prop,380,571,21,gold,700);text(p.title,380,626,42,'#fffaf0',800);
+ x.font='700 32px Arial, sans-serif';x.textAlign='right';x.fillStyle=gold;x.fillText(String(r.score)+'%',350,681);text(r.feedback,478,681,29,gold,700,240);
+ text(p.outfit?.name||'星图居民服',380,724,23,'#d9e5d8',600);
+ text(p.motif||'蛋壳 · 牛角',380,761,20,'#d1ded1',500);
+ text('本场答题娱乐画像，不代表真实人格或粉丝牌',380,831,17,'#c6d1c6',500);
+ return c
+}
+function updatePortraitImage(r){
+ portraitCanvas=null;portraitData='';
+ try{portraitCanvas=buildPortraitArtwork(r);if(portraitCanvas)portraitData=portraitCanvas.toDataURL('image/png')}catch(e){console.warn('画像渲染降级',e)}
+ const panel=$('resultPortraitPanel'),img=$('resultPortraitImage'),modal=$('portraitImage');
+ const alt=(r.fan_profile?.title||r.personality||'蛋牛居民')+'专属画像';
+ panel.hidden=!portraitData;modal.hidden=!portraitData;img.alt=alt;modal.alt=alt;
+ if(portraitData){img.src=portraitData;modal.src=portraitData}
+ $('portraitArt').hidden=!!portraitData;
+}
 function saveCard(){
- if(!result)return;const c=document.createElement('canvas');c.width=1080;c.height=720;const ctx=c.getContext('2d');if(!ctx)return;
- const p=result.fan_profile||{},side=p.side||result.portrait,theme=p.code?.[1],outfit=validOutfit(p.outfit?.id);
- const g=ctx.createLinearGradient(0,0,1080,720);g.addColorStop(0,side==='bull'?'#28483d':'#35354a');g.addColorStop(1,'#202f2e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,720);
- const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
- const face=(x,y,isEgg,muted)=>{ctx.save();ctx.globalAlpha=muted?.38:1;
-  if(!isEgg){for(const sign of [-1,1]){ctx.fillStyle='#e3c58e';ctx.beginPath();ctx.moveTo(x+sign*48,y-38);ctx.quadraticCurveTo(x+sign*95,y-105,x+sign*102,y-53);ctx.quadraticCurveTo(x+sign*80,y-15,x+sign*48,y-38);ctx.fill()}}
-  const grad=ctx.createLinearGradient(x-70,y-85,x+70,y+84);grad.addColorStop(0,isEgg?'#fff1c8':'#c7f4cb');grad.addColorStop(1,isEgg?'#bf8552':'#44846b');ellipse(x,y,isEgg?73:80,isEgg?94:76,grad);
-  ellipse(x-27,y-10,8,11,'#30273c');ellipse(x+27,y-10,8,11,'#30273c');
-  if(isEgg){ctx.strokeStyle='#674153';ctx.lineWidth=5;ctx.beginPath();ctx.arc(x,y+18,22,.2,Math.PI-.2);ctx.stroke()}
-  else{ellipse(x,y+32,39,22,'#e1efd5');ellipse(x-14,y+29,4,5,'#456959');ellipse(x+14,y+29,4,5,'#456959')}
-  if(outfit==='valorant'){
-   ctx.fillStyle='#532f48';ctx.beginPath();ctx.moveTo(x-56,y+49);ctx.lineTo(x-12,y+73);ctx.lineTo(x+54,y+41);ctx.lineTo(x+42,y+67);ctx.lineTo(x-8,y+86);ctx.lineTo(x-46,y+72);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#f77072';ctx.beginPath();ctx.moveTo(x+8,y+64);ctx.lineTo(x+42,y+49);ctx.lineTo(x+35,y+64);ctx.lineTo(x+5,y+75);ctx.closePath();ctx.fill();ellipse(x+35,y+54,3,3,'#b6f3d8');
-  }else if(outfit==='delta'){
-   ctx.fillStyle='#4d624d';ctx.beginPath();ctx.moveTo(x-58,y+37);ctx.lineTo(x-38,y+60);ctx.lineTo(x+45,y+48);ctx.lineTo(x+53,y+67);ctx.lineTo(x-35,y+81);ctx.lineTo(x-59,y+61);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#9fa682';ctx.fillRect(x+25,y+52,15,14);ctx.fillStyle='#293e38';ctx.fillRect(x+54,y+24,17,29);ctx.strokeStyle='#637c63';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+64,y+24);ctx.lineTo(x+68,y+8);ctx.stroke();
-  }else if(outfit==='cs'||theme==='G'){ctx.strokeStyle='#423b52';ctx.lineWidth=10;ctx.beginPath();ctx.arc(x,y,82,Math.PI,Math.PI*2);ctx.stroke();ellipse(x-82,y,10,24,'#53496e');ellipse(x+82,y,10,24,'#53496e')}
-  else if(isEgg){ctx.fillStyle='#b889ef';ctx.font='bold 34px sans-serif';ctx.fillText('✦',x+67,y-65)}
-  else{ctx.fillStyle='#f5e6a4';ctx.font='bold 30px sans-serif';ctx.fillText('✦',x-68,y-58)}
-  ctx.restore()};
- ctx.textAlign='center';ctx.strokeStyle='#b8b49b';ctx.lineWidth=2;ctx.strokeRect(30,30,1020,660);ctx.fillStyle='#e4d1f4';ctx.font='bold 25px sans-serif';ctx.fillText('牛牛传媒 · 蛋牛联考居民图鉴',540,71);
- face(390,195,true,side==='bull');face(690,195,false,side==='egg');
- ctx.fillStyle='#f3d999';ctx.font='bold 28px sans-serif';ctx.fillText(p.code?p.code+' · '+p.collection:'蛋牛双核娱乐画像',540,333,980);
- ctx.fillStyle='#fff';ctx.font='bold 46px sans-serif';ctx.fillText(result.personality,540,398,960);
- ctx.font='bold 88px sans-serif';ctx.fillText(result.score+'%',540,500);ctx.font='bold 30px sans-serif';ctx.fillText(result.feedback,540,552);
- ctx.font='23px sans-serif';ctx.fillStyle='#efe4fa';ctx.fillText(p.outfit?p.outfit.name+' · '+p.motif:p.motif||'蛋壳 · 牛角',540,610,980);ctx.font='18px sans-serif';ctx.fillText('本场答题娱乐画像 · 非真实人格测试',540,660);
- c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='蛋牛居民图鉴.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
+ if(!result)return;
+ if(!portraitCanvas){notify('本场历史记录没有可生成的新版画像');return}
+ portraitCanvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(result.fan_profile?.title||'蛋牛居民')+'-画像.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
 }
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(b.dataset.level));
-$('resumeBtn').onclick=()=>attempt&&openAttempt(attempt);$('questionOptions').onclick=e=>{const b=e.target.closest('[data-answer]');if(b)choose(b.dataset.answer)};$('answerMap').onclick=e=>{const b=e.target.closest('[data-jump]');if(b)move(Number(b.dataset.jump))};$('prevQuestion').onclick=()=>move(index-1);$('nextQuestion').onclick=()=>move(index+1);$('submitExam').onclick=()=>submit(false);$('confirmSubmit').onclick=()=>submit(true);$('cancelSubmit').onclick=()=>{ $('reviewSubmitDialog').close();if(marked.size)jumpWhere(q=>marked.has(q.id));};$('markQuestion').onclick=toggleMark;$('skipQuestion').onclick=()=>jumpWhere(q=>!answered(q));$('jumpMarked').onclick=()=>jumpWhere(q=>marked.has(q.id));$('companionSwitch').onclick=()=>{companion=!companion;save();renderQuestion();};$('rapidSwitch').onclick=()=>{cancelAdvance();rapid=!rapid;save();renderQuestion();notify(rapid?'已开启连答：首次选择后自动跳题':'已关闭连答')};$('greetEgg').onclick=()=>greet('egg');$('greetBull').onclick=()=>greet('bull');$('backLobby').onclick=()=>{if(busy)return;save();show('lobby');renderLocks()};$('resultBack').onclick=()=>{show('lobby');loadHistory()};$('nextLevel').onclick=()=>start($('nextLevel').dataset.next);$('openPortrait').onclick=openPortrait;$('closePortrait').onclick=()=>$('portraitDialog').close();$('wrongOnly').onclick=()=>{wrongOnly=!wrongOnly;renderReview()};$('sharePortrait').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());notify('已复制画像')}catch(e){notify('复制失败，请使用保存分享图')}};$('savePortrait').onclick=saveCard;$('examHistory').onclick=e=>{const b=e.target.closest('[data-history]');if(b){const h=history.find(x=>x.id===b.dataset.history);if(h?.result?.review)renderResult(h.result,false)}};document.addEventListener('keydown',e=>{if(play.hidden||busy||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]')||$('reviewSubmitDialog').open)return;const k=e.key.toUpperCase();if(keys.includes(k)){e.preventDefault();choose(k)}if(k==='M'){e.preventDefault();toggleMark()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1));$('questionText').focus({preventScroll:true})}});
+$('resumeBtn').onclick=()=>attempt&&openAttempt(attempt);$('questionOptions').onclick=e=>{const b=e.target.closest('[data-answer]');if(b)choose(b.dataset.answer)};$('answerMap').onclick=e=>{const b=e.target.closest('[data-jump]');if(b)move(Number(b.dataset.jump))};$('prevQuestion').onclick=()=>move(index-1);$('nextQuestion').onclick=()=>move(index+1);$('submitExam').onclick=()=>submit(false);$('confirmSubmit').onclick=()=>submit(true);$('cancelSubmit').onclick=()=>{ $('reviewSubmitDialog').close();if(marked.size)jumpWhere(q=>marked.has(q.id));};$('markQuestion').onclick=toggleMark;$('skipQuestion').onclick=()=>jumpWhere(q=>!answered(q));$('jumpMarked').onclick=()=>jumpWhere(q=>marked.has(q.id));$('companionSwitch').onclick=()=>{companion=!companion;save();renderQuestion();};$('rapidSwitch').onclick=()=>{cancelAdvance();rapid=!rapid;save();renderQuestion();notify(rapid?'已开启连答：首次选择后自动跳题':'已关闭连答')};$('greetEgg').onclick=()=>greet('egg');$('greetBull').onclick=()=>greet('bull');$('backLobby').onclick=()=>{if(busy)return;save();show('lobby');renderLocks()};$('resultBack').onclick=()=>{show('lobby');loadHistory()};$('nextLevel').onclick=()=>start($('nextLevel').dataset.next);$('openPortrait').onclick=openPortrait;$('viewPortraitArt').onclick=openPortrait;$('closePortrait').onclick=()=>$('portraitDialog').close();$('wrongOnly').onclick=()=>{wrongOnly=!wrongOnly;renderReview()};$('sharePortrait').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());notify('已复制画像')}catch(e){notify('复制失败，请使用保存分享图')}};$('savePortrait').onclick=saveCard;$('examHistory').onclick=e=>{const b=e.target.closest('[data-history]');if(b){const h=history.find(x=>x.id===b.dataset.history);if(h?.result?.review)renderResult(h.result,false)}};document.addEventListener('keydown',e=>{if(play.hidden||busy||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]')||$('reviewSubmitDialog').open)return;const k=e.key.toUpperCase();if(keys.includes(k)){e.preventDefault();choose(k)}if(k==='M'){e.preventDefault();toggleMark()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1));$('questionText').focus({preventScroll:true})}});
 $('examLoginBtn').onclick=()=>window.NNMemberUI?.openModal('login');
 function auth(s){const id=s?.logged_in?String(s.member?.id||s.member?.username):null;gate.hidden=!!id;main.hidden=!id;if(id===authId)return;authId=id;authEpoch++;cancelAdvance();attempt=null;answers={};marked=new Set();companion=true;rapid=false;history=[];passed=[];loaded=false;result=null;if($('portraitDialog').open)$('portraitDialog').close();if($('reviewSubmitDialog').open)$('reviewSubmitDialog').close();show('lobby');renderLocks();if(id){$('examUser').textContent=s.member.display_name||s.member.username;refreshAccount();loadHistory();resume()}}
 if(window.NNMemberUI)window.NNMemberUI.init({mount:'#memberNavSlot',onAuthChange:auth}).then(auth);else{gate.hidden=false;main.hidden=true}

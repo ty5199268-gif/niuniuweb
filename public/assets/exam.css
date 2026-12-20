@@ -671,3 +671,73 @@
 .exam-toast{background:#21352b}
 @media(max-width:760px){#examPlay{grid-template-columns:minmax(0,1fr);gap:12px}.exam-hero{background-position:center}.arena-header strong{font-size:18px}.arena-sheet{margin:0}.result-hero,.result-hero.perfect{grid-template-columns:1fr;gap:10px;text-align:left}.result-hero .result-score{font-size:76px}.result-tags{justify-content:flex-start}.result-summary{width:100%}}
 @media(max-width:460px){.exam-hero{min-height:0}.exam-hero h1{font-size:40px}#examPlay .exam-arena{padding:11px}.arena-header>div.arena-controls{flex-basis:97px}.fuse-progress{padding:8px 10px}.fuse-scene{min-height:67px;grid-template-columns:49px minmax(0,1fr) 53px}.fuse-host img{height:41px;width:41px}.fuse-target{height:61px}.fuse-dung{transform:scale(.82);transform-origin:center bottom}.fuse-caption{font-size:10px}.arena-mascot{width:28px;height:35px}.arena-mascot .mascot{zoom:.35}.arena-team{padding:7px;gap:5px}.arena-team-body strong{font-size:12px}.arena-team-body>span{font-size:10px}.question-option{min-height:54px;font-size:14px}.arena-sheet{padding:14px}.result-hero .result-score{font-size:65px}.result-hero h2{font-size:26px}}
+
+/* One unified exam set: the ring and answer desk share the same stage. */
+#examPlay{grid-template-columns:minmax(0,1fr)}
+#examPlay .exam-arena{padding:18px 22px 14px}
+.arena-interactive{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.55fr);gap:0;align-items:stretch;border:1px solid #69817477;border-radius:14px;overflow:hidden;background:#283b33}
+.arena-interactive .fuse-progress{padding:12px 15px 14px;border:0;border-radius:0;margin:0;background:radial-gradient(ellipse at center,#314c3b,#192b26 74%);display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:visible}
+.arena-interactive .fuse-top{align-items:center;display:flex;justify-content:space-between;gap:5px}
+.fuse-ring-scene{container-type:inline-size;display:flex;justify-content:center;padding:16px 0 13px}
+.fuse-ring{--ring-radius:clamp(76px,34cqi,124px);--runner-radius:calc(var(--ring-radius) + 12px);position:relative;width:min(100%,340px);aspect-ratio:1;max-height:340px;isolation:isolate;display:grid;place-items:center}
+.fuse-ring-track,.fuse-ring-burn,.runner-path{position:absolute;top:50%;left:50%;width:calc(var(--ring-radius) * 2);height:calc(var(--ring-radius) * 2);border-radius:50%;margin-left:calc(-1 * var(--ring-radius));margin-top:calc(-1 * var(--ring-radius));pointer-events:none}
+.fuse-ring-track{border:5px solid #658170;box-shadow:0 0 0 8px #121e1a50,inset 0 0 0 2px #142822;background:radial-gradient(circle,#344c3c44,transparent 70%);box-sizing:border-box}
+.fuse-ring-burn{mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));transform:rotate(0deg);background:transparent;z-index:1}
+.runner-path{width:calc(var(--runner-radius)*2);height:calc(var(--runner-radius)*2);margin-left:calc(-1 * var(--runner-radius));margin-top:calc(-1 * var(--runner-radius));border:1px dashed #9ab9a180;box-sizing:border-box}
+.fuse-ring-inner{display:grid;justify-items:center;gap:3px;text-align:center;color:#d9e2d8;pointer-events:none}
+.fuse-ring-inner>span{font-size:11px;letter-spacing:.05em;color:#c2cfc0}.fuse-ring-inner strong{font-size:clamp(27px,8cqi,43px);line-height:1.1;color:#f9e6b9;font-weight:800;letter-spacing:-.04em}.fuse-ring-inner small{font-size:11px;color:#aebfb0}
+.ring-origin{position:absolute;top:50%;left:calc(50% - var(--ring-radius));transform:translate(-50%,-55%);font-size:10px;color:#d5e6d4;background:#273c31;padding:4px;border-radius:5px}
+.ring-marker{position:absolute;top:50%;left:50%;height:0;width:0;z-index:4;transform-origin:0 0;transition:transform .48s cubic-bezier(.12,.8,.2,1)}
+.ring-flame{position:absolute;display:block;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff3bc;box-shadow:0 0 0 4px #ffb65280,0 0 16px 7px #fd994e;transform-origin:center}
+.ring-target{position:absolute;top:50%;left:calc(50% + var(--ring-radius));transform:translate(-50%,-44%);width:51px;height:58px;display:grid;place-items:center;z-index:3}
+.ring-target .fuse-target-label{position:absolute;bottom:0;white-space:nowrap;background:#203128;padding:2px 4px;border-radius:4px}
+.runner-marker{z-index:5}.runner-token{position:absolute;left:-27px;top:-32px;width:54px;display:grid;justify-items:center;gap:0;filter:drop-shadow(0 4px 8px #0007)}
+.runner-token img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:52% 33%;border:2px solid #d4e9c7;background:#35493d}
+.runner-token span{line-height:1;padding:3px 5px;background:#233b30;border:1px solid #87a98b;color:#ebf6e7;border-radius:5px;font-size:10px;font-weight:700;margin-top:-4px;z-index:2}
+.runner-token i{position:absolute;inset:10px -8px 10px;z-index:-1;border-radius:50%;background:#c3d3ac22;filter:blur(5px)}
+.fuse-progress[data-phase=waiting] .ring-flame{opacity:.28;box-shadow:none}
+.fuse-progress[data-phase=ready] .runner-token{transform:translate(8px,21px)}
+.fuse-progress[data-phase=ready] .ring-flame{opacity:.6}
+.arena-interactive #activeQuestion{border:0;border-left:1px solid #69817477;border-radius:0;margin:0;background:#f7f9f4;align-self:stretch;display:flex;flex-direction:column;min-width:0;padding:clamp(17px,2.5vw,27px)}
+.arena-interactive #activeQuestion .question-footer{margin-top:auto;padding-top:16px}
+.arena-interactive #activeQuestion .arena-question-actions{margin-bottom:16px}
+.arena-teams{margin-top:12px}.arena-interactive #fuseStatus{font-size:12px;color:#e2c993;text-align:center;min-height:2.7em;margin:0;line-height:1.4}
+.explosion-effects{position:absolute;inset:0;pointer-events:none;opacity:0;isolation:isolate;z-index:6}
+.explosion-wave,.explosion-smoke,.explosion-core,.explosion-chip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.explosion-wave{width:26px;height:26px;border:2px solid #ffdf9b;opacity:0}
+.explosion-wave.two{border-color:#ffc87b}.explosion-smoke{width:76px;height:76px;opacity:0;background:radial-gradient(circle at 32% 42%,#caa98a 0 19%,transparent 21%),radial-gradient(circle at 70% 25%,#d2b69a 0 21%,transparent 23%),radial-gradient(circle at 68% 72%,#a88e76 0 22%,transparent 24%),radial-gradient(circle,#e2caab,#856b54 65%,transparent 70%);filter:blur(2px)}
+.explosion-core{width:28px;height:28px;opacity:0;background:#ffe9ac;box-shadow:0 0 18px 8px #efb75b}
+.explosion-chip{width:9px;height:13px;border-radius:4px;background:linear-gradient(#ca9360,#785033);opacity:0;--theta:calc(var(--i)*25.714deg);--travel:calc(64px + mod(var(--i),3)*11px)}
+.explosion-chip:nth-of-type(3n){width:5px;height:5px;background:#efc57e}
+.ring-reveal{position:absolute;inset:auto 4px 18%;z-index:8;text-align:center;font-weight:900;font-size:clamp(17px,6cqi,25px);color:#ffe4a7;text-shadow:0 3px 9px #1c231d;opacity:0;pointer-events:none}
+.fuse-progress[data-phase=burst] .explosion-effects{opacity:1}
+.fuse-progress[data-phase=burst] .ring-reveal{opacity:1}
+.fuse-progress[data-phase=burst] .ring-flame,.fuse-progress[data-phase=burst] .fuse-target-label{opacity:0}
+.fuse-progress[data-phase=burst] .runner-token{transform:translate(-22px,22px) rotate(-14deg)}
+@media(prefers-reduced-motion:no-preference){
+.fuse-progress[data-phase=burning] .ring-flame{animation:ring-glimmer .35s alternate infinite}
+.fuse-progress[data-phase=burst] .runner-token{animation:runner-reaction 1.25s cubic-bezier(.14,.65,.32,1) both}
+.fuse-progress[data-phase=burst] .explosion-core{animation:ring-flash .55s ease-out both}
+.fuse-progress[data-phase=burst] .explosion-wave{animation:ring-wave .95s ease-out both}.fuse-progress[data-phase=burst] .explosion-wave.two{animation-delay:.17s}
+.fuse-progress[data-phase=burst] .explosion-smoke{animation:ring-smoke 1.55s ease-out both}
+.fuse-progress[data-phase=burst] .explosion-chip{animation:ring-chip 1.03s cubic-bezier(.1,.56,.25,1) both}
+.fuse-progress[data-phase=burst] .ring-reveal{animation:ring-reveal-text 1.8s ease-out both}
+@keyframes ring-glimmer{to{transform:scale(1.28);box-shadow:0 0 0 5px #ffb65265,0 0 20px 9px #fd994e85}}
+@keyframes ring-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}22%{opacity:1;transform:translate(-50%,-50%) scale(2.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
+@keyframes ring-wave{0%{opacity:.85;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(7)}}
+@keyframes ring-smoke{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:.85;transform:translate(-50%,-55%) scale(1.15)}100%{opacity:0;transform:translate(-64%,-100%) scale(2.4)}}
+@keyframes ring-chip{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--theta)) translateX(0)}12%{opacity:1}68%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--theta)) translateX(92px) rotate(170deg) scale(.45)}}
+@keyframes runner-reaction{0%{transform:translate(8px,21px)}35%{transform:translate(-34px,-21px) rotate(-19deg)}67%{transform:translate(-24px,26px) rotate(7deg)}100%{transform:translate(-20px,22px) rotate(-6deg)}}
+@keyframes ring-reveal-text{0%,32%{opacity:0;transform:scale(.65)}48%{opacity:1;transform:scale(1.1)}70%,100%{opacity:1;transform:scale(1)}}
+}
+#examArena[data-reveal=true] .question-card{opacity:.62;pointer-events:none}
+.result-portrait-panel{display:grid;justify-items:center;gap:12px;margin:16px 0;padding:15px;background:#e9efe7;border:1px solid #c8d6c7;border-radius:12px}
+.result-portrait-panel img,.portrait-rendered{display:block;width:min(100%,460px);height:auto;border-radius:10px;box-shadow:0 12px 28px #152a242c}
+.portrait-rendered{margin:12px auto}
+.portrait-dialog{max-width:min(470px,calc(100vw - 24px))}
+.portrait-dialog:has(.portrait-rendered:not([hidden])) #portraitArt{display:none}
+@media(max-width:760px){#examPlay .exam-arena{padding:11px}.arena-interactive{grid-template-columns:minmax(0,1fr)}.arena-interactive #activeQuestion{border-left:0;border-top:1px solid #69817477}.arena-interactive .fuse-progress{padding:9px 14px 4px}.fuse-ring-scene{padding:6px 0 5px}.fuse-ring{width:min(72%,250px);--ring-radius:clamp(65px,27cqi,93px);--runner-radius:calc(var(--ring-radius) + 8px)}.runner-token{left:-21px;top:-24px;width:42px}.runner-token img{width:42px;height:42px}.runner-token span{font-size:9px}.ring-target{width:45px}.ring-target .fuse-dung{transform:scale(.78)}.fuse-ring-inner strong{font-size:31px}.arena-interactive #fuseStatus{min-height:0;margin-bottom:5px}.arena-interactive #activeQuestion{padding:15px}.arena-interactive #activeQuestion h2{margin:10px 0 15px}}
+@media(prefers-reduced-motion:reduce){.fuse-progress[data-phase=burst] .ring-reveal{opacity:1}.fuse-progress[data-phase=burst] .explosion-smoke{opacity:.6;transform:translate(-50%,-50%) scale(1.3)}.ring-marker{transition:none}}
+@property --burn-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fuse-ring-burn{background:conic-gradient(from 270deg,#ecbb73 0deg var(--burn-angle),transparent var(--burn-angle) 360deg)}
+@media(prefers-reduced-motion:no-preference){.fuse-ring-burn{transition:--burn-angle .48s cubic-bezier(.12,.8,.2,1)}}

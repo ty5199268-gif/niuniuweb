@@ -12,14 +12,15 @@ function fixture(storage=new Map(),active=false,failSubmit=false){
  const nodes=new Map(),apiCalls=[],scheduled=new Map();let timerId=0;
  const make=()=>{
   const attributes=new Map();
-  return {hidden:false,open:false,textContent:'',innerHTML:'',dataset:{},style:{},disabled:false,
+  return {hidden:false,open:false,textContent:'',innerHTML:'',dataset:{},style:{setProperty(k,v){this[k]=v}},disabled:false,
    classList:{add(){},remove(){},toggle(){}},setAttribute(k,v){attributes.set(k,v)},getAttribute(k){return attributes.get(k)},
    focus(){},querySelector(){return make()},closest(){return make()},
    showModal(){this.open=true},close(){this.open=false},parentElement:{setAttribute(){}}};
  };
  const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
  const level=make();level.dataset.level='calf';
- const doc={getElementById:get,querySelectorAll:()=>[level],body:make(),addEventListener(){}};
+ const drawText=[];const ctx=new Proxy({}, {get(_obj,k){if(k==='createLinearGradient')return ()=>({addColorStop(){}});if(k==='fillText')return (...args)=>drawText.push(args[0]);return ()=>{}},set(){return true}});
+ const doc={createElement(tag){if(tag==='canvas')return{getContext:()=>ctx,toDataURL:()=> 'data:image/png;base64,TEST'};return make()},getElementById:get,querySelectorAll:()=>[level],body:make(),addEventListener(){}};
  const member={logged_in:true,member:{id:'test',display_name:'测试水友'}};
  const fetch=async(url,opts)=>{
   apiCalls.push({url,opts});
@@ -29,34 +30,34 @@ function fixture(storage=new Map(),active=false,failSubmit=false){
   if(url.endsWith('/current'))d={attempt:active?attempt:null};
   if(url.endsWith('/start'))d={attempt};
   if(url.endsWith('/submit')&&failSubmit)return {ok:false,status:503,json:async()=>({error:'判卷暂不可用'})};
-  if(url.endsWith('/submit'))d={result:{level:'calf',score:80,feedback:'你真会啊',passed:true,personality:'双核考子',personality_copy:'仅测试',correct_count:8,wrong_count:2,reward:10,person_stats:[{person:'DANK1NG',accuracy:100,total:5,correct:5},{person:'Karsamzing苏弟',accuracy:60,total:5,correct:3}],topic_stats:[{topic:'兄弟联动',accuracy:50,total:4,correct:2}],review:[{person:'Karsamzing苏弟',question:'测试问题',topic:'兄弟联动',options:{A:'测试'},user_answer:'A',correct_text:'测试',is_correct:false,source_url:'https://www.bilibili.com/video/BV1DN4y1D7WN/'}]}};
+  if(url.endsWith('/submit'))d={result:{level:'calf',score:80,feedback:'你真会啊',passed:true,personality:'双核考子',personality_copy:'仅测试',fan_profile:{code:'PMHS',title:'铁蛋·名场面典藏家',side:'egg',motif:'紫色舞步',collection:'居民图鉴',outfit:{id:'cs',name:'深蓝解说服'},axes:[]},correct_count:8,wrong_count:2,reward:10,person_stats:[{person:'DANK1NG',accuracy:100,total:5,correct:5},{person:'Karsamzing苏弟',accuracy:60,total:5,correct:3}],topic_stats:[{topic:'兄弟联动',accuracy:50,total:4,correct:2}],review:[{person:'Karsamzing苏弟',question:'测试问题',topic:'兄弟联动',options:{A:'测试'},user_answer:'A',correct_text:'测试',is_correct:false,source_url:'https://www.bilibili.com/video/BV1DN4y1D7WN/'}]}};
   return {ok:true,json:async()=>d};
  };
  const window={scrollTo(){},NNMemberUI:{init:async()=>member}};
  vm.runInNewContext(script,{window,document:doc,fetch,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},setTimeout(fn,ms){const id=++timerId;scheduled.set(id,{fn,ms});return id},clearTimeout(id){scheduled.delete(id)},console});
- return {get,level,apiCalls,runTimers(ms){for(const [id,t] of [...scheduled])if(t.ms===ms){scheduled.delete(id);t.fn()}},choose(k){get('questionOptions').onclick({target:{closest:()=>({dataset:{answer:k}})}})},jump(i){get('answerMap').onclick({target:{closest:()=>({dataset:{jump:String(i)}})}})}};
+ return {get,level,apiCalls,drawText,runTimers(ms){for(const [id,t] of [...scheduled])if(t.ms===ms){scheduled.delete(id);t.fn()}},choose(k){get('questionOptions').onclick({target:{closest:()=>({dataset:{answer:k}})}})},jump(i){get('answerMap').onclick({target:{closest:()=>({dataset:{jump:String(i)}})}})}};
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('双线进度、存疑、跳题、刷新恢复、交卷检查与战报；不提交客户端游戏状态',async()=>{
  const storage=new Map(),f=fixture(storage);await flush();await f.level.onclick();await flush();
  f.get('markQuestion').onclick();assert.equal(f.get('markedCount').textContent,1);
- f.choose('A');assert.equal(f.get('eggCount').textContent,'1 / 5 已答');assert.equal(f.get('fuseSpark').style.left,'10%');assert.equal(f.get('fuseProgress').dataset.phase,'burning');
+ f.choose('A');assert.equal(f.get('eggCount').textContent,'1 / 5 已答');assert.equal(f.get('fuseSpark').style.transform,'rotate(198deg) translateX(var(--ring-radius)) rotate(-198deg)');assert.equal(f.get('fuseProgress').dataset.phase,'burning');assert.equal(f.get('fuseRunner').style.transform,'rotate(162deg) translateX(var(--runner-radius)) rotate(-162deg)');
  f.choose('B');assert.match(f.get('arenaMessage').textContent,/已更新/);
  f.get('skipQuestion').onclick();assert.equal(f.get('questionIndex').textContent,'第 2 题');
  f.get('jumpMarked').onclick();assert.equal(f.get('questionIndex').textContent,'第 1 题');
  f.get('companionSwitch').onclick();assert.equal(f.get('arenaComment').hidden,true);
  const r=fixture(storage,true);await flush();r.get('resumeBtn').onclick();
- assert.equal(r.get('fuseSpark').style.left,'10%');assert.equal(r.get('markedCount').textContent,1);assert.equal(r.get('arenaComment').hidden,true);
+ assert.equal(r.get('fuseSpark').style.transform,'rotate(198deg) translateX(var(--ring-radius)) rotate(-198deg)');assert.equal(r.get('markedCount').textContent,1);assert.equal(r.get('arenaComment').hidden,true);
  assert.match(r.get('questionOptions').innerHTML,/selected[^>]+data-answer="B"/);
  for(let i=0;i<10;i++){r.jump(i);r.choose('C')}
- assert.equal(r.get('eggCount').textContent,'5 / 5 已答');assert.equal(r.get('bullCount').textContent,'5 / 5 已答');assert.equal(r.get('arenaStage').textContent,'双线收麦');assert.equal(r.get('fuseSpark').style.left,'100%');assert.equal(r.get('fuseProgress').dataset.phase,'ready');
+ assert.equal(r.get('eggCount').textContent,'5 / 5 已答');assert.equal(r.get('bullCount').textContent,'5 / 5 已答');assert.equal(r.get('arenaStage').textContent,'双线收麦');assert.equal(r.get('fuseSpark').style.transform,'rotate(360deg) translateX(var(--ring-radius)) rotate(-360deg)');assert.equal(r.get('fuseProgress').dataset.phase,'ready');assert.equal(r.get('fuseRunner').style.transform,'rotate(0deg) translateX(var(--runner-radius)) rotate(0deg)');
  await r.get('submitExam').onclick();assert.equal(r.get('reviewSubmitDialog').open,true);assert.match(r.get('submitDialogSummary').textContent,/1 道存疑/);
  assert.equal(r.apiCalls.filter(c=>c.url.endsWith('/submit')).length,0);r.get('cancelSubmit').onclick();
- assert.equal(r.get('questionIndex').textContent,'第 1 题');await r.get('submitExam').onclick();const pending=r.get('confirmSubmit').onclick();await flush();assert.equal(r.get('fuseProgress').dataset.phase,'burst');assert.equal(r.get('examResult').hidden,true);r.runTimers(850);await pending;await flush();
+ assert.equal(r.get('questionIndex').textContent,'第 1 题');await r.get('submitExam').onclick();const pending=r.get('confirmSubmit').onclick();await flush();assert.equal(r.get('fuseProgress').dataset.phase,'burst');assert.equal(r.get('examResult').hidden,true);r.runTimers(1850);await pending;await flush();
  const call=r.apiCalls.find(c=>c.url.endsWith('/submit'));const payload=JSON.parse(call.opts.body);assert.deepEqual(Object.keys(payload).sort(),['answers','attempt_id']);assert.equal(Object.keys(payload.answers).length,10);
  assert.match(r.get('fanDebrief').innerHTML,/铁蛋频道优先/);assert.match(r.get('clipRecapList').innerHTML,/BV1DN4y1D7WN/);
- assert.equal(r.get('portraitDialog').open,true);assert.equal(storage.size,0);
+ assert.equal(r.get('portraitDialog').open,true);assert.equal(r.get('resultPortraitPanel').hidden,false);assert.equal(r.get('portraitImage').hidden,false);assert.equal(r.get('portraitImage').src,r.get('resultPortraitImage').src);assert.ok(r.drawText.includes('铁蛋·名场面典藏家'));assert.ok(r.drawText.includes('名场面场记'));assert.equal(storage.size,0);
 });
 
 test('交卷失败不会提前爆开，也不会丢失答题记录',async()=>{
