@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "echo Static preview; no dependencies",
+  "installCommand": "echo Static preview - no dependencies",
   "buildCommand": "node preview-build.mjs",
   "outputDirectory": "preview-public",
   "rewrites": [
