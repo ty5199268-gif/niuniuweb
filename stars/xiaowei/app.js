@@ -2,7 +2,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const page = $('#page'), menu = $('#menu'), toggle = $('#toggle'), viewer = $('#viewer');
-  const library = window.XiaoweiContent, modules = window.NiuniuStarModules;
+  let library = window.XiaoweiContent||{original_notes:[],original_clips:[],photos:[],dances:[]}, modules = window.NiuniuStarModules;
   const asset = name => '/stars/xiaowei/assets/' + name;
   const pad = n => String(n).padStart(2,'0');
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,6 +16,34 @@
   };
   const data = {star:{name:'小唯'},notes:library.original_notes,clips:library.original_clips};
   const ui = {submitKind:'clip'};
+  let contentJob, moduleJob, moduleBound=false;
+  function lazyScript(meta){
+    return new Promise((resolve,reject)=>{
+      const url=document.querySelector('meta[name="'+meta+'"]')?.content;
+      if(!url){reject(Error('缺少功能资源'));return}
+      const script=document.createElement('script');script.src=url;script.async=true;
+      let timeout=setTimeout(()=>{script.remove();reject(Error('功能资源加载超时'))},10000);
+      script.onload=()=>{clearTimeout(timeout);resolve()};script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('功能资源无法加载'))};document.head.append(script);
+    });
+  }
+  function ensureContent(){
+    if(window.XiaoweiContent){library=window.XiaoweiContent;return Promise.resolve()}
+    if(!contentJob)contentJob=lazyScript('xw-content-src').then(()=>{
+      library=window.XiaoweiContent;
+      if(!library)throw Error('本地内容加载失败');
+      if(!data.clips?.length)data.clips=library.original_clips||[];
+      if(!data.notes?.length)data.notes=library.original_notes||[];
+    }).catch(e=>{contentJob=null;throw e});
+    return contentJob;
+  }
+  function ensureModules(){
+    if(moduleBound)return Promise.resolve();
+    if(!moduleJob)moduleJob=(window.NiuniuStarModules?Promise.resolve():lazyScript('xw-module-src')).then(()=>{
+      modules=window.NiuniuStarModules;if(!modules)throw Error('投稿模块加载失败');
+      modules.bindInteractions({root:page,slug:'xiaowei',getData:()=>data,ui,rerender:render,toast,openLightbox:()=>{}});moduleBound=true;
+    }).catch(e=>{moduleJob=null;throw e});
+    return moduleJob;
+  }
   // First image is the portrait crop. Extra panels load only on landscape screens.
   const spreads = [
     ['frame-5.webp','frame-1.webp'],
@@ -119,7 +147,7 @@
   let tailResize;
   window.addEventListener('resize',()=>{
     cancelAnimationFrame(tailResize);
-    tailResize=requestAnimationFrame(()=>paintCreditTail($('#photos .frame:last-child')));
+    tailResize=requestAnimationFrame(()=>{if(route==='home'){const run=()=>paintCreditTail($('#photos .frame:last-child'));if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1600});else setTimeout(run,100)}});
   },{passive:true});
   let painting=false;
   function paintSpread(){
@@ -661,6 +689,14 @@
     if(next===route){busy(false);schedule();return}
     clearTimeout(timer);
     busy(true);
+    try{
+      if(['clips','gallery','dance'].includes(next))await ensureContent();
+      if(next==='submit')await ensureModules();
+    }catch{
+      if(id===navigationId){busy(false);history.replaceState(null,'','#/'+(route||'home'));if(!route)navigate();else schedule();toast('功能加载失败，请重新打开');}
+      return;
+    }
+    if(id!==navigationId)return;
     const incoming=legacyRoutes.has(next)?await stageFeature(next):null;
     if(id!==navigationId){incoming?.remove();return}
     if(legacyRoutes.has(next)&&!incoming){
@@ -690,7 +726,7 @@
       }
       busy(false);
     };
-    if(!first&&!reduce.matches&&document.startViewTransition){
+    if(!first&&!reduce.matches&&!legacyRoutes.has(next)&&!legacyRoutes.has(route)&&navigator.hardwareConcurrency>4&&document.startViewTransition){
       const current=document.startViewTransition(commit);
       transition=current;
       current.finished.finally(()=>{if(transition===current)transition=null}).catch(()=>{});
@@ -731,7 +767,6 @@
     }
     touch=null;
   });
-  modules.bindInteractions({root:page,slug:'xiaowei',getData:()=>data,ui,rerender:render,toast,openLightbox:()=>{}});
   async function refresh(){
     if(document.hidden)return;
     try{
@@ -760,6 +795,8 @@
   window.addEventListener('hashchange',navigate);
   navigate();
   requestAnimationFrame(()=>setTimeout(refresh,500));
+  // Warm only small content after the visible home screen settles; no submission bundle on first entry.
+  setTimeout(()=>{if(route==='home'&&!navigator.connection?.saveData){const warm=()=>ensureContent().catch(()=>{});if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:2000});else warm()}},3500);
   setInterval(refresh,60000);
 })();
 
