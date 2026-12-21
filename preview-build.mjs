@@ -1,0 +1,3 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const out='preview-public';fs.mkdirSync(out,{recursive:true});fs.cpSync('stars/xiaowei',path.join(out,'stars/xiaowei'),{recursive:true});fs.mkdirSync(path.join(out,'assets'),{recursive:true});for(const f of ['star-modules.js','star-modules.css'])fs.copyFileSync('public/assets/'+f,path.join(out,'assets',f));const index=path.join(out,'stars/xiaowei/index.html');fs.writeFileSync(index,fs.readFileSync(index,'utf8').replace(/__V_[A-Z0-9_]+__/g,process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,12)||'xiaowei-fusion-1'));console.log('Xiaowei preview built');

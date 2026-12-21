@@ -1,0 +1,52 @@
+{
+  "framework": null,
+  "installCommand": "echo Static preview; no dependencies",
+  "buildCommand": "node preview-build.mjs",
+  "outputDirectory": "preview-public",
+  "rewrites": [
+    {
+      "source": "/star/xiaowei",
+      "destination": "/stars/xiaowei/index.html"
+    },
+    {
+      "source": "/api/cosmos/star/xiaowei",
+      "destination": "/api/preview-proxy?kind=star"
+    },
+    {
+      "source": "/api/bili-cover",
+      "destination": "/api/preview-proxy?kind=cover"
+    },
+    {
+      "source": "/api/xiaowei/cheers",
+      "destination": "/api/preview-proxy?kind=cheers"
+    },
+    {
+      "source": "/api/cosmos/gallery/xiaowei",
+      "destination": "/api/preview-proxy?kind=gallery"
+    },
+    {
+      "source": "/api/cosmos/wall/xiaowei",
+      "destination": "/api/preview-proxy?kind=wall"
+    },
+    {
+      "source": "/uploads/:asset*",
+      "destination": "/api/preview-proxy?kind=upload&asset=:asset*"
+    },
+    {
+      "source": "/api/:rest*",
+      "destination": "/api/preview-proxy?kind=blocked"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://nncm.top/",
+      "permanent": false
+    },
+    {
+      "source": "/data",
+      "destination": "https://nncm.top/data",
+      "permanent": false
+    }
+  ]
+}
