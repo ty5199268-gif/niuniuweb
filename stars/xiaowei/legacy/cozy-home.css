@@ -12,3 +12,17 @@ html[data-embed="club"] #ticket,html[data-embed="club"] #club{max-width:1012px;m
 #cozy-home h1,#cozy-home h2,#cozy-home b,#cozy-home strong{text-shadow:none!important;font-style:normal!important; -webkit-text-stroke:0!important}
 #cozy-home .cozy-intro h1{font-family:"STSong","Songti SC","SimSun",serif;letter-spacing:.035em}
 .cozy-room .cozy-plant,.cozy-room .cozy-milk,.cozy-room .cozy-paws{filter:saturate(.55)}
+/* Never inherit the main stage's chrome/metallic title effects in the room. */
+html[data-embed="club"] #cozy-home .cozy-intro h1{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif!important;
+  font-weight:600!important;font-style:normal!important;
+  font-size:clamp(32px,3.4vw,44px);line-height:1.2;letter-spacing:.065em;
+  transform:none!important;filter:none!important;background:none!important;
+  -webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:#966578!important;color:#966578!important;
+  -webkit-text-stroke:0!important;text-shadow:none!important;margin:10px 0 13px;
+}
+html[data-embed="club"] #cozy-home .cozy-intro h1::before,
+html[data-embed="club"] #cozy-home .cozy-intro h1::after{content:none!important}
+.cozy-photo img{background:#f6e9ed;object-fit:cover}
+.cozy-photo-unavailable::before{content:"♡";font-size:46px;display:grid;place-items:center;width:100%;min-height:125px;color:#c59aaf;background:#f8edf1;border-radius:4px}

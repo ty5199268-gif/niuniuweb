@@ -8,13 +8,13 @@
   if(state.day!==day()){state.day=day();state.done=[]}
   state.coins=Math.max(0,Number(state.coins)||0);state.done=Array.isArray(state.done)?state.done:[];state.decor=Array.isArray(state.decor)?state.decor:[];
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
-  const assets='/stars/xiaowei/assets/quality/thumb/';
+  const assets='/stars/xiaowei/legacy/cozy-assets/';
   const room=document.createElement('section');room.id='cozy-home';
   room.innerHTML=`
     <div class="cozy-hero">
       <div class="cozy-intro"><span class="cozy-eyebrow">软软的窗边小屋</span><h1>豆奶小家</h1><p>来陪陪软软，把每天的快乐收藏在小家里。</p><div class="cozy-date"><span>今日陪伴</span><b id="cozy-progress">0/3</b><progress id="cozy-meter" max="3" value="0"></progress></div><div class="cozy-balance">小鱼干 <strong id="cozy-coins">0</strong> 条</div></div>
       <div class="cozy-room" id="cozy-room"><div class="cozy-window"><div class="cozy-pane"></div></div><div class="cozy-curtain left"></div><div class="cozy-curtain right"></div><div class="cozy-glow"></div><div class="cozy-floor"></div>
-        <div class="cozy-photo"><img id="cozy-cat" src="${assets}ruanruan-nap.webp.webp" alt="窗边休息的软软" decoding="async"><span class="cozy-caption">软软 · 今日陪伴</span></div>
+        <div class="cozy-photo"><img id="cozy-cat" src="${assets}nap.webp" alt="窗边休息的软软" decoding="async"><span class="cozy-caption">软软 · 今日陪伴</span></div>
         <span class="cozy-plant" aria-hidden="true">🌿</span><span class="cozy-milk" aria-hidden="true">🥛</span><span class="cozy-paws" aria-hidden="true">🐾</span><div id="cozy-decor" aria-hidden="true"></div>
       </div>
     </div>
@@ -34,6 +34,9 @@
     <div class="cozy-legacy-title"><h2>豆奶日常</h2><p>便利店、四格相机、签到护照与原来的软软互动。</p></div>`;
   root.prepend(room);
   const $=s=>room.querySelector(s);
+  const cat=$('#cozy-cat');
+  cat.addEventListener('error',()=>{if(!cat.src.endsWith('/fallback.webp'))cat.src=assets+'fallback.webp';else{cat.hidden=true;cat.parentElement.classList.add('cozy-photo-unavailable')}});
+  if(cat.complete&&!cat.naturalWidth)cat.src=assets+'fallback.webp';
   const decorIcons={lamp:'✦',rug:'🌸',ribbon:'🎀',moon:'☾'};
   const render=()=>{
     $('#cozy-coins').textContent=state.coins;$('#cozy-progress').textContent=state.done.length+'/3';$('#cozy-meter').value=state.done.length;
@@ -44,7 +47,7 @@
   room.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.care){
-      const care=b.dataset.care,pictures={pat:'ruanruan-hug.webp.webp',feed:'ruanruan-idle.webp.webp',play:'ruanruan-yawn.webp.webp'};
+      const care=b.dataset.care,pictures={pat:'hug.webp',feed:'idle.webp',play:'yawn.webp'};
       const messages={pat:'软软收到你的摸摸啦！',feed:'软软吃饱啦，开心地眯起眼睛。',play:'软软跟着毛线球转了一圈。'};
       $('#cozy-cat').src=assets+pictures[care];
       if(!state.done.includes(care)){state.done.push(care);state.coins++;$('#cozy-message').textContent=messages[care]+' 获得 1 条小鱼干。'}else $('#cozy-message').textContent=messages[care]+' 今日奖励已领取。';
