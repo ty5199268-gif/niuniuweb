@@ -11,7 +11,7 @@
   const pages = {
     home:['首页','Home',home], archive:['简介','Profile',profile], clips:['切片','Video',video],
     gallery:['图集','Gallery',gallery], dance:['舞蹈','Dance',dance], cards:['抽小卡','Photo Cards',cards],
-    cheer:['应援现场','Cheer',()=>'' ], club:['豆奶小屋','Club',()=>'' ],
+    cheer:['应援现场','Cheer',()=>'' ], club:['豆奶小家','Club',()=>'' ], voice:['声音工具箱','Voice',()=>'' ],
     wall:['应援墙','Fan Letters',wall], submit:['投稿','Submit',submit]
   };
   const data = {star:{name:'小唯'},notes:library.original_notes,clips:library.original_clips};
@@ -37,7 +37,7 @@
     const key=Math.round(box.width)+'x'+Math.round(box.height);
     if(layer===lastTailLayer&&lastTailSize===key)return;
     lastTailLayer=layer;lastTailSize=key;
-    const width=Math.max(1,Math.round(Math.min(800,box.width)));
+    const width=Math.max(1,Math.round(Math.min(400,box.width)));
     const strip=document.createElement('canvas');
     strip.width=width;strip.height=1;
     const sample=strip.getContext('2d',{willReadFrequently:true});
@@ -87,7 +87,7 @@
       const factor=Math.min(1,112/Math.max(1,luminance));
       const color=mean.map(v=>Math.round(v*factor));
       const canvas=document.createElement('canvas');
-      canvas.className='credit-tail';canvas.width=width;canvas.height=96;
+      canvas.className='credit-tail';canvas.width=width;canvas.height=48;
       canvas.setAttribute('aria-hidden','true');canvas.dataset.palette=color.join(',');
       const ctx=canvas.getContext('2d');
       // Progressively defocus horizontally as the sampled colors descend.
@@ -126,6 +126,11 @@
     const desktop=landscape.matches;
     const holder=$('#photos');
     if(!holder)return;
+    const boot=holder.querySelector('.boot-frame');
+    if(boot&&slide===0){boot.classList.remove('boot-frame');painting=false;
+      const ready=()=>{if(!boot.isConnected)return;schedule();const task=()=>paintCreditTail(boot);if(window.requestIdleCallback)requestIdleCallback(task,{timeout:1800});else setTimeout(task,350)};
+      const visible=[...boot.querySelectorAll('img')].filter(img=>img.getBoundingClientRect().width>0);
+      Promise.allSettled(visible.map(img=>img.decode())).then(ready);return}
     painting=true;clearTimeout(timer);
     const id=++revision;
     const layer=document.createElement('div');
@@ -156,7 +161,7 @@
       const old=layer.previousElementSibling;
       if(old)setTimeout(()=>{if(layer.isConnected)old.remove()},850);
       const paint=()=>{if(id===revision&&layer.isConnected)paintCreditTail(layer)};
-      if(window.requestIdleCallback)requestIdleCallback(paint,{timeout:250});else requestAnimationFrame(paint);
+      if(window.requestIdleCallback)requestIdleCallback(paint,{timeout:1800});else requestAnimationFrame(paint);
     });
   }
   landscape.addEventListener('change',paintSpread);
@@ -183,7 +188,7 @@
     dance:'M9 17V5l11-2v12M9 9l11-2M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     cards:'M8 5h13v16H8ZM5 17 2 4l12-2M12 12h5m-2.5-2.5v5',
     cheer:'M12 3 14 8 20 9 16 13 17 19 12 16 7 19 8 13 4 9 10 8Z M12 16V22',
-    club:'M3 11 12 3l9 8v10H3Z M9 21v-7h6v7',
+    club:'M3 11 12 3l9 8v10H3Z M9 21v-7h6v7', voice:'M3 10v4 M7 7v10 M12 3v18 M17 7v10 M21 10v4',
     wall:'M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z',
     submit:'M2 10 22 2l-8 20-3-9ZM11 13 22 2'
   };
@@ -322,7 +327,7 @@
     document.body.classList.toggle('opened',on);
     page.inert=on||page.hasAttribute('aria-busy');
     if(activeFrame)activeFrame.inert=page.inert;
-    if(on)warmFeatures();
+    if(on&&!warmed)setTimeout(()=>{if(!menu.hidden)warmFeatures()},1200);
     $('.site-credit').inert=on;
     $('aside').inert=on;
     toggle.setAttribute('aria-expanded',on);
@@ -362,7 +367,7 @@
   function schedule(){
     clearTimeout(timer);
     if(route==='home' && !painting && !pendingFrame && menu.hidden && !paused && !readingCredit && !document.hidden)
-      timer=setTimeout(()=>change(1),3000);
+      timer=setTimeout(()=>change(1),5500);
   }
   document.addEventListener('visibilitychange',schedule);
   function home(){
@@ -575,7 +580,7 @@
       <div id="letters">${notes.map(n=>`<article><b>${esc(n.nick)}</b><button data-sm-like="${esc(n.id)}">♥ ${Number(n.likes)||0}</button><p>${esc(n.content)}</p></article>`).join('')}</div>`;
   }
   function submit(){return modules.renderSubmitPage(data,ui)}
-  const legacyRoutes=new Set(['cards','cheer','club','wall']);
+  const legacyRoutes=new Set(['cards','cheer','club','wall','voice']);
   let navigationId=0, activeFrame=null, pendingFrame=null, transition=null;
   let warmed=false;
   function warmFeatures(){
@@ -593,7 +598,7 @@
     const frame=document.createElement('iframe');
     frame.title=pages[mode][0];frame.className='legacy-feature staging';frame.dataset.mode=mode;
     frame.inert=true;frame.setAttribute('allow','fullscreen');
-    frame.src='/stars/xiaowei/legacy/index.html?mode='+mode+'&v=20261221-xw5'+(mode==='wall'?'#/wall':'#/home');
+    frame.src=mode==='voice'?'/stars/xiaowei/voice/index.html':'/stars/xiaowei/legacy/index.html?mode='+mode+'&v=20261221-xw6'+(mode==='wall'?'#/wall':'#/home');
     return new Promise(resolve=>{
       const finish=ok=>{
         if(pendingFrame?.frame!==frame)return;
@@ -603,7 +608,7 @@
       };
       const timeout=setTimeout(()=>finish(false),12000);
       pendingFrame={frame,finish};
-      frame.onerror=()=>finish(false);
+      frame.onerror=()=>finish(false);if(mode==='voice')frame.onload=()=>finish(true);
       document.body.append(frame);
     });
   }
@@ -618,7 +623,7 @@
     if(legacy){page.replaceChildren();return}
     const repaging=route==='gallery'&&page.querySelector('section.gallery');
     const index=Object.keys(pages).indexOf(route);
-    page.innerHTML=route==='home'?home():`
+    if(!(route==='home'&&page.querySelector('.boot-frame')))page.innerHTML=route==='home'?home():`
       <div class="rail">${pad(index)}<i></i>${title.toUpperCase()}</div>
       <section class="${route}">${route==='archive'?'':`<h1>${title.toUpperCase()}</h1>`}${build()}</section>`;
     if(route==='home'){
@@ -730,7 +735,7 @@
   async function refresh(){
     if(document.hidden)return;
     try{
-      const r=await fetch('/api/cosmos/star/xiaowei',{cache:'no-store'});
+      const r=await fetch('/api/cosmos/star/xiaowei',{cache:'no-store',signal:AbortSignal.timeout(8000)});
       if(!r.ok)throw Error();
       const fresh=await r.json();
       if(!fresh.star)throw Error();
@@ -754,7 +759,7 @@
   });
   window.addEventListener('hashchange',navigate);
   navigate();
-  refresh();
+  requestAnimationFrame(()=>setTimeout(refresh,500));
   setInterval(refresh,60000);
 })();
 

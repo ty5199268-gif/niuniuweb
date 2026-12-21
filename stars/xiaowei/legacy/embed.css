@@ -4,7 +4,7 @@ html[data-embed] body{padding-top:0!important}
 html[data-embed] #main{margin:0!important;padding:0!important;max-width:none!important}
 html[data-embed] .backline{display:none!important}
 html[data-embed="cards"] #wonderland>:not(#club):not(#collector){display:none!important}
-html[data-embed="club"] #wonderland>:not(#ticket):not(#club){display:none!important}
+html[data-embed="club"] #wonderland>:not(#ticket):not(#club):not(#cozy-home){display:none!important}
 html[data-embed="cheer"] #wonderland{display:none!important}
 html[data-embed="cheer"] #main{min-height:100dvh}
 html[data-embed="cheer"] body{background:radial-gradient(ellipse at 50% 52%,#622150,#160921 70%);color:white}
@@ -28,3 +28,4 @@ html[data-embed] #concert{background:radial-gradient(ellipse at 50% 78%,#aa758c,
 html[data-embed] #concert .beams,html[data-embed] #sea{filter:saturate(.55)}
 
 #concert .concertTop{justify-content:space-between}
+

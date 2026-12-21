@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>唯唯声音工坊</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+<header><a href="/star/xiaowei" target="_top">‹ 小唯支站</a><span>小唯原声专用 / 玩法预览</span></header>
+<section class="hero"><div class="portrait"><img src="xiaowei.webp" alt="小唯支站写真"></div><div class="intro"><h1>唯唯声音工坊<span>♫</span></h1><p>听原声，玩节拍，编自己的小剧场。</p><div class="deck"><div class="disc">♫</div><div class="now"><small>当前声音</small><strong id="now">选择一个声音</strong><progress max="1" value="0" id="progress" aria-label="播放进度"></progress></div><button id="stop" aria-label="停止">■</button></div><div class="controls"><button id="random">⤨ 随机试听</button><button id="loop" aria-pressed="false">↻ 循环</button><label>音量 <input id="volume" type="range" min="0" max="1" step=".05" value=".7"></label></div></div></section>
+<section class="source"><div class="heading"><div><h2>小唯原声</h2><p>所有玩法只使用小唯本人独立音频；八连来源已确认，待导入原片后切段。</p></div><span class="flag">原声来源</span></div><div class="source-grid"><article class="confirmed"><b>小唯本人原声库</b><small>本人原声 · 10段 · 已增强</small><button id="review">▶ 播放原视频</button><a href="https://www.bilibili.com/video/BV1mYUxzxE4d/" target="_blank" rel="noopener">原链接 ↗</a></article></div><div id="player" hidden><div class="heading"><small>平台原播放器 · 不混入音序</small><button id="closeVideo">关闭 ×</button></div><iframe title="小唯训狗八连原片" allow="autoplay; fullscreen"></iframe></div></section>
+<nav aria-label="玩法切换"><button data-tab="pads" aria-pressed="true">原声</button><button data-tab="changer">变声器</button><button data-tab="beat">汪汪鼓机</button><details class="more-nav"><summary>更多玩法 ▾</summary><div><button data-tab="memory">记忆挑战</button><button data-tab="fun">搞怪实验室</button></div></details></nav>
+<section id="pads" class="tab body-grid"><div class="panel"><div class="heading"><h2>声音按键</h2><small>快捷键 1–9 / 0</small></div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="fav">收藏</button></div><div id="padGrid" class="padgrid"></div><button id="approveAll" hidden>确认全部已试听的本人原声</button><p class="muted">已移除猫叫、合成音效和其他人的声音。导入确认过的小唯原声后，按键、调音、连播、节奏和挑战共用这套音频。</p>
+<details><summary>＋ 小唯原声剪辑 / 批量切段</summary><p class="muted">导入有权使用的本人视频或音频。自动寻找停顿，生成候选短句；再点按逐一核验，拒绝其他说话者和不清晰的片段。文件在本机处理，不上传。</p><div class="form"><label>文件<input id="file" type="file" accept="audio/*,video/*"></label><label>名字<input id="name" maxlength="30" placeholder="例如：小唯的笑声"></label><label>开始秒数<input id="start" type="number" min="0" step=".1" value="0"></label><label>结束秒数<input id="end" type="number" min=".1" step=".1" value="3"></label><label class="confirm"><input id="confirmed" type="checkbox">这是小唯本人、且我有权使用的音视频</label><label class="confirm"><input id="denoise" type="checkbox" checked> 自动降噪、清晰度增强（保留原声）</label><button id="import">按起止时间剪辑</button><button id="autoSlice">一键降噪并按停顿切段</button></div><p id="importStatus" role="status"></p></details></div>
+<div class="panel"><h2>调音与小剧场</h2><label class="range">速度 <output id="rateOut">1.00×</output><input id="rate" type="range" min=".65" max="1.65" step=".05" value="1"></label><label class="range">声道 <output id="panOut">居中</output><input id="pan" type="range" min="-1" max="1" step=".1" value="0"></label><div class="controls effects"><button id="reverse" aria-pressed="false">倒放</button><button id="echo" aria-pressed="false">回声</button><button id="clean" aria-pressed="false">人声清晰</button><button id="reset">恢复原音</button></div><hr><div class="heading"><h3>小剧场编排</h3><button id="addMode" aria-pressed="false">＋ 添加模式</button></div><p class="muted">开启后，点击声音按键添加；最多8段，可连播或导出 WAV。</p><div id="queue" class="queue"></div><div class="controls"><button class="primary" id="playQueue">▶ 连播</button><button id="undo">撤回</button><button id="clear">清空</button><button id="shuffle">随机编排</button></div><div class="controls"><button id="save">保存组合</button><button id="export">导出 WAV</button></div><div id="saved"></div></div></section>
+<section id="beat" class="tab panel" hidden><div class="heading"><div><h2>汪汪节奏鼓机</h2><p>四种狗叫鼓声，点格子编排节奏。</p></div><label>速度 <output id="bpmOut">112</output> BPM <input id="bpm" type="range" min="70" max="160" value="112"></label></div><div id="beatGrid"></div><p id="barkSource" class="muted">首次播放时加载狗叫音色。</p><p class="muted"><a href="https://commons.wikimedia.org/wiki/File:George_vuf_1996.ogg" target="_blank" rel="noopener">狗叫素材来源：Broadbeer，公有领域 ↗</a></p><div class="controls"><button id="beatStart" class="primary">▶ 播放节奏</button><button id="beatPreset">随机节奏</button><button id="beatClear">清空</button><button id="beatExport">导出 WAV</button></div></section>
+<section id="memory" class="tab panel" hidden><div class="heading"><div><h2>声音记忆挑战</h2><p>听小唯的原声片段，再按顺序复现。音序每轮增加一个。</p></div><strong id="best">最佳 0</strong></div><div class="game-top"><strong id="round">第 1 轮</strong><button id="gameStart" class="primary">开始挑战</button><button id="gameReplay" disabled>再听一次</button></div><div id="gamePads" class="gamepads"></div><p id="gameStatus" role="status">准备好了吗？</p></section>
+<section id="changer" class="tab panel" hidden>
+ <div class="heading"><div><h2>唯唯变声器</h2><p>选一段小唯原声，给它加上搞怪声音特效。</p></div><span class="flag">10 段真实素材</span></div>
+ <div class="changer-grid">
+  <div class="changer-picker">
+   <label class="fun-label">原声片段<select id="fxVoice"></select></label>
+   <div class="fx-list" id="fxPresets">
+    <button data-fx="normal" aria-pressed="true"><i>♪</i><b>原声</b><small>降噪版原音</small></button>
+    <button data-fx="squirrel"><i>↗</i><b>松鼠音</b><small>尖细加速</small></button>
+    <button data-fx="monster"><i>↘</i><b>怪兽音</b><small>低沉慢速</small></button>
+    <button data-fx="robot"><i>▦</i><b>机器人</b><small>机械电音</small></button>
+    <button data-fx="phone"><i>☎</i><b>老式电话</b><small>窄带通话</small></button>
+    <button data-fx="radio"><i>◉</i><b>复古电台</b><small>磁带质感</small></button>
+    <button data-fx="space"><i>✧</i><b>宇宙回响</b><small>空间混响</small></button>
+    <button data-fx="water"><i>≈</i><b>水底咕噜</b><small>水下摆动</small></button>
+    <button data-fx="glitch"><i>⫶</i><b>卡带故障</b><small>跳针连击</small></button>
+    <button data-fx="reverse"><i>↶</i><b>倒带小唯</b><small>声音反转</small></button>
+   </div>
+  </div>
+  <div class="fx-deck">
+   <div class="fx-vinyl"><span id="fxSymbol">♪</span></div>
+   <h3 id="fxTitle">原声</h3><div class="fx-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <label class="range">特效强度 <output id="fxAmountOut">75%</output><input id="fxAmount" type="range" min="0" max="100" value="75"></label>
+   <label class="range">速度 <output id="fxSpeedOut">1.00×</output><input id="fxSpeed" type="range" min=".6" max="1.7" step=".05" value="1"></label>
+   <div class="controls"><button class="primary" id="fxPlay">▶ 试听</button><button id="fxRandom">随机变声</button><button id="fxExport">导出 WAV</button></div>
+   <p id="fxStatus" class="muted" role="status">效果基于真实录音进行处理，不合成新台词。</p>
+  </div>
+ </div>
+</section>
+<section id="fun" class="tab fun-grid" hidden>
+  <article class="panel luck-panel">
+    <div class="heading"><div><h2>今日唯唯盲盒</h2><p>抽中一段随机原声，再看看今天是什么称号。</p></div><span class="fun-counter" id="luckCount">0 次</span></div>
+    <div class="luck-card" id="luckCard"><div class="luck-icon">✧</div><strong id="luckTitle">准备开盒</strong><small id="luckClip">点击下方抽取</small></div>
+    <div class="controls"><button class="primary" id="luckDraw">开一盒</button><button id="luckReplay" disabled>再听一次</button></div>
+  </article>
+  <article class="panel">
+    <h2>唯唯复读机</h2><p class="muted">同一句原声，用不同节奏和声道演出花样。</p>
+    <label class="fun-label">选择原声<select id="repeatVoice"></select></label>
+    <div class="repeat-presets"><button data-repeat="bounce"><b>左右横跳</b><small>原声 · 交替声道</small></button><button data-repeat="fast"><b>急急急</b><small>逐次加快</small></button><button data-repeat="stutter"><b>卡带了</b><small>首段连击</small></button><button data-repeat="echo"><b>山谷回声</b><small>重复及回响</small></button></div>
+    <div id="repeatStatus" class="muted" role="status">选一个模式开玩。</div>
+  </article>
+  <article class="panel">
+    <div class="heading"><div><h2>随机小剧场</h2><p>把四段真实原声随机拼成一场即兴表演。</p></div><button id="sceneDraw">🎲 换一组</button></div>
+    <div class="scene-strip" id="funScene"></div>
+    <div class="controls"><button id="scenePlay" class="primary">播放小剧场</button><button id="sceneMix">送入混音台</button><button id="sceneExport">导出 WAV</button></div>
+  </article>
+  <article class="panel">
+    <div class="heading"><div><h2>听声消消乐</h2><p>六张卡背后藏着三组相同的原声，听出来就消除。</p></div><button id="matchReset">新一局</button></div>
+    <div class="match-grid" id="matchGrid"></div><div class="heading match-meta"><span id="matchStatus" role="status">点卡片试听，再找到另一张相同的。</span><strong id="matchCount">0 / 3</strong></div>
+  </article>
+</section>
+<div class="status" id="status" role="status">请先导入小唯本人清晰原声；未导入时不会生成替代音效。</div>
+<footer>小唯粉丝共建 · 独立试玩版 · 平台原视频保留出处</footer></main><script src="voice-clean.js"></script><script src="bark.js"></script><script src="main.js"></script><script src="fun.js"></script><script src="changer.js"></script></body></html>
+
