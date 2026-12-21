@@ -8,3 +8,6 @@ nav[aria-label="玩法切换"]{display:flex;flex-wrap:wrap;gap:7px;justify-conte
 nav[aria-label="玩法切换"] button{white-space:nowrap}
 @media(max-width:480px){nav[aria-label="玩法切换"]{gap:5px}nav[aria-label="玩法切换"] button{padding:8px 11px;min-width:0;font-size:11px}}
 @media(max-width:480px){.pad.builtin{flex-wrap:nowrap;gap:3px;padding:7px}.pad.builtin .pad-main{min-width:0;gap:5px}.pad.builtin .pad-main i{width:25px;height:31px;border-radius:8px;font-size:14px}.pad.builtin .pad-main b{font-size:12px}.pad.builtin .pad-main small{font-size:10px}.pad.builtin .fav,.pad.builtin .remove{width:20px;flex:0 0 20px;padding:3px 0;border-radius:8px;font-size:11px}}
+
+/* Voice clip titles wrap instead of truncating meaningful words. */
+.pad.builtin .pad-main b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25}
