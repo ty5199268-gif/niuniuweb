@@ -1251,6 +1251,7 @@ export async function createCosmosService({ db, dataDir, log, getLiveOverviewTod
   function invalidatePrivacyState(opts = {}) {
     if (opts.cosmeticsOnly) {
       privacyCache.delete('members');
+      globalThis.__nnCoinLbCache?.clear();
       if (opts.clearHome !== false) invalidateHomeCache();
       notifyPrivacyChange({ cosmeticsOnly: true });
       return;
@@ -1548,7 +1549,8 @@ export async function createCosmosService({ db, dataDir, log, getLiveOverviewTod
         SELECT id, star_slug, nick, content, pinned, likes, member_verified, created_at, COALESCE((SELECT json_agg(json_build_object('item_id',c.item_id,'category',c.category))
             FROM member_cosmetics c JOIN member_users u ON u.id=c.member_id
             WHERE c.member_id=wall_notes.member_id AND c.equipped=1 AND u.disabled=0
-              AND wall_notes.member_verified=1 AND u.profile_public=1 AND u.leaderboard_visibility='public'), '[]'::json) AS cosmetics
+              AND wall_notes.member_verified=1 AND u.profile_public=1 AND u.leaderboard_visibility='public' AND u.huya_uid IS NOT NULL AND u.huya_uid <> ''
+              AND NOT EXISTS (SELECT 1 FROM hidden_uids h WHERE h.uid=u.huya_uid)), '[]'::json) AS cosmetics
         FROM wall_notes WHERE status = 'approved'
         ORDER BY pinned DESC, created_at DESC LIMIT 12
       `),
@@ -1754,7 +1756,8 @@ export async function createCosmosService({ db, dataDir, log, getLiveOverviewTod
         SELECT id, nick, content, pinned, likes, member_verified, created_at, COALESCE((SELECT json_agg(json_build_object('item_id',c.item_id,'category',c.category))
             FROM member_cosmetics c JOIN member_users u ON u.id=c.member_id
             WHERE c.member_id=wall_notes.member_id AND c.equipped=1 AND u.disabled=0
-              AND wall_notes.member_verified=1 AND u.profile_public=1 AND u.leaderboard_visibility='public'), '[]'::json) AS cosmetics
+              AND wall_notes.member_verified=1 AND u.profile_public=1 AND u.leaderboard_visibility='public' AND u.huya_uid IS NOT NULL AND u.huya_uid <> ''
+              AND NOT EXISTS (SELECT 1 FROM hidden_uids h WHERE h.uid=u.huya_uid)), '[]'::json) AS cosmetics
         FROM wall_notes WHERE star_slug = ? AND status = 'approved'
         ORDER BY pinned DESC, created_at DESC LIMIT 100
       `, cleanSlug),
@@ -3151,7 +3154,9 @@ export async function createCosmosService({ db, dataDir, log, getLiveOverviewTod
         return true;
       }
       const rows = await db.qAll(`
-        SELECT w.balance, w.total_earned, u.username, u.display_name, u.leaderboard_visibility
+        SELECT w.balance, w.total_earned, u.username, u.display_name, u.leaderboard_visibility,
+          CASE WHEN u.huya_uid IS NOT NULL AND u.huya_uid <> '' AND u.profile_public=1 AND u.leaderboard_visibility='public' THEN
+            COALESCE((SELECT json_agg(json_build_object('item_id',c.item_id,'category',c.category)) FROM member_cosmetics c WHERE c.member_id=u.id AND c.equipped=1), '[]'::json) ELSE '[]'::json END AS cosmetics
         FROM member_wallets w
         JOIN member_users u ON u.id = w.member_id
         WHERE u.disabled = 0 AND u.leaderboard_visibility IN ('public', 'masked')
@@ -3169,6 +3174,7 @@ export async function createCosmosService({ db, dataDir, log, getLiveOverviewTod
           balance: Number(r.balance) || 0,
           total_earned: Number(r.total_earned) || 0,
           visibility: r.leaderboard_visibility,
+          cosmetics: r.leaderboard_visibility === 'public' && Array.isArray(r.cosmetics) ? r.cosmetics : [],
         };
       }) };
       coinLbCache.set(limit, { exp: nowMs + 30 * 1000, payload });

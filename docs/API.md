@@ -49,6 +49,11 @@ window.addEventListener('nn-member-change', event => {
 - 审核类型为 `wall`、`meme`、`clip`、`gallery`。后台可 `approve`、`reject`、`takedown` 等，服务端从记录确定归属。跨站越权应拒绝。验收时检查当前站、首页、旧标签页和缓存，撤下内容不应因刷新而重新出现。公开资源 URL 不能当作私密存储。
 - 新投稿类型必须说明身份、输入上限、反滥用、图片处理、审核入口、审计、撤回和缓存失效。了了小课堂的 `GET/POST /api/liaoliao/guides` 有[独立草稿与审批逻辑](../liaoliao-guides.mjs)，不能套用通用投稿的发布状态。
 
+### 公开装扮投影
+
+`GET /api/cosmos/home` 的 `pulse.chats`、`pulse.gifts` 可附加白名单 `cosmetics`（已佩戴类别/商品 ID）和同源头像代理 `avatar`；不新增 UID。 `GET /api/member/coin-leaderboard` 可附加 `cosmetics`（匿名或遮罩为空）。仅当前虎牙绑定且主动公开个人档案及榜单、未被隐藏的账号向他人展示；复用现有缓存、限流、接口及表。
+
+
 ## 已有专用能力
 
 | 模块 | 接口和约束 |
