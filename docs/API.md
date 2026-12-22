@@ -78,3 +78,16 @@ window.addEventListener('nn-member-change', event => {
 3. 脱敏请求及响应样例、成功码、错误码、前端提示与重试策略。写清哪些字段禁止公开。
 4. 涉及的表及事务、并发、限流、去重键、分页和超时，缓存键、响应头、失效点与跨账号测试。
 5. 旧前端配新 API、新前端配旧 API 的行为，灰度与回退顺序、废弃期限和替代入口；附测试路径与 [迁移记录](changes/README.md) 或无需迁移的原因。
+
+### 居民与研究生考试（内测）
+
+复用现有会员身份、同源校验与限流。
+
+| 路径 | 契约 |
+| --- | --- |
+| POST `/api/member/exam/start` | 已登录；`level,password`；研究生新开必须提供 `paper:A/B/C`。续考使用原等级密码，返回原试卷而非重抽；其他等级返回 409。只回传题目、选项、空数和分值。 |
+| POST `/api/member/exam/submit` | 本人 attempt_id、对应级别 password、answers；新版研究生另附 candidate（name、room）。服务端计分，重复交卷只返原结果；403/429 密码拒绝或限流，503 未配置。 |
+| POST `/api/member/exam/review` | 本人已完成 attempt_id、对应级别 password，才可读取红笔试卷。 |
+| GET `/api/member/exam/history` | 本人摘要；不含答案及卷面身份字段。 |
+
+评分、私有题库与发布配置参见 [牛币与考试](COIN-OPERATIONS.md)；不新增表或字段。
