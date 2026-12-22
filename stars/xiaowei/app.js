@@ -617,7 +617,7 @@
     for(const file of ['style.css','universe.css','embed.css','session.js','app.js','universe.js','embed.js','source-content.js']){
       const link=document.createElement('link');
       link.rel='prefetch';link.as=file.endsWith('.js')?'script':'style';
-      link.href='/stars/xiaowei/legacy/'+file+'?v=20261221-xw5';
+      link.href='/stars/xiaowei/legacy/'+file+'?v=20261222-xw7';
       document.head.append(link);
     }
   }
@@ -626,7 +626,7 @@
     const frame=document.createElement('iframe');
     frame.title=pages[mode][0];frame.className='legacy-feature staging';frame.dataset.mode=mode;
     frame.inert=true;frame.setAttribute('allow','fullscreen');
-    frame.src=mode==='voice'?'/stars/xiaowei/voice/index.html':'/stars/xiaowei/legacy/index.html?mode='+mode+'&v=20261221-xw6'+(mode==='wall'?'#/wall':'#/home');
+    frame.src=mode==='voice'?'/stars/xiaowei/voice/index.html':'/stars/xiaowei/legacy/index.html?mode='+mode+'&v=20261222-xw7'+(mode==='wall'?'#/wall':'#/home');
     return new Promise(resolve=>{
       const finish=ok=>{
         if(pendingFrame?.frame!==frame)return;
@@ -726,13 +726,12 @@
       }
       busy(false);
     };
-    if(!first&&!reduce.matches&&!legacyRoutes.has(next)&&!legacyRoutes.has(route)&&navigator.hardwareConcurrency>4&&document.startViewTransition){
-      const current=document.startViewTransition(commit);
-      transition=current;
-      current.finished.finally(()=>{if(transition===current)transition=null}).catch(()=>{});
-    }else{
-      commit();
-      if(!first&&!reduce.matches)(incoming||page).animate([{opacity:.65},{opacity:1}],{duration:180,easing:'ease-out'});
+    // Commit immediately; full-document ViewTransition screenshots can block rapid navigation
+    // on image-heavy pages. Animate only the incoming layer (compositor opacity).
+    commit();
+    if(!first&&!reduce.matches){
+      const layer=incoming||page;
+      layer.animate([{opacity:.78},{opacity:1}],{duration:150,easing:'ease-out'});
     }
   }
   page.addEventListener('click',e=>{
@@ -796,7 +795,7 @@
   navigate();
   requestAnimationFrame(()=>setTimeout(refresh,500));
   // Warm only small content after the visible home screen settles; no submission bundle on first entry.
-  setTimeout(()=>{if(route==='home'&&!navigator.connection?.saveData){const warm=()=>ensureContent().catch(()=>{});if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:2000});else warm()}},3500);
+  setTimeout(()=>{if(route==='home'&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType||'')){const warm=()=>{if(route==='home'&&!document.hidden)ensureContent().catch(()=>{})};if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:2000});else warm()}},3500);
   setInterval(refresh,60000);
 })();
 

@@ -19,7 +19,7 @@
         img.loading='eager';img.fetchPriority='high';
         return img.decode();
       }));
-      Promise.race([decoded,new Promise(resolve=>setTimeout(resolve,550))]).then(()=>requestAnimationFrame(ready));
+      Promise.race([decoded,new Promise(resolve=>setTimeout(resolve,180))]).then(()=>requestAnimationFrame(ready));
     });
     document.addEventListener('click',e=>{
       const link=e.target.closest('a[href]'); if(!link)return;

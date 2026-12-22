@@ -6,7 +6,7 @@ const dogPatterns={
 };
 document.querySelectorAll('[data-bark-pattern]').forEach(button=>button.onclick=()=>{pattern=dogPatterns[button.dataset.barkPattern].map(row=>row.slice());renderBeat();status('已换上预设节奏')});
 $('#tripleBark').onclick=()=>barkPreview(4);
-let dogRun=0,dogRound=0,dogPoints=0,dogTargets=[],dogTarget=null,dogReady=false,dogListening=false,dogStarted=0;
+let dogRun=0,dogRound=0,dogPoints=0,dogTargets=[],dogTarget=null,dogOptions=[],dogReady=false,dogListening=false,dogStarted=0;
 const dogEligible=()=>approved().filter(x=>x.original&&x.original>=2);
 function dogJump(){const el=$('#dogAvatar');el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}
 function dogCancel(){dogRun++;dogReady=false;dogListening=false;$('#dogReplay').disabled=true;$('#dogNext').hidden=true;$('#dogChoices').replaceChildren();$('#dogStart').disabled=false}
@@ -20,9 +20,9 @@ function dogNewRound(){
  const q=++dogRun;dogReady=false;dogListening=false;$('#dogNext').hidden=true;
  dogTarget=dogTargets[dogRound];if(!dogTarget){dogFinish();return}
  $('#dogRound').textContent='第 '+(dogRound+1)+' / '+dogTargets.length+' 轮';
- $('#dogPrompt').textContent='仔细听，选出这一句！';$('#dogFeedback').textContent='原声播放结束后开始计时。';
+ $('#dogPrompt').textContent='仔细听，在四个匿名声音中找到它！';$('#dogFeedback').textContent='原声播放结束后开始计时。';
  const distractors=shuffleList(dogEligible().filter(x=>x.id!==dogTarget.id)).slice(0,3);
- $('#dogChoices').innerHTML=shuffleList([dogTarget,...distractors]).map(x=>'<button data-dog-answer="'+x.id+'" disabled>'+esc(x.name)+'</button>').join('');
+ dogOptions=shuffleList([dogTarget,...distractors]);$('#dogChoices').innerHTML=dogOptions.map((x,i)=>'<div class="dog-option"><button class="dog-audition" data-dog-audition="'+x.id+'" disabled aria-label="试听声音 '+String.fromCharCode(65+i)+'">▶ 声音 '+String.fromCharCode(65+i)+'</button><button data-dog-answer="'+x.id+'" disabled>选择 '+String.fromCharCode(65+i)+'</button></div>').join('');
  dogListen(q);
 }
 async function dogListen(q=dogRun){
@@ -30,7 +30,7 @@ async function dogListen(q=dogRun){
  try{await unlock();const b=await getBuffer(dogTarget);if(q!==dogRun||g!==token)return;
  track(sound(ctx,b,master,{rate:1,pan:0,rev:false,echo:false,clean:false},ctx.currentTime));
  $('#now').textContent='听声猜台词';$('#dogPrompt').textContent='正在播放…';await wait(b.duration*1000+60);
- if(q!==dogRun||g!==token)return;dogListening=false;dogStarted=performance.now();dogReadyButtons(true);$('#dogPrompt').textContent='小唯刚刚说了什么？';$('#dogFeedback').textContent='选出正确台词！';
+ if(q!==dogRun||g!==token)return;dogListening=false;dogStarted=performance.now();dogReadyButtons(true);$('#dogPrompt').textContent='刚刚播放的是哪个声音？';$('#dogFeedback').textContent='逐个试听，选出相同的声音！';
  }catch(e){if(q===dogRun){dogListening=false;$('#dogReplay').disabled=false;$('#dogFeedback').textContent='原声加载失败，点击重听'}}
  finally{if(q===dogRun&&g!==token){dogListening=false;$('#dogReplay').disabled=false}}
 }
@@ -44,13 +44,13 @@ $('#dogStart').onclick=dogBegin;
 $('#dogReplay').onclick=()=>dogListen();
 $('#dogNext').onclick=()=>{dogRound++;dogNewRound()};
 $('#dogChoices').onclick=async e=>{
- const b=e.target.closest('[data-dog-answer]');if(!b||!dogReady||!dogTarget)return;
+ const audition=e.target.closest('[data-dog-audition]');if(audition){if(!dogReady||dogListening)return;const q=dogRun;dogListening=true;dogReadyButtons(false);stop('试听匿名声音');const g=++token;try{await unlock();const clip=await getBuffer(by(audition.dataset.dogAudition));if(q!==dogRun||g!==token)return;track(sound(ctx,clip,master,{rate:1,pan:0,rev:false,echo:false,clean:false},ctx.currentTime));await wait(clip.duration*1000+40)}catch{}finally{if(q===dogRun){dogListening=false;dogReadyButtons(true)}}return}const b=e.target.closest('[data-dog-answer]');if(!b||!dogReady||!dogTarget)return;
  const q=dogRun,correct=b.dataset.dogAnswer===dogTarget.id,elapsed=performance.now()-dogStarted;
  dogReadyButtons(false);$('#dogReplay').disabled=true;
  const right=$('#dogChoices [data-dog-answer="'+dogTarget.id+'"]');right?.classList.add('right');if(!correct)b.classList.add('wrong');
  const base=Math.floor(100/dogTargets.length),bonus=dogRound===dogTargets.length-1?100-base*dogTargets.length:0;
  if(correct)dogPoints+=Math.max(1,base+bonus-(elapsed>2500?Math.min(4,Math.floor(elapsed/1800)):0));
- $('#dogScore').textContent=dogPoints+' 分';$('#dogPrompt').textContent=correct?'答对啦！汪汪！':'呜！正确答案：'+dogTarget.name;
+ $('#dogScore').textContent=dogPoints+' 分';$('#dogPrompt').textContent=correct?'答对啦！汪汪！':'呜！正确答案：声音 '+String.fromCharCode(65+dogOptions.findIndex(x=>x.id===dogTarget.id));
  $('#dogFeedback').textContent=correct?'反应时间 '+(elapsed/1000).toFixed(1)+' 秒':'听清楚下一句再试！';
  $('#dogNext').hidden=false;$('#dogNext').textContent=dogRound+1===dogTargets.length?'查看成绩':'下一轮';dogJump();
  try{const audio=await getBark();if(q===dogRun&&activeTab==='fun'){track(barkHit(ctx,audio,master,correct?4:3,ctx.currentTime))}}catch{}
