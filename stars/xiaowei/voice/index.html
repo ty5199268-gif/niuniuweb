@@ -7,7 +7,7 @@
 <section id="pads" class="tab body-grid"><div class="panel"><div class="heading"><h2>声音按键</h2><small>快捷键 1–9 / 0</small></div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="fav">收藏</button></div><div id="padGrid" class="padgrid"></div><button id="approveAll" hidden>确认全部已试听的本人原声</button><p class="muted">已移除猫叫、合成音效和其他人的声音。导入确认过的小唯原声后，按键、调音、连播、节奏和挑战共用这套音频。</p>
 <details><summary>＋ 小唯原声剪辑 / 批量切段</summary><p class="muted">导入有权使用的本人视频或音频。自动寻找停顿，生成候选短句；再点按逐一核验，拒绝其他说话者和不清晰的片段。文件在本机处理，不上传。</p><div class="form"><label>文件<input id="file" type="file" accept="audio/*,video/*"></label><label>名字<input id="name" maxlength="30" placeholder="例如：小唯的笑声"></label><label>开始秒数<input id="start" type="number" min="0" step=".1" value="0"></label><label>结束秒数<input id="end" type="number" min=".1" step=".1" value="3"></label><label class="confirm"><input id="confirmed" type="checkbox">这是小唯本人、且我有权使用的音视频</label><label class="confirm"><input id="denoise" type="checkbox" checked> 自动降噪、清晰度增强（保留原声）</label><button id="import">按起止时间剪辑</button><button id="autoSlice">一键降噪并按停顿切段</button></div><p id="importStatus" role="status"></p></details></div>
 <div class="panel"><h2>调音与小剧场</h2><label class="range">速度 <output id="rateOut">1.00×</output><input id="rate" type="range" min=".65" max="1.65" step=".05" value="1"></label><label class="range">声道 <output id="panOut">居中</output><input id="pan" type="range" min="-1" max="1" step=".1" value="0"></label><div class="controls effects"><button id="reverse" aria-pressed="false">倒放</button><button id="echo" aria-pressed="false">回声</button><button id="clean" aria-pressed="false">人声清晰</button><button id="reset">恢复原音</button></div><hr><div class="heading"><h3>小剧场编排</h3><button id="addMode" aria-pressed="false">＋ 添加模式</button></div><p class="muted">开启后，点击声音按键添加；最多8段，可连播或导出 WAV。</p><div id="queue" class="queue"></div><div class="controls"><button class="primary" id="playQueue">▶ 连播</button><button id="undo">撤回</button><button id="clear">清空</button><button id="shuffle">随机编排</button></div><div class="controls"><button id="save">保存组合</button><button id="export">导出 WAV</button></div><div id="saved"></div></div></section>
-<section id="beat" class="tab panel" hidden><div class="heading"><div><h2>汪汪节奏鼓机</h2><p>四种狗叫鼓声，点格子编排节奏。</p></div><label>速度 <output id="bpmOut">112</output> BPM <input id="bpm" type="range" min="70" max="160" value="112"></label></div><div id="beatGrid"></div><p id="barkSource" class="muted">首次播放时加载狗叫音色。</p><p class="muted"><a href="https://commons.wikimedia.org/wiki/File:George_vuf_1996.ogg" target="_blank" rel="noopener">狗叫素材来源：Broadbeer，公有领域 ↗</a></p><div class="controls"><button id="beatStart" class="primary">▶ 播放节奏</button><button id="beatPreset">随机节奏</button><button id="beatClear">清空</button><button id="beatExport">导出 WAV</button></div></section>
+<section id="beat" class="tab panel" hidden><div class="heading"><div><h2>汪汪节奏鼓机</h2><p>四种真实犬吠，点狗名试音，点格子组合成汪汪乐队。</p></div><label>速度 <output id="bpmOut">112</output> BPM <input id="bpm" type="range" min="70" max="160" value="112"></label></div><div id="beatGrid"></div><p id="barkSource" class="muted">首次播放时加载狗叫音色。</p><p class="muted"><a href="bark-credits.txt" target="_blank" rel="noopener">真实犬吠录音来源与授权 ↗</a></p><div class="bark-presets"><button data-bark-pattern="call">汪汪三连</button><button data-bark-pattern="answer">你汪我汪</button><button data-bark-pattern="march">小狗巡逻</button><button id="tripleBark">试听真实三连汪</button></div><div class="controls"><button id="beatStart" class="primary">▶ 播放节奏</button><button id="beatPreset">随机节奏</button><button id="beatClear">清空</button><button id="beatExport">导出 WAV</button></div></section>
 <section id="memory" class="tab panel" hidden><div class="heading"><div><h2>声音记忆挑战</h2><p>听小唯的原声片段，再按顺序复现。音序每轮增加一个。</p></div><strong id="best">最佳 0</strong></div><div class="game-top"><strong id="round">第 1 轮</strong><button id="gameStart" class="primary">开始挑战</button><button id="gameReplay" disabled>再听一次</button></div><div id="gamePads" class="gamepads"></div><p id="gameStatus" role="status">准备好了吗？</p></section>
 <section id="changer" class="tab panel" hidden>
  <div class="heading"><div><h2>唯唯变声器</h2><p>选一段小唯原声，给它加上搞怪声音特效。</p></div><span class="flag">10 段真实素材</span></div>
@@ -38,6 +38,21 @@
  </div>
 </section>
 <section id="fun" class="tab fun-grid" hidden>
+<article class="panel dog-stage">
+ <div class="heading"><div><h2>训狗8连挑战</h2><p>听一句小唯原声，选出对应台词，答对小狗就会汪汪回应。</p></div><strong id="dogScore">0 分</strong></div>
+ <div class="dog-screen"><div class="dog-avatar" id="dogAvatar" aria-hidden="true">🐶</div><div><small id="dogRound">8 轮听力反应赛</small><b id="dogPrompt">准备接受小唯的指令了吗？</b></div></div>
+ <div id="dogChoices" class="dog-choices"></div>
+ <div class="controls"><button class="primary" id="dogStart">开始挑战</button><button id="dogReplay" disabled>再听一次</button><button id="dogNext" hidden>下一轮</button></div>
+ <p class="muted" id="dogFeedback" role="status">每轮答对得分，快速答题还会获得额外奖励。</p>
+ </article>
+ <article class="panel dog-reply">
+ <div class="heading"><div><h2>小唯 × 汪汪接话</h2><p>一句小唯原声，接上三声真实狗叫，组成迷你对话。</p></div><span class="dog-chip">汪汪汪</span></div>
+ <label class="fun-label">挑一句台词<select id="replyVoice"></select></label>
+ <div class="reply-strip"><span>小唯原声</span><i>→</i><span>汪！汪！汪！</span></div>
+ <div class="controls"><button class="primary" id="replyPlay">播放对话</button><button id="replyRandom">随机接话</button><button id="replyExport">导出 WAV</button></div>
+ <p class="muted" id="replyStatus" role="status">点击播放，原声与真实犬吠依次响起。</p>
+ </article>
+
   <article class="panel luck-panel">
     <div class="heading"><div><h2>今日唯唯盲盒</h2><p>抽中一段随机原声，再看看今天是什么称号。</p></div><span class="fun-counter" id="luckCount">0 次</span></div>
     <div class="luck-card" id="luckCard"><div class="luck-icon">✧</div><strong id="luckTitle">准备开盒</strong><small id="luckClip">点击下方抽取</small></div>
@@ -60,5 +75,5 @@
   </article>
 </section>
 <div class="status" id="status" role="status">请先导入小唯本人清晰原声；未导入时不会生成替代音效。</div>
-<footer>小唯粉丝共建 · 独立试玩版 · 平台原视频保留出处</footer></main><script src="voice-clean.js"></script><script src="bark.js"></script><script src="main.js"></script><script src="fun.js"></script><script src="changer.js"></script></body></html>
+<footer>小唯粉丝共建 · 独立试玩版 · 平台原视频保留出处</footer></main><script src="voice-clean.js"></script><script src="bark.js"></script><script src="main.js"></script><script src="fun.js"></script><script src="changer.js"></script><script src="dog-games.js"></script></body></html>
 
