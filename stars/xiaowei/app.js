@@ -10,9 +10,9 @@
   const ext = 'target="_blank" rel="noopener noreferrer"';
   const pages = {
     home:['首页','Home',home], archive:['简介','Profile',profile], clips:['切片','Video',video],
-    gallery:['图集','Gallery',gallery], dance:['舞蹈','Dance',dance], cards:['抽小卡','Photo Cards',cards],
+    gallery:['图集','Gallery',gallery], dance:['舞蹈','Dance',dance], cards:['抽小卡','Photo Cards',()=>'' ],
     cheer:['应援现场','Cheer',()=>'' ], club:['豆奶小屋','Club',()=>'' ],
-    wall:['应援墙','Fan Letters',wall], submit:['投稿','Submit',submit]
+    wall:['应援墙','Fan Letters',()=>'' ], submit:['投稿','Submit',submit]
   };
   const data = {star:{name:'小唯'},notes:library.original_notes,clips:library.original_clips};
   const ui = {submitKind:'clip'};
@@ -163,9 +163,8 @@
   const series = (key,n) => Array.from({length:n},(_,i)=>asset(key+'-'+pad(i+1)+'.webp'));
   const looks = series('look',49), cats = series('cat',10);
   const classic = [8,2,1,3,5,9,13,10,4,6].map(id=>asset('wei-'+pad(id)+'.webp'));
-  const deck = [...classic,...looks,...cats];
   let liveConnection='pending';
-  let route, timer, toastTimer, slide=0, paused=false, album=0, sheet=0, track=0, featured=0, order='newest';
+  let route, timer, toastTimer, slide=0, paused=false, album=0, sheet=0, track=0, featured=0;
   let pictures=[], photo=0, loaded=false, readingCredit=false;
   function toast(text){
     const out=$('output');
@@ -322,7 +321,6 @@
     document.body.classList.toggle('opened',on);
     page.inert=on||page.hasAttribute('aria-busy');
     if(activeFrame)activeFrame.inert=page.inert;
-    if(on)warmFeatures();
     $('.site-credit').inert=on;
     $('aside').inert=on;
     toggle.setAttribute('aria-expanded',on);
@@ -441,29 +439,31 @@
   $('.next').onclick=()=>lightbox(photo+1);
   viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
   // Keep live clip retrieval untouched. Resolve only the cover belonging to each video.
-  const previewHost=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const coverHosts=new Set(['i0.hdslb.com','i1.hdslb.com','i2.hdslb.com','archive.biliimg.com','s1.hdslb.com','s2.hdslb.com']);
   const videoKey=v=>String(v?.bvid||v?.url||v?.normal_bvid||v?.normal_url||'').match(/BV[0-9a-zA-Z]{10}/)?.[0]||'';
+  // All cover requests use the same-origin cache, including local preview.
+  function coverPath(raw){
+    if(typeof raw!=='string'||!raw.trim())return '';
+    try{
+      const original=new URL(raw,location.origin);
+      if(original.origin===location.origin&&original.pathname==='/api/bili-cover'){
+        const remote=new URL(original.searchParams.get('url')||'');
+        if(!['http:','https:'].includes(remote.protocol)||!coverHosts.has(remote.hostname)||remote.username||remote.password||remote.port)return '';
+        remote.protocol='https:';
+        return '/api/bili-cover?url='+encodeURIComponent(remote.href);
+      }
+      if(original.origin===location.origin&&/^\/(uploads|stars\/xiaowei\/assets)\//.test(original.pathname))return original.pathname+original.search;
+      if(['http:','https:'].includes(original.protocol)&&coverHosts.has(original.hostname)&&!original.username&&!original.password&&!original.port){
+        original.protocol='https:';
+        return '/api/bili-cover?url='+encodeURIComponent(original.href);
+      }
+    }catch{}
+    return '';
+  }
   function coverPaths(v){
     const id=videoKey(v);
     const original=id?[...(library.original_clips||[]),...(library.clips||[]),...(library.dances||[]),...(library.spotlights||[]),...(library.replays||[])].find(c=>videoKey(c)===id&&c.cover_url):null;
-    const raw=[v.cover_url,library.bili_covers?.[id],original?.cover_url].filter(Boolean);
-    const options=[];
-    for(let path of raw){
-      if(path.startsWith('http://'))path='https://'+path.slice(7);
-      if(path.startsWith('/api/bili-cover?')){
-        const source=new URL(path,location.origin).searchParams.get('url')?.replace(/^http:/,'https:');
-        if(previewHost){
-          if(source&&safe(source))options.push(source);
-          options.push('https://nncm.top'+path,path);
-        }else{
-          options.push(path);
-          if(source&&safe(source))options.push(source);
-        }
-      }else if(previewHost&&path.startsWith('/uploads/')){
-        options.push('https://nncm.top'+path,path);
-      }else if(safe(path))options.push(path);
-    }
-    return [...new Set(options)];
+    return [...new Set([v.cover_url,library.bili_covers?.[id],original?.cover_url].map(coverPath).filter(Boolean))];
   }
   function cover(v){
     const options=coverPaths(v),first=options.shift();
@@ -507,87 +507,9 @@
     $('#record').innerHTML=`<a class="media" href="${safe(v.url)}" ${ext}>${cover(match?.cover_url ? match : v)}</a><h2>${esc(v.title)}</h2><small>${pad(track+1)}　/　${pad(library.dances.length)}　　 ${esc(v.duration)}　·　 BILIBILI ↗</small>`;
     $('.tracklist').innerHTML=library.dances.map((item,i)=>`<button data-track="${i}" aria-pressed="${track===i}">${esc(item.title)}</button>`).join('');
   }
-  const tiers = [
-    ['SP', 1, [1, 30, 53, 12, 11, 60], '#962454'],
-    ['UR', 4, [9, 8, 29, 27, 33, 45, 39, 50, 67], '#89500c'],
-    ['SSR', 15, [2, 5, 13, 15, 21, 26, 36, 44, 46, 51, 59, 62, 63, 69], '#58399a'],
-    [
-      'SR',
-      30,
-      [3, 4, 7, 10, 14, 17, 18, 19, 23, 24, 28, 32, 34, 35, 40, 42, 47, 52, 54, 61, 68],
-      '#126576',
-    ],
-    ['R', 50, [], '#525568'],
-  ];
-  deck.forEach((_,i)=>{
-    if(!tiers.some(t=>t[2].includes(i+1)))tiers[4][2].push(i+1);
-  });
-  function read(key,fallback){
-    try{return JSON.parse(localStorage.getItem('gemini.'+key))??fallback}catch{return fallback}
-  }
-  function cardState(){
-    const now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
-    const dates=new Set(read('dates',[]));
-    const collection=read('secret13',read('collection69',{}));
-    collection.counts=deck.map((_,i)=>Number(collection.counts?.[i])||0);
-    collection.used??={};
-    const left=dates.has(today)?Math.max(0,dates.size*7-(collection.used[today]||0)):0;
-    return {today,dates,collection,left};
-  }
-  let result;
-  function cards(){
-    const {today,dates,collection,left}=cardState();
-    const signed=dates.has(today);
-    pictures=deck.filter((_,i)=>collection.counts[i]>0);
-    return `<div class="pack"><div class="cardface">${result?'<img alt="抽到的小卡" src="'+result.src+'">':'<img alt="小卡背面" src="'+asset('signature.png')+'">'}</div>
-      <article><small>${result?result.rank+'　/　NO. '+pad(result.id):'XIAO WEI　 /　 06.09'}</small>
-      <h2>已收藏 ${pictures.length} / 69</h2>
-      <p>累计签到 ${dates.size} 天 · ${signed?'今日剩余 '+left+' 抽':'今日未签到'}</p>
-      <button class="solid" id="draw" ${signed&&!left?'disabled':''}>${!signed?'签到解锁抽卡':left?'抽一张':'今日已抽完'}</button>
-      <p>每天可抽累计签到天数 × 7 次，收藏保存在本机。</p>
-      <small>${tiers.map(t=>t[0]+' '+t[1]+'%').join('　')}</small></article></div>
-      <div class="gallery">${pictures.map((src,i)=>`<button data-photo="${i}"><img loading="lazy" src="${src}" alt="收藏 ${i+1}"></button>`).join('')}</div>`;
-  }
-  function draw(){
-    const {today,dates,collection,left}=cardState();
-    try{
-      if(!dates.has(today)){
-        dates.add(today);
-        localStorage.setItem('gemini.dates',JSON.stringify([...dates]));
-      } else if(left){
-        let r=Math.random()*100;
-        const [rank,,ids]=tiers.find(t=>(r-=t[1])<0);
-        const id=ids[Math.floor(Math.random()*ids.length)];
-        collection.counts[id-1]++;
-        collection.used[today]=(collection.used[today]||0)+1;
-        localStorage.setItem('gemini.secret13',JSON.stringify(collection));
-        result={rank,id,src:deck[id-1]};
-      }
-      render();
-    }catch{toast('请允许浏览器本地存储以保存小卡')}
-  }
-  function wall(){
-    const notes=[...data.notes].sort((a,b)=>order==='popular'?b.likes-a.likes:b.created_at-a.created_at);
-    return `<form id="smWallForm"><input required name="nick" maxlength="24" placeholder="昵称" aria-label="昵称">
-      <textarea required name="content" maxlength="240" placeholder="写给小唯的话…" aria-label="留言"></textarea>
-      <button class="solid">发布留言</button></form>
-      <div class="tabs"><button data-order="newest" aria-pressed="${order==='newest'}">最新</button><button data-order="popular" aria-pressed="${order==='popular'}">高赞</button></div>
-      <div id="letters">${notes.map(n=>`<article><b>${esc(n.nick)}</b><button data-sm-like="${esc(n.id)}">♥ ${Number(n.likes)||0}</button><p>${esc(n.content)}</p></article>`).join('')}</div>`;
-  }
   function submit(){return modules.renderSubmitPage(data,ui)}
   const legacyRoutes=new Set(['cards','cheer','club','wall']);
   let navigationId=0, activeFrame=null, pendingFrame=null, transition=null;
-  let warmed=false;
-  function warmFeatures(){
-    if(warmed||navigator.connection?.saveData)return;
-    warmed=true;
-    for(const file of ['style.css','universe.css','embed.css','session.js','app.js','universe.js','embed.js','source-content.js']){
-      const link=document.createElement('link');
-      link.rel='prefetch';link.as=file.endsWith('.js')?'script':'style';
-      link.href='/stars/xiaowei/legacy/'+file+'?v=20261221-xw5';
-      document.head.append(link);
-    }
-  }
   // Stage in the final DOM position. Reparenting an iframe would reload it.
   function stageFeature(mode){
     const frame=document.createElement('iframe');
@@ -635,7 +557,6 @@
       window.XiaoweiPhotoQuality.warmTiles(pictures.slice((sheet+1)*12,(sheet+1)*12+4).filter(src=>window.XiaoweiPhotoQuality.thumb(src)!==src));
     }else window.XiaoweiPhotoQuality.warmTiles([]);
     if(route==='dance')paintDance();
-    if(route==='wall'&&$('#smWallForm'))$('#smWallForm').oninput=()=>{page.dataset.dirty='1'};
   }
   async function navigate(){
     const hash=location.hash.replace(/^#\/?/,'').split('?')[0];
@@ -704,8 +625,6 @@
     if('album' in d){album=+d.album;sheet=0;render()}
     if('clip' in d){featured=+d.clip;render();window.scrollTo(0,0)}
     if('sheet' in d){sheet=+d.sheet;featured=sheet*4;render();window.scrollTo(0,0)}
-    if('order' in d){order=d.order;const form=$('#smWallForm');render();$('#smWallForm').replaceWith(form)}
-    if(btn.id==='draw')draw();
   });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!menu.hidden)openMenu(false);
