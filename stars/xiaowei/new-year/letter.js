@@ -186,37 +186,58 @@ function written(value,size) {
   return `<svg class="xwr-hand" viewBox="-4 -4 ${width+8} 82" role="img" aria-label="${value}" style="height:${size}px">${penLabel(value,0,0,60,width,coverGlyphs)}</svg>`;
 }
 
-// Use one pen for all ten ID digits. Body numerals keep their original forms.
+// One set of outlines for the envelope, salutation and PNG. The numerals
+// present in the message use the same reference ink, with optical sizing for IDs.
+// Re-ink the small year digits at ID size so scaling never doubles the pen weight.
+const idDigits = {
+  '0':'M14 23C2 37 8 51 18 45C30 37 40 20 32 17Q23 14 12 25',
+  '2':'M9 12Q34 10 28 24C24 32 16 40 6 49Q22 47 42 39'
+};
+const idMetrics = {
+  '0':[42,'translate(0 -2)'],
+  '2':[48,'translate(0 0)'],
+  '7':[36,'translate(1 -5) scale(1.43 1.16)']
+};
 function addressInk(value, animate) {
   let width = 0;
   const letters = Array.from(value);
-  const duration = 2640 / (letters.length + 1);
-  const svg = letters.map((ch,i) => {
+  const shapes = letters.map(ch => {
     const x = width;
-    const digit = /[0-9]/.test(ch);
-    const glyph = digit ? null : letterGlyphs[ch] || coverGlyphs[ch];
-    const advance = digit ? (ch==='1' ? 26 : ch==='2' ? 53 : 46) : penWidth(ch,coverGlyphs);
+    const glyph = idDigits[ch] ? null : letterGlyphs[ch] || coverGlyphs[ch];
+    const metrics = idMetrics[ch];
+    const advance = metrics?.[0] || (ch==='1' ? 26 : penWidth(ch,coverGlyphs));
     width += advance;
+    const paths = (idDigits[ch] || ink[ch])?.match(/M[^M]+/g);
+    const parts = glyph?.s || (paths && !glyph ? paths.map(d=>{
+      const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d',d);
+      return [d,line.getTotalLength()];
+    }) : [[`M-5 30H${advance+5}`,1]]);
+    const length = parts.reduce((n,part)=>n+part[1],0);
+    const weight = ch===' ' ? .35 : ch==='致' ? 2.1 : Math.max(.8,Math.min(1.85,Math.sqrt(length/72)));
+    return {ch,x,glyph,metrics,advance,paths,parts,length,weight};
+  });
+  const unit = 2640/shapes.reduce((n,g)=>n+g.weight,0);
+  let cursor = 240;
+  const svg = shapes.map(({ch,x,glyph,metrics,advance,paths,parts,length,weight},i)=>{
+    let time = cursor;
+    const ms = unit*weight;
+    cursor += ms;
     if (ch===' ') return '';
-    const transform = `translate(${x} 0)`;
-    const at = 240 + (i ? i+1 : 0)*duration;
-    const ms = duration * (i ? 1 : 2);
     const id = 'xwrName'+i;
-    const paths = ink[ch]?.match(/M[^M]+/g);
-    const parts = glyph?.s || (paths && !glyph ? paths.map(d=>[d,1]) : [[`M-5 30H${advance+5}`,1]]);
-    const total = parts.reduce((sum,part)=>sum+part[1],0);
-    let time = at;
+    const transform = `translate(${x} 0) ${metrics?.[1] || ''}`;
     const trace = animate ? parts.map(([d,len])=>{
-      const step = ms*len/total;
+      const step = ms*.94*len/length;
       const path = `<path d="${d}" pathLength="1" data-at="${time}" data-ms="${step}"/>`;
       time += step;
       return path;
     }).join('') : '';
-    const weight = glyph?.w || (paths && !glyph ? 10 : 100);
-    const art = glyph ? `<path d="${glyph.d}"/>` : paths ?
-      `<path d="${ink[ch]}" stroke="currentColor" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>` :
+    const maskWidth = glyph?.w || (paths && !glyph ? 8 : 100);
+    const art = idDigits[ch] ?
+      `<path d="${idDigits[ch]}" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>` : glyph || paths ?
+      `<path d="${glyph?.d || marker(ch)}"/>` :
       `<text y="51" font-family="KaiTi,STKaiti,cursive" font-size="55">&#${ch.codePointAt(0)};</text>`;
-    const mask = animate ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="${advance+20}" height="90" fill="none" stroke="white" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${trace}</mask>` : '';
+    const mask = animate ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="${advance+20}" height="90" fill="none" stroke="white" stroke-width="${maskWidth}" stroke-linecap="round" stroke-linejoin="round">${trace}</mask>` : '';
     return `<g transform="${transform}" fill="currentColor">${mask}<g ${animate ? 'mask="url(#'+id+ ')"' : ''}>${art}</g></g>`;
   }).join('');
   return {width,svg};
@@ -559,7 +580,7 @@ export function mountLetter(trigger) {
     document.body.append(dialog);
     voice = new Audio();
     voice.preload = 'none';
-    voice.src = asset('new-year-2027.mp3?v=13');
+    voice.src = asset('new-year-2027.mp3?v=14');
     voice.onerror = event => { if (event.target === voice && speaking) silent(true); };
     voice.onended = event => {
       if (event.target !== voice || !speaking) return;
