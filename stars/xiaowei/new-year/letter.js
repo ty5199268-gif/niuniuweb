@@ -214,15 +214,15 @@ function letterInk() {
       left += glyph.a + 1.6;
     });
   }
-  row(['新','年','快','乐','呀','！'],54,34,1.13,[[0,3,340,960],[3,4,960,1160],[4,6,1160,1380]]);
-  row(['谢','谢二',...'你们一直以来的陪伴'],23,143,.80,[[0,11,1390,3160]]);
-  row(['2','0','二数','7','年二','也','要','平','安','顺','事','，'],23,196,.80,[[0,4,3250,4140],[4,7,4140,4820],[7,9,4820,5220],[9,12,5220,5650]]);
-  row(['万','事二','如','意','哟','！二'],23,250,.80,[[0,6,5650,6800]]);
+  row(['新','年','快','乐','呀','！'],54,34,1.13,[[0,3,1040,1770],[3,4,1770,2010],[4,6,2010,2280]]);
+  row(['谢','谢二',...'你们一直以来的陪伴'],23,143,.80,[[0,11,2600,4510]]);
+  row(['2','0','二数','7','年二','也','要','平','安','顺','事','，'],23,196,.80,[[0,4,4960,5940],[4,7,5940,6720],[7,9,6720,7160],[9,12,7160,7700]]);
+  row(['万','事二','如','意','哟','！二'],23,250,.80,[[0,6,7970,9250]]);
   const [top,w,h,weight,trace] = cutouts['小唯'];
   const strokes = trace.match(/M[^M]+/g);
   const interval = 1360/strokes.length;
   svg += `<g transform="translate(253 307) scale(${35/65})" fill="none" stroke="white" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">
-    <mask id="xwrSignature" maskUnits="userSpaceOnUse" x="-4" y="-4" width="${w+8}" height="${h+8}">${strokes.map((d,j)=>`<path d="${d}" pathLength="1" data-at="${6960+j*interval}" data-ms="${interval}"/>`).join('')}</mask>
+    <mask id="xwrSignature" maskUnits="userSpaceOnUse" x="-4" y="-4" width="${w+8}" height="${h+8}">${strokes.map((d,j)=>`<path d="${d}" pathLength="1" data-at="${9785+j*interval}" data-ms="${interval}"/>`).join('')}</mask>
     <image href="${asset('new-year-ink.webp')}" width="245" height="531" y="-${top}" mask="url(#xwrSignature)"/>
   </g>`;
   return svg;
@@ -318,16 +318,29 @@ export function mountLetter(trigger) {
   let mounted = true;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'xiaowei.newYear.2027';
-  let dialog, voice, raf, last, elapsed, speaking, strokes, lastMotion, lastPosition;
+  let dialog, voice, raf, last, elapsed, speaking, strokes, lastMotion, lastPosition, attempt = 0;
   let hold = false, account, waitId, boundUid;
   function recipient() {
-    const name = dialog.querySelector('input').value.trim() || '豆奶';
+    const id = boundUid || dialog.querySelector('input').value.trim();
+    const name = id || '豆奶';
     const to = dialog.querySelector('.xwr-greeting strong');
     to.setAttribute('aria-label',name+'，');
     const width = Math.min(680,Array.from(name+'，').reduce((sum,ch)=>sum+penWidth(ch,coverGlyphs),0));
     to.innerHTML = `<svg aria-hidden="true" class="xwr-hand" viewBox="-4 -4 ${width+8} 82" style="height:32px">${penLabel(name+'，',0,0,60,width,coverGlyphs)}</svg>`;
     const label = dialog.querySelector('.xwr-to');
+    label.setAttribute('aria-label','致 '+name);
     label.innerHTML = penLabel('致 '+name,53,85,27,370);
+    if (id) {
+      // Keep the exact account string visible, including leading zeros.
+      const line = document.createElementNS('http://www.w3.org/2000/svg','text');
+      line.setAttribute('x','54');
+      line.setAttribute('y','135');
+      line.setAttribute('fill','#965224');
+      line.setAttribute('font-size','13');
+      line.setAttribute('font-family','system-ui, sans-serif');
+      line.textContent = '虎牙 ID · '+id;
+      label.append(line);
+    }
   }
   function syncMember(state) {
     if (!mounted || !dialog?.open) return;
@@ -378,8 +391,12 @@ export function mountLetter(trigger) {
     if (!dialog?.open || document.hidden || !mounted) return;
     if (speaking && !voice.ended) {
       elapsed = Math.max(voice.currentTime * 1000, elapsed);
-      if (now-lastMotion > 3500) silent();
+      if (now-lastMotion > 3500) {
+        dialog.querySelector('small').textContent = '正在缓冲，可重听';
+        dialog.querySelector('.xwr-replay').hidden = false;
+      }
       if (voice.currentTime !== lastPosition) {
+        if (now-lastMotion > 3500) dialog.querySelector('small').textContent = '小唯 · 新年寄语';
         lastPosition = voice.currentTime;
         lastMotion = now;
       }
@@ -409,26 +426,45 @@ export function mountLetter(trigger) {
       fade.onfinish = () => pen.trail.remove();
       strokes.shift();
     }
-    if (elapsed >= 11900) {
+    if (elapsed >= 14900 && (!speaking || voice.ended)) {
       if (!hold) leave();
     }
     else raf = requestAnimationFrame(tick);
   }
-  function silent() {
+  function playVoice() {
+    const token = ++attempt;
+    const sound = voice;
+    sound.play().catch(() => {
+      if (voice === sound && speaking && token === attempt && !document.hidden) silent(true);
+    });
+  }
+  function silent(failed = false) {
     speaking = false;
     voice.pause();
-    dialog.querySelector('small').textContent = '正在静音读信';
+    dialog.querySelector('small').textContent = failed ? '播放失败，可重试' : '正在静音读信';
+    dialog.querySelector('.xwr-replay').hidden = false;
   }
   function visibility() {
     cancelAnimationFrame(raf);
     if (!dialog?.open || !dialog.matches('.reading')) return;
-    if (document.hidden) { voice.pause(); return; }
+    if (document.hidden) { attempt++; voice.pause(); return; }
     last = lastMotion = performance.now();
-    if (speaking && !voice.ended) voice.play().catch(silent);
+    if (speaking && !voice.ended) playVoice();
     raf = requestAnimationFrame(tick);
   }
-  function read(aloud) {
-    if (dialog.classList.contains('reading')) return;
+  function read(aloud, replay = false) {
+    if (dialog.classList.contains('reading') && !replay) return;
+    cancelAnimationFrame(raf);
+    if (replay) {
+      attempt++;
+      voice.pause();
+      if (voice.error) voice.load();
+      voice.currentTime = 0;
+      dialog.querySelectorAll('.xwr-nib').forEach(n => n.remove());
+      dialog.querySelectorAll('[data-at]').forEach(p => p.style.removeProperty('stroke-dashoffset'));
+    }
+    lastPosition = -1;
+    dialog.querySelector('.xwr-replay').hidden = true;
     recipient();
     dialog.classList.add('reading');
     dialog.querySelector('.xwr-enter').focus({preventScroll:true});
@@ -438,7 +474,7 @@ export function mountLetter(trigger) {
     speaking = aloud;
     if (aloud) {
       dialog.querySelector('small').textContent = '小唯 · 新年寄语';
-      voice.play().catch(silent);
+      playVoice();
     } else silent();
     last = lastMotion = performance.now();
     raf = requestAnimationFrame(tick);
@@ -488,13 +524,19 @@ export function mountLetter(trigger) {
       </div>
       <div class="xwr-paper">
         ${stationery()}
-        <div class="xwr-paper-bar"><small aria-live="polite"></small><button type="button" class="xwr-save">保存图片 ↓</button></div>
+        <div class="xwr-paper-bar"><small aria-live="polite"></small><button type="button" class="xwr-replay" hidden>重新听</button><button type="button" class="xwr-save">保存图片 ↓</button></div>
       </div>`;
     document.body.append(dialog);
     voice = new Audio();
     voice.preload = 'none';
-    voice.src = asset('new-year-2027.mp3');
-    voice.onerror = silent;
+    voice.src = asset('new-year-2027.mp3?v=12');
+    voice.onerror = event => { if (event.target === voice && speaking) silent(true); };
+    voice.onended = event => {
+      if (event.target !== voice || !speaking) return;
+      elapsed = Math.max(elapsed,voice.currentTime*1000);
+      dialog.querySelector('.xwr-replay').hidden = false;
+    };
+    dialog.querySelector('.xwr-replay').onclick = () => read(true,true);
     voice.onplaying = () => { if (!speaking || document.hidden) voice.pause(); };
     dialog.querySelector('.xwr-listen').onclick = () => read(true);
     dialog.querySelector('.xwr-silent').onclick = () => read(false);
@@ -537,7 +579,7 @@ export function mountLetter(trigger) {
     trigger.removeEventListener('click',open);
     document.removeEventListener('visibilitychange',visibility);
     if (dialog) {
-      dialog.onclose = voice.onplaying = voice.onerror = null;
+      dialog.onclose = voice.onended = voice.onplaying = voice.onerror = null;
       leave();
       dialog.remove();
     }

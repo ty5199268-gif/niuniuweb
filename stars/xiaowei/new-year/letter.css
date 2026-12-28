@@ -70,3 +70,6 @@
 .xwr-cover .xwr-greeting > svg:last-child { margin-top:1px; }
 .xwr-year { font-family:inherit; }
 .xwr-cover .xwr-envelope { margin:3% auto 3%; }
+
+.xwr-letter .xwr-replay { color:inherit; padding:8px; font-size:13px; text-decoration:underline; }
+.xwr-paper-bar { flex-wrap:wrap; }
