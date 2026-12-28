@@ -117,14 +117,14 @@ const coverGlyphs = {...letterGlyphs,...{"喜":{"d":"M61.5 31.1Q61.5 30.7 60.9 3
 
 // Cache the pressure profile of each pen stroke, independent of display size.
 const inkCache = new Map();
-function marker(ch, emphasis = false) {
-  if (letterGlyphs[ch]) return letterGlyphs[ch].d;
-  const cacheKey = ch + (emphasis ? ":title" : ":body");
+function marker(ch, emphasis = false, addressStroke) {
+  if (!addressStroke && letterGlyphs[ch]) return letterGlyphs[ch].d;
+  const cacheKey = addressStroke ? ch + ":id" : ch + (emphasis ? ":title" : ":body");
   if (inkCache.has(cacheKey)) return inkCache.get(cacheKey);
   const pen = document.createElementNS('http://www.w3.org/2000/svg','path');
-  const radius = /[谢意事陪喜迎静读封贺新直要]/.test(ch) ? 2.05 : 2.3;
+  const radius = addressStroke ? 2.56 : /[谢意事陪喜迎静读封贺新直要]/.test(ch) ? 2.05 : 2.3;
   const round = n => Math.round(n*10)/10;
-  const outline = ink[ch].match(/M[^M]+/g).map((d,j) => {
+  const outline = (addressStroke || ink[ch]).match(/M[^M]+/g).map((d,j) => {
     pen.setAttribute('d',d);
     const length = pen.getTotalLength();
     const count = Math.max(4,Math.ceil(length/1.45));
@@ -186,28 +186,82 @@ function written(value,size) {
   return `<svg class="xwr-hand" viewBox="-4 -4 ${width+8} 82" role="img" aria-label="${value}" style="height:${size}px">${penLabel(value,0,0,60,width,coverGlyphs)}</svg>`;
 }
 
-// One set of outlines for the envelope, salutation and PNG. The numerals
-// present in the message use the same reference ink, with optical sizing for IDs.
-// Re-ink the small year digits at ID size so scaling never doubles the pen weight.
-const idDigits = {
-  '0':'M14 23C2 37 8 51 18 45C30 37 40 20 32 17Q23 14 12 25',
-  '2':'M9 12Q34 10 28 24C24 32 16 40 6 49Q22 47 42 39'
+// Recipient glyphs share the card's pen profile. The same outlines also
+// form the small embedded typeface used while editing the address.
+const addressPen = {
+  '0':'M17 17C8 24 2 47 13 48C26 49 42 13 31 11Q24 9 14 18',
+  '1':'M15 10Q17 12 15 19L8 49',
+  '2':'M13 10C37 19 33 22 23 31L5 47Q15 46 41 38',
+  '3':'M8 16Q39 2 27 18L15 30C42 18 39 47 7 50',
+  '4':'M22 9Q19 16 5 34Q26 29 40 27M33 12Q31 23 29 50',
+  '5':'M23 8Q8 22 16 29Q23 27 35 24M16 29Q18 33 30 38Q36 43 7 51',
+  '6':'M32 8C20 11 0 49 17 50C36 52 46 17 10 36',
+  '7':'M6 15Q17 14 37 9C28 24 20 35 17 52',
+  '8':'M20 27C-9 17 32 0 35 13C37 24 3 32 8 45C13 58 47 39 20 27',
+  '9':'M31 11C20 4 1 28 12 32Q22 34 35 13C34 27 27 40 11 52',
+  B:'M12 14L8 50M6 16C45 -5 45 20 12 30C55 18 35 48 8 50',
+  C:'M39 14C26 -4 -8 51 14 50Q25 50 40 37',
+  D:'M12 14L9 50M6 14C46 -4 51 42 9 50',
+  F:'M39 9L11 15L8 51M8 33L33 27',
+  G:'M39 13C21 -2 -4 53 16 50Q28 49 37 35L22 36M37 34L36 48',
+  H:'M14 9L8 50M38 9L33 50M6 34L41 25',
+  J:'M37 9Q34 45 20 50Q9 53 5 39',
+  K:'M13 9L8 50M39 9L10 31L40 48',
+  L:'M15 10L8 50Q22 45 39 44',
+  M:'M5 50L14 10L22 39L39 9L41 50',
+  N:'M6 50L13 10L34 48L40 8',
+  P:'M12 14L8 51M7 16C46 -6 49 25 10 32',
+  Q:'M26 10C6 7 -4 55 19 49C44 42 47 4 26 10M24 37L42 54',
+  R:'M13 13L8 51M5 16C46 -6 46 23 12 29L40 49',
+  S:'M39 13C28 1 -5 28 19 28C57 28 16 61 5 46',
+  T:'M5 16L42 9M26 14L20 51',
+  U:'M12 10C-8 66 32 60 39 9',
+  V:'M8 12L15 51Q23 36 40 9',
+  Y:'M7 11L22 30L40 8M22 30L18 51',
+  Z:'M7 16L40 9L5 49L40 44',
+  a:'M29 26C20 14 -1 51 11 48Q21 46 30 25Q22 54 37 44',
+  b:'M18 6L7 49C24 11 44 22 26 41Q18 50 8 47',
+  c:'M30 25C21 12 -3 52 15 49L32 41',
+  d:'M30 24C16 16 -2 53 13 48Q30 41 36 6L27 49',
+  e:'M8 38C39 32 33 14 18 23C-3 39 8 60 34 40',
+  f:'M34 9Q20 -4 12 55M6 30L32 25',
+  g:'M30 25C17 12 -4 57 17 45L32 24Q24 75 5 58',
+  h:'M16 6L6 50Q34 2 30 36L28 49',
+  i:'M15 23L10 48M18 10L19 11',
+  j:'M22 22Q15 74 3 57M25 9L26 10',
+  k:'M15 7L7 50M34 21L11 36L34 49',
+  l:'M17 6Q8 34 10 49',
+  m:'M9 25L5 49Q25 4 20 46Q41 3 36 48',
+  n:'M11 23L6 49Q39 1 29 48',
+  o:'M21 23C7 24 -3 56 18 48C31 43 39 17 19 24',
+  p:'M12 24L5 62M11 31C40 6 39 44 11 47',
+  q:'M33 24C21 14 -4 51 12 48Q20 48 32 24L25 62',
+  r:'M11 24L6 49Q16 20 31 23',
+  s:'M31 24C21 17 -3 34 19 35Q40 40 6 50',
+  t:'M22 9Q3 64 29 42M6 29L33 23',
+  u:'M11 24Q-3 73 32 22L28 49',
+  v:'M8 24L13 49L34 21',
+  w:'M7 23L11 49L24 25L25 48L43 22',
+  x:'M8 25L32 47M32 22L5 50',
+  y:'M7 25Q16 66 33 22Q20 76 4 60',
+  z:'M8 26L32 22L6 48L33 44',
+  '-':'M5 34L30 30', '_':'M5 52L36 50'
 };
-const idMetrics = {
-  '0':[42,'translate(0 -2)'],
-  '2':[48,'translate(0 0)'],
-  '7':[36,'translate(1 -5) scale(1.43 1.16)']
-};
+const addressWidths = {'1':25, '0':41, '7':42, i:24, j:30, l:24, m:45, w:50, I:26, W:58, X:52, E:54};
+const addressOutlines = new Map();
+function addressPath(ch) {
+  if (!addressOutlines.has(ch)) addressOutlines.set(ch,marker(ch,false,addressPen[ch] || ink[ch]));
+  return addressOutlines.get(ch);
+}
 function addressInk(value, animate) {
   let width = 0;
   const letters = Array.from(value);
   const shapes = letters.map(ch => {
     const x = width;
-    const glyph = idDigits[ch] ? null : letterGlyphs[ch] || coverGlyphs[ch];
-    const metrics = idMetrics[ch];
-    const advance = metrics?.[0] || (ch==='1' ? 26 : penWidth(ch,coverGlyphs));
+    const glyph = addressPen[ch] ? null : letterGlyphs[ch] || coverGlyphs[ch];
+    const advance = addressWidths[ch] || (addressPen[ch] ? (/[a-z]/.test(ch) ? 40 : 47) : penWidth(ch,coverGlyphs));
     width += advance;
-    const paths = (idDigits[ch] || ink[ch])?.match(/M[^M]+/g);
+    const paths = (addressPen[ch] || ink[ch])?.match(/M[^M]+/g);
     const parts = glyph?.s || (paths && !glyph ? paths.map(d=>{
       const line = document.createElementNS('http://www.w3.org/2000/svg','path');
       line.setAttribute('d',d);
@@ -215,17 +269,17 @@ function addressInk(value, animate) {
     }) : [[`M-5 30H${advance+5}`,1]]);
     const length = parts.reduce((n,part)=>n+part[1],0);
     const weight = ch===' ' ? .35 : ch==='致' ? 2.1 : Math.max(.8,Math.min(1.85,Math.sqrt(length/72)));
-    return {ch,x,glyph,metrics,advance,paths,parts,length,weight};
+    return {ch,x,glyph,advance,paths,parts,length,weight};
   });
   const unit = 2640/shapes.reduce((n,g)=>n+g.weight,0);
   let cursor = 240;
-  const svg = shapes.map(({ch,x,glyph,metrics,advance,paths,parts,length,weight},i)=>{
+  const svg = shapes.map(({ch,x,glyph,advance,paths,parts,length,weight},i)=>{
     let time = cursor;
     const ms = unit*weight;
     cursor += ms;
     if (ch===' ') return '';
     const id = 'xwrName'+i;
-    const transform = `translate(${x} 0) ${metrics?.[1] || ''}`;
+    const transform = `translate(${x} 0)`;
     const trace = animate ? parts.map(([d,len])=>{
       const step = ms*.94*len/length;
       const path = `<path d="${d}" pathLength="1" data-at="${time}" data-ms="${step}"/>`;
@@ -233,9 +287,7 @@ function addressInk(value, animate) {
       return path;
     }).join('') : '';
     const maskWidth = glyph?.w || (paths && !glyph ? 8 : 100);
-    const art = idDigits[ch] ?
-      `<path d="${idDigits[ch]}" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>` : glyph || paths ?
-      `<path d="${glyph?.d || marker(ch)}"/>` :
+    const art = glyph || paths ? `<path d="${glyph?.d || addressPath(ch)}"/>` :
       `<text y="51" font-family="KaiTi,STKaiti,cursive" font-size="55">&#${ch.codePointAt(0)};</text>`;
     const mask = animate ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="${advance+20}" height="90" fill="none" stroke="white" stroke-width="${maskWidth}" stroke-linecap="round" stroke-linejoin="round">${trace}</mask>` : '';
     return `<g transform="${transform}" fill="currentColor">${mask}<g ${animate ? 'mask="url(#'+id+ ')"' : ''}>${art}</g></g>`;
@@ -580,7 +632,7 @@ export function mountLetter(trigger) {
     document.body.append(dialog);
     voice = new Audio();
     voice.preload = 'none';
-    voice.src = asset('new-year-2027.mp3?v=14');
+    voice.src = asset('new-year-2027.mp3?v=15');
     voice.onerror = event => { if (event.target === voice && speaking) silent(true); };
     voice.onended = event => {
       if (event.target !== voice || !speaking) return;

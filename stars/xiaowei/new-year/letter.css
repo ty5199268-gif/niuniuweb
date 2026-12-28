@@ -83,3 +83,13 @@
 .xwr-cover .xwr-address.filled { height:46px; padding:0; border:0; background:none; }
 .xwr-cover .xwr-address.filled input { position:absolute; inset:0; width:100%; opacity:0; cursor:text; }
 .xwr-cover .xwr-address.filled span { display:block; padding:6px; color:#ffe4b9; font-size:12px; text-decoration:underline; }
+@font-face {
+  font-family:"XW Card Ink";
+  src:url("../assets/new-year-id.woff2") format("woff2");
+  font-display:swap;
+}
+.xwr-cover .xwr-address input {
+  font:24px/1.2 "XW Card Ink","KaiTi","STKaiti",cursive;
+  padding:0; color:#ffe4ab;
+}
+.xwr-cover .xwr-address input::placeholder { font:13px/1.4 system-ui,sans-serif; }
