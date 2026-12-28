@@ -186,6 +186,42 @@ function written(value,size) {
   return `<svg class="xwr-hand" viewBox="-4 -4 ${width+8} 82" role="img" aria-label="${value}" style="height:${size}px">${penLabel(value,0,0,60,width,coverGlyphs)}</svg>`;
 }
 
+// Use one pen for all ten ID digits. Body numerals keep their original forms.
+function addressInk(value, animate) {
+  let width = 0;
+  const letters = Array.from(value);
+  const duration = 2640 / (letters.length + 1);
+  const svg = letters.map((ch,i) => {
+    const x = width;
+    const digit = /[0-9]/.test(ch);
+    const glyph = digit ? null : letterGlyphs[ch] || coverGlyphs[ch];
+    const advance = digit ? (ch==='1' ? 26 : ch==='2' ? 53 : 46) : penWidth(ch,coverGlyphs);
+    width += advance;
+    if (ch===' ') return '';
+    const transform = `translate(${x} 0)`;
+    const at = 240 + (i ? i+1 : 0)*duration;
+    const ms = duration * (i ? 1 : 2);
+    const id = 'xwrName'+i;
+    const paths = ink[ch]?.match(/M[^M]+/g);
+    const parts = glyph?.s || (paths && !glyph ? paths.map(d=>[d,1]) : [[`M-5 30H${advance+5}`,1]]);
+    const total = parts.reduce((sum,part)=>sum+part[1],0);
+    let time = at;
+    const trace = animate ? parts.map(([d,len])=>{
+      const step = ms*len/total;
+      const path = `<path d="${d}" pathLength="1" data-at="${time}" data-ms="${step}"/>`;
+      time += step;
+      return path;
+    }).join('') : '';
+    const weight = glyph?.w || (paths && !glyph ? 10 : 100);
+    const art = glyph ? `<path d="${glyph.d}"/>` : paths ?
+      `<path d="${ink[ch]}" stroke="currentColor" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>` :
+      `<text y="51" font-family="KaiTi,STKaiti,cursive" font-size="55">&#${ch.codePointAt(0)};</text>`;
+    const mask = animate ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="${advance+20}" height="90" fill="none" stroke="white" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${trace}</mask>` : '';
+    return `<g transform="${transform}" fill="currentColor">${mask}<g ${animate ? 'mask="url(#'+id+ ')"' : ''}>${art}</g></g>`;
+  }).join('');
+  return {width,svg};
+}
+
 function letterInk() {
   let svg = '';
   // All blessing text uses the same reference-inspired glyph set, including
@@ -214,15 +250,16 @@ function letterInk() {
       left += glyph.a + 1.6;
     });
   }
-  row(['新','年','快','乐','呀','！'],54,34,1.13,[[0,3,1040,1770],[3,4,1770,2010],[4,6,2010,2280]]);
-  row(['谢','谢二',...'你们一直以来的陪伴'],23,143,.80,[[0,11,2600,4510]]);
-  row(['2','0','二数','7','年二','也','要','平','安','顺','事','，'],23,196,.80,[[0,4,4960,5940],[4,7,5940,6720],[7,9,6720,7160],[9,12,7160,7700]]);
-  row(['万','事二','如','意','哟','！二'],23,250,.80,[[0,6,7970,9250]]);
+  // The recording starts with a quiet lead-in for the addressee.
+  row(['新','年','快','乐','呀','！'],54,34,1.13,[[0,3,3780,4940],[3,4,4940,5210],[4,6,5210,5500]]);
+  row(['谢','谢二',...'你们一直以来的陪伴'],23,143,.80,[[0,2,5550,6150],[2,11,6150,8300]]);
+  row(['2','0','二数','7','年二','也','要','平','安','顺','事','，'],23,196,.80,[[0,4,8410,9640],[4,7,9640,10550],[7,9,10550,11180],[9,12,11180,11900]]);
+  row(['万','事二','如','意','哟','！二'],23,250,.80,[[0,6,12000,13850]]);
   const [top,w,h,weight,trace] = cutouts['小唯'];
   const strokes = trace.match(/M[^M]+/g);
-  const interval = 1360/strokes.length;
+  const interval = 2020/strokes.length;
   svg += `<g transform="translate(253 307) scale(${35/65})" fill="none" stroke="white" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">
-    <mask id="xwrSignature" maskUnits="userSpaceOnUse" x="-4" y="-4" width="${w+8}" height="${h+8}">${strokes.map((d,j)=>`<path d="${d}" pathLength="1" data-at="${9785+j*interval}" data-ms="${interval}"/>`).join('')}</mask>
+    <mask id="xwrSignature" maskUnits="userSpaceOnUse" x="-4" y="-4" width="${w+8}" height="${h+8}">${strokes.map((d,j)=>`<path d="${d}" pathLength="1" data-at="${14200+j*interval}" data-ms="${interval}"/>`).join('')}</mask>
     <image href="${asset('new-year-ink.webp')}" width="245" height="531" y="-${top}" mask="url(#xwrSignature)"/>
   </g>`;
   return svg;
@@ -321,26 +358,16 @@ export function mountLetter(trigger) {
   let dialog, voice, raf, last, elapsed, speaking, strokes, lastMotion, lastPosition, attempt = 0;
   let hold = false, account, waitId, boundUid;
   function recipient() {
-    const id = boundUid || dialog.querySelector('input').value.trim();
-    const name = id || '豆奶';
+    const name = boundUid || dialog.querySelector('input').value.trim() || '豆奶';
     const to = dialog.querySelector('.xwr-greeting strong');
-    to.setAttribute('aria-label',name+'，');
-    const width = Math.min(680,Array.from(name+'，').reduce((sum,ch)=>sum+penWidth(ch,coverGlyphs),0));
-    to.innerHTML = `<svg aria-hidden="true" class="xwr-hand" viewBox="-4 -4 ${width+8} 82" style="height:32px">${penLabel(name+'，',0,0,60,width,coverGlyphs)}</svg>`;
+    to.setAttribute('aria-label',name);
+    const front = addressInk(name,false);
+    to.innerHTML = `<svg aria-hidden="true" class="xwr-hand" viewBox="-4 -4 ${front.width+8} 78" height="39" width="${(front.width+8)/2}">${front.svg}</svg>`;
     const label = dialog.querySelector('.xwr-to');
     label.setAttribute('aria-label','致 '+name);
-    label.innerHTML = penLabel('致 '+name,53,85,27,370);
-    if (id) {
-      // Keep the exact account string visible, including leading zeros.
-      const line = document.createElementNS('http://www.w3.org/2000/svg','text');
-      line.setAttribute('x','54');
-      line.setAttribute('y','135');
-      line.setAttribute('fill','#965224');
-      line.setAttribute('font-size','13');
-      line.setAttribute('font-family','system-ui, sans-serif');
-      line.textContent = '虎牙 ID · '+id;
-      label.append(line);
-    }
+    const inside = addressInk('致 '+name,true);
+    label.setAttribute('transform',`translate(53 85) scale(${Math.min(.47,374/inside.width)})`);
+    label.innerHTML = inside.svg;
   }
   function syncMember(state) {
     if (!mounted || !dialog?.open) return;
@@ -359,11 +386,12 @@ export function mountLetter(trigger) {
     account = next;
     boundUid = uid;
     dialog.querySelector('.xwr-address').hidden = Boolean(uid);
+    if (!input.value) dialog.querySelector('.xwr-address').classList.remove('filled');
     dialog.querySelector('.xwr-loading').hidden = true;
     dialog.querySelector('.xwr-greeting').hidden = false;
     dialog.querySelector('.xwr-listen').disabled = false;
     dialog.querySelector('.xwr-silent').disabled = false;
-    recipient();
+    if (!dialog.classList.contains('reading')) recipient();
   }
   function resolveRecipient() {
     const ui = window.NNMemberUI;
@@ -413,6 +441,8 @@ export function mountLetter(trigger) {
         const trail = pen.path.cloneNode(false);
         trail.removeAttribute('data-at');
         trail.setAttribute('class','xwr-nib');
+        trail.setAttribute('fill','none');
+        trail.setAttribute('stroke-linecap','round');
         trail.style.strokeDasharray = '0.43 2';
         const group = pen.path.closest('g');
         group.append(trail);
@@ -426,7 +456,7 @@ export function mountLetter(trigger) {
       fade.onfinish = () => pen.trail.remove();
       strokes.shift();
     }
-    if (elapsed >= 14900 && (!speaking || voice.ended)) {
+    if (elapsed >= 20600 && (!speaking || voice.ended)) {
       if (!hold) leave();
     }
     else raf = requestAnimationFrame(tick);
@@ -518,7 +548,7 @@ export function mountLetter(trigger) {
         </div>
         <div class="xwr-loading" role="status">正在读取虎牙 ID…</div>
         <div class="xwr-greeting" hidden><strong></strong>${written('你有一封来自小唯的',30)}${written('新年贺卡',44)}</div>
-        <label class="xwr-address" hidden>虎牙 ID<input maxlength="24" autocomplete="off" spellcheck="false" placeholder="选填，留空写给豆奶"></label>
+        <label class="xwr-address" hidden><input aria-label="虎牙 ID" maxlength="24" autocomplete="off" spellcheck="false" placeholder="填写虎牙 ID，留空写给豆奶"><span aria-hidden="true">修改虎牙 ID</span></label>
         <button type="button" class="xwr-listen" disabled>${written('拆开信，听小唯读',25)}</button>
         <button type="button" class="xwr-silent" disabled>${written('静音读信',22)}</button>
       </div>
@@ -529,7 +559,7 @@ export function mountLetter(trigger) {
     document.body.append(dialog);
     voice = new Audio();
     voice.preload = 'none';
-    voice.src = asset('new-year-2027.mp3?v=12');
+    voice.src = asset('new-year-2027.mp3?v=13');
     voice.onerror = event => { if (event.target === voice && speaking) silent(true); };
     voice.onended = event => {
       if (event.target !== voice || !speaking) return;
@@ -550,7 +580,11 @@ export function mountLetter(trigger) {
     hold = false;
     boundUid = '';
     account = null;
-    dialog.querySelector('input').oninput = recipient;
+    const address = dialog.querySelector('.xwr-address');
+    const input = address.querySelector('input');
+    input.oninput = recipient;
+    input.onblur = () => address.classList.toggle('filled',Boolean(input.value.trim()));
+    input.onfocus = () => address.classList.remove('filled');
     dialog.querySelector('.xwr-save').onclick = async event => {
       hold = true;
       const button = event.currentTarget;

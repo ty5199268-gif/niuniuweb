@@ -69,7 +69,17 @@
 .xwr-cover .xwr-greeting strong { margin-bottom:0; }
 .xwr-cover .xwr-greeting > svg:last-child { margin-top:1px; }
 .xwr-year { font-family:inherit; }
-.xwr-cover .xwr-envelope { margin:3% auto 3%; }
+.xwr-cover .xwr-envelope { margin:3% auto calc(3% + 14px); }
 
 .xwr-letter .xwr-replay { color:inherit; padding:8px; font-size:13px; text-decoration:underline; }
 .xwr-paper-bar { flex-wrap:wrap; }
+
+.xwr-cover .xwr-greeting { width:100%; min-width:0; grid-template-columns:minmax(0,1fr); }
+.xwr-cover .xwr-greeting strong { width:100%; display:grid; place-items:center; min-width:0; }
+.xwr-cover .xwr-greeting strong .xwr-hand { max-width:95%; margin:auto; }
+.xwr-cover .xwr-address { position:relative; justify-content:center; }
+.xwr-cover .xwr-address input { text-align:center; padding:3px 0; border:0; font-size:16px; }
+.xwr-cover .xwr-address span { display:none; }
+.xwr-cover .xwr-address.filled { height:46px; padding:0; border:0; background:none; }
+.xwr-cover .xwr-address.filled input { position:absolute; inset:0; width:100%; opacity:0; cursor:text; }
+.xwr-cover .xwr-address.filled span { display:block; padding:6px; color:#ffe4b9; font-size:12px; text-decoration:underline; }
